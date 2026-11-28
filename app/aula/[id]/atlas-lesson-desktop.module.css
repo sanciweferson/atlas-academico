@@ -502,6 +502,7 @@
   }
   .courseSide {
     position: static;
+    height: auto;
     max-height: none;
     grid-row: 2;
   }

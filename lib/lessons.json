@@ -724,5 +724,286 @@
       "Justificar a solução e apontar uma limitação ou contraexemplo."
     ],
     "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "M01-0-0": {
+    "definition": "A Internet é uma infraestrutura mundial que interliga redes de computadores por protocolos de comunicação. A World Wide Web (Web) é um dos serviços construídos sobre essa infraestrutura: um sistema de recursos identificados por URLs e acessados principalmente por HTTP e HTTPS. Internet e Web não são sinônimos.",
+    "deep": "Quando você abre uma página, participa de uma comunicação entre sistemas. Seu navegador é um cliente: solicita um recurso a um servidor, recebe uma resposta e interpreta os dados. A Internet fornece conectividade entre redes; a Web organiza o acesso a documentos e aplicações por endereços e protocolos. Nem todo serviço que usa a Internet é uma página Web: correio eletrônico, jogos em rede e chamadas de voz podem usar outros protocolos e sistemas. Também não se deve confundir navegador (aplicativo), mecanismo de busca (serviço de pesquisa), site (conjunto de recursos relacionados) e servidor (sistema que responde às requisições).",
+    "example": "Imagine digitar https://exemplo.com/guia no navegador. O endereço identifica um recurso. Para acessá-lo, o dispositivo precisa encontrar como alcançar o servidor, estabelecer a comunicação e enviar uma requisição HTTP sobre uma conexão protegida por TLS, no caso de HTTPS. O servidor responde; então o navegador processa o conteúdo recebido e constrói a apresentação da página. As etapas podem variar por cache, redirecionamentos, protocolos e configurações do navegador.",
+    "code": "GET /guia HTTP/1.1\nHost: exemplo.com\nAccept: text/html",
+    "pitfall": "Não confunda Internet com Web, domínio com URL completa, navegador com mecanismo de busca, ou endereço IP com nome de domínio. Não presuma que toda visita executa exatamente a mesma sequência: o navegador pode usar cache, conexões existentes e protocolos diferentes.",
+    "exercise": "Abra o DevTools do navegador e inspecione a aba Rede (Network) em uma página pública. Identifique, sem publicar informações pessoais: uma URL, um método HTTP, um código de status e o tipo do recurso. Descreva em seu caderno o que cada item significa.",
+    "questions": [
+      "Explique, com suas palavras, a diferença entre Internet e Web.",
+      "Dê dois exemplos de serviços que utilizam a Internet e não dependem de ser páginas Web.",
+      "Diferencie navegador, mecanismo de busca e servidor.",
+      "Descreva o que significa a expressão cliente-servidor sem confundir seus papéis."
+    ],
+    "reading": "MDN Web Docs: How does the Internet work?; How the Web works; What is a URL?; HTTP overview. Documentação de referência a ser conferida antes de publicação definitiva."
+  },
+  "M01-0-1": {
+    "definition": "A Internet e a World Wide Web surgiram em momentos e contextos diferentes. A Internet cresceu a partir de pesquisas sobre interconexão de redes; a Web foi proposta por Tim Berners-Lee, no CERN, em 1989, para facilitar o compartilhamento de informações por hipertexto sobre redes já existentes.",
+    "deep": "A trajetória não é obra de uma única pessoa nem um lançamento instantâneo. Redes de pesquisa, comutação de pacotes, protocolos interoperáveis, adoção de TCP/IP, universidades, organismos de padronização, provedores, navegadores e projetos abertos ajudaram a tornar os serviços acessíveis. A ARPANET iniciou operações no fim da década de 1960 e adotou TCP/IP em 1º de janeiro de 1983. A Web nasceu décadas depois e popularizou navegação por documentos com links. Memorizar datas é menos importante que entender qual problema cada inovação resolveu.",
+    "example": "Uma universidade na década de 1980 podia usar correio eletrônico e transferência de arquivos em redes conectadas, mesmo sem abrir páginas Web como fazemos hoje. No início dos anos 1990, a Web permitiu acessar documentos interligados usando URLs, HTTP, HTML, clientes e servidores. Hoje um serviço público pode combinar páginas HTML, APIs, vídeos e autenticação: é resultado de várias camadas de evolução, não de uma tecnologia isolada.",
+    "pitfall": "Não diga que a Internet foi inventada em 1989: esse marco se refere à proposta da Web. Evite afirmar que a ARPANET era a Internet mundial de hoje, ou que uma única pessoa “inventou a Internet”. Distinga invenção técnica, implantação experimental, padronização, abertura e popularização.",
+    "exercise": "Monte uma linha do tempo com ao menos seis marcos e, ao lado de cada um, escreva qual problema foi enfrentado: comunicação entre computadores, interoperabilidade, acesso por hipertexto, distribuição de softwares da Web ou navegação acessível. Consulte as duas referências primárias listadas. Depois explique por que Internet e Web têm histórias diferentes.",
+    "questions": [
+      "Diferenciar a história da Internet da história da Web.",
+      "Explicar a importância da interoperabilidade e dos padrões.",
+      "Situar ARPANET, TCP/IP, CERN e navegadores em uma sequência coerente.",
+      "Relacionar a evolução técnica a usos cotidianos sem confundir datas com causas."
+    ],
+    "reading": "Fontes: Internet Society — A Brief History of the Internet (https://www.internetsociety.org/internet/history-internet/brief-history-internet/); CERN — The Birth of the Web (https://home.cern/science/computing/the-birth-of-the-web). Material histórico de referência, consultar as fontes para detalhes."
+  },
+  "M01-0-2": {
+    "definition": "Uma navegação Web combina diferentes componentes: dispositivo cliente, redes, endereçamento IP, resolução de nomes, transporte, segurança da conexão, protocolo HTTP e processamento no navegador. Cada componente resolve um problema específico; compreender essas responsabilidades é a base para diagnosticar falhas e desenvolver aplicações.",
+    "deep": "Um domínio ajuda a nomear um destino, mas os dados precisam chegar a um endereço de rede. O DNS pode resolver o nome para registros adequados; o navegador escolhe ou reutiliza uma conexão e, em HTTPS, utiliza mecanismos criptográficos como TLS (a forma exata depende do protocolo de transporte). Uma solicitação HTTP identifica um recurso e comunica intenção e metadados. O servidor responde com status, cabeçalhos e eventualmente corpo. O navegador interpreta conteúdo, aplica CSS e pode executar JavaScript. Cache, proxies e múltiplos servidores tornam o caminho real mais complexo que um desenho único.",
+    "example": "Ao abrir https://exemplo.com/artigos?categoria=web, o navegador reconhece esquema, host, caminho e consulta. Pode obter informações de DNS, estabelecer a conexão necessária e enviar uma requisição HTTP. A resposta talvez inclua HTML; o próprio documento pode referenciar CSS, imagens e scripts que exigirão outras requisições. Na aba Network, cada recurso é uma evidência concreta dessas interações.",
+    "pitfall": "DNS não “baixa o site”, IP não identifica necessariamente uma máquina física única e HTTPS não garante que o conteúdo seja verdadeiro ou seguro em todos os sentidos. Um status HTTP 200 não significa que toda a interface funciona; uma requisição pode ser atendida por cache ou por serviços intermediários.",
+    "exercise": "Use o navegador em uma página pública e abra DevTools > Network. Recarregue e encontre o recurso do documento principal. Anote esquema, host, caminho, método, status, tipo de conteúdo e pelo menos dois recursos adicionais. Em seguida, desenhe o fluxo cliente → rede → servidor → resposta → renderização. Não copie cookies, tokens ou dados privados.",
+    "questions": [
+      "Identificar papéis de IP, DNS, transporte, TLS, HTTP e navegador.",
+      "Decompor uma URL e descrever uma requisição com sua resposta.",
+      "Explicar por que HTML, CSS, imagens e JavaScript podem carregar separadamente.",
+      "Usar evidências observadas no DevTools sem expor segredos."
+    ],
+    "reading": "Referências: MDN — How the Web works (https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works); MDN — Overview of HTTP (https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview); MDN — What is a URL? (https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL)."
+  },
+  "M01-0-3": {
+    "definition": "Diagnosticar a Web exige distinguir sintomas de causas. Falhas podem surgir no dispositivo, no DNS, na conectividade, no transporte, no TLS, no servidor, no HTTP, em arquivos de interface ou na execução de JavaScript. Um bom diagnóstico reúne evidências antes de concluir qual camada está falhando.",
+    "deep": "Mensagens e códigos precisam ser interpretados com precisão. Um 404 indica que um recurso não foi encontrado para determinada requisição; 500 sugere um problema no processamento do servidor; falha de resolução de nomes acontece antes da requisição HTTP típica; problemas de certificado envolvem segurança de conexão. Ao mesmo tempo, respostas 200 podem trazer conteúdo incorreto, páginas parciais podem funcionar e caches podem esconder ou reproduzir falhas. Ferramentas como a aba Network, Console e inspeção da URL ajudam a localizar a etapa problemática sem revelar segredos nem alterar configurações perigosas.",
+    "example": "Uma pessoa diz: “O Wi-Fi está com defeito porque o CSS não carregou”. Hipóteses alternativas: caminho do arquivo errado, recurso retornando 404, política de segurança impedindo a carga, servidor de assets indisponível ou conteúdo antigo em cache. O diagnóstico compara a requisição do documento, a requisição CSS, seus códigos/status e mensagens do Console antes de agir.",
+    "pitfall": "Não desative a validação de certificados para “resolver” um erro de HTTPS. Não cole tokens, cookies nem capturas do painel de rede contendo dados pessoais. Evite classificar todo código 4xx como problema de Internet ou todo 5xx como defeito do navegador. Também não confunda sucesso da requisição com correção do comportamento da aplicação.",
+    "exercise": "Investigue três cenários sem executar mudanças destrutivas: (1) uma URL de recurso pública digitada incorretamente; (2) uma página pública com arquivo CSS e imagem; (3) uma requisição que seu navegador tenha atendido por cache, se existir. Para cada caso, anote sintoma, evidência observada, duas hipóteses e próximo teste seguro. Use somente páginas públicas e o DevTools; não altere certificados, DNS do sistema nem políticas de segurança.",
+    "questions": [
+      "Separar diagnóstico de suposição e classificar falhas por camada.",
+      "Interpretar status HTTP 2xx, 3xx, 4xx e 5xx em contexto.",
+      "Diferenciar problemas de DNS, TLS, servidor e front-end.",
+      "Propor testes seguros e comunicar evidências sem expor dados privados."
+    ],
+    "reading": "Referências: MDN — HTTP response status codes (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status); MDN — HTTP overview (https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview); MDN — What is a URL? (https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL)."
+  },
+  "M01-1-0": {
+    "definition": "A comunicação Web é compreendida por modelos: o navegador atua frequentemente como cliente HTTP e um serviço remoto responde como servidor. O modelo explica responsabilidades, mas não descreve toda a complexidade de redes, caches, proxies, CDNs e aplicações distribuídas.",
+    "deep": "Uma página não viaja como um objeto mágico de um computador a outro. O aplicativo produz solicitações, o sistema operacional e a rede transportam dados, e serviços na outra ponta processam e retornam respostas. O modelo TCP/IP organiza funções em camadas conceituais: aplicação (por exemplo HTTP e DNS), transporte (TCP ou UDP, incluindo uso de QUIC sobre UDP), Internet (IP) e acesso à rede. A arquitetura real inclui múltiplos servidores, intermediários e conexões. Saber o modelo é útil quando ele permite formular hipóteses verificáveis.",
+    "example": "Um aluno abre https://exemplo.test/aula. O navegador identifica um nome de host, obtém informações para alcançar o serviço, estabelece comunicação protegida quando apropriado, envia uma requisição e recebe uma resposta que pode conter HTML. Depois solicita folhas CSS, scripts e imagens. O exemplo é conceitual: nem sempre existe uma consulta DNS nova, uma única conexão ou um servidor físico dedicado.",
+    "pitfall": "Não confunda cliente com pessoa e servidor com equipamento necessariamente único. Um navegador é software cliente; um servidor pode ser um processo, serviço ou papel de um sistema. HTTP não é IP; TLS não substitui HTTP. Nem toda requisição percorre exatamente a mesma sequência de passos.",
+    "exercise": "Desenhe um esquema contendo navegador, resolução de nomes, rede, serviço HTTP, resposta e recursos adicionais. Em cada seta, anote o que está sendo trocado e marque quais elementos são papéis lógicos em vez de máquinas físicas. Use o DevTools Network para comparar o esquema a uma navegação real, sem expor cookies ou credenciais.",
+    "questions": [
+      "Distinguir os papéis de cliente e servidor sem confundi-los com pessoas ou computadores físicos.",
+      "Explicar por que se utilizam modelos em camadas e onde eles deixam detalhes de fora.",
+      "Relacionar DNS, IP, transporte, TLS e HTTP ao seu papel na comunicação.",
+      "Descrever uma requisição e uma resposta com ressalvas sobre caches e intermediários."
+    ],
+    "reading": "MDN — Visão geral do HTTP: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Overview ; Cloudflare Learning Center — What is a CDN?: https://www.cloudflare.com/learning/cdn/what-is-a-cdn/ ; RFC 9110 — HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110"
+  },
+  "M01-1-1": {
+    "definition": "Raciocinar sobre o carregamento de uma página significa separar o que o navegador precisa descobrir, o que a rede transporta e o que o servidor efetivamente responde. A ordem depende do estado do navegador, de caches, do protocolo usado e de como a aplicação é construída.",
+    "deep": "Uma URL pode conter esquema, host, porta, caminho, consulta e fragmento. O fragmento é interpretado no cliente e não integra o alvo HTTP enviado como parte da URL de requisição. Em acessos comuns, o navegador identifica o destino, utiliza resolução de nomes quando necessária, estabelece transporte e proteção apropriados, transmite requisições e processa respostas. DNS não baixa o HTML; HTTP não resolve necessariamente nomes; e status HTTP só existem quando houve uma resposta HTTP. Aprender a justificar exige distinguir hipótese, mecanismo e evidência.",
+    "example": "URL de estudo: https://www.exemplo.test/catalogo?area=web#topo. Esquema: https; host: www.exemplo.test; caminho: /catalogo; consulta: area=web; fragmento: topo. O host pode ser resolvido por DNS, e o cliente envia uma requisição HTTP para o recurso /catalogo?area=web; o fragmento #topo serve à navegação do documento e não integra o request-target típico.",
+    "pitfall": "Não apresente sequência rígida como fato observável: resolução DNS, conexão TCP e nova negociação TLS podem não acontecer em toda navegação. Reutilização de conexões, HTTP/3, cache, pré-conexões e Service Workers alteram o fluxo. Uma resposta 404 demonstra que houve resposta HTTP, não que o DNS necessariamente falhou.",
+    "exercise": "Abra o DevTools Network em uma página pública de teste e registre três requisições sem copiar cookies. Para uma delas, identifique esquema, host, caminho, método, status e tipo de recurso, quando as ferramentas exibirem essas informações. Escreva o que você observou e o que apenas inferiu. Depois formule uma hipótese sobre cache e um teste seguro para verificá-la.",
+    "questions": [
+      "Analisar os componentes de uma URL sem confundir consulta e fragmento.",
+      "Explicar como DNS, transporte, TLS e HTTP cooperam, com exceções.",
+      "Distinguir falhas que ocorrem antes da resposta HTTP de respostas com erro HTTP.",
+      "Praticar análise de evidências no painel Network do navegador."
+    ],
+    "reading": "WHATWG URL Standard: https://url.spec.whatwg.org/ ; MDN — Visão geral do HTTP: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Overview ; RFC 9110 HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110"
+  },
+  "M01-1-2": {
+    "definition": "Um bom diagnóstico Web separa sintomas de causas e classifica as falhas por etapa: nome de host, conectividade, negociação de segurança, resposta HTTP, carregamento de recursos e execução da aplicação. Contraexemplos ajudam a testar afirmações gerais antes de concluir.",
+    "deep": "Uma página em branco pode ser consequência de várias causas. A conexão pode não ser estabelecida, a API pode responder 500, um arquivo pode retornar 404, um script pode lançar exceção ou um CSS pode esconder o conteúdo. O sintoma isolado não determina a causa. Investigação sólida utiliza evidência observável, compara hipóteses alternativas, reproduz cenários controlados e registra limitações. Status 200 significa resposta bem-sucedida no protocolo HTTP, não execução perfeita do código do cliente.",
+    "example": "Cenário A: Network registra GET /styles.css → 404, HTML → 200. Hipótese forte: CSS não foi encontrado nessa URL; investigar caminho e publicação. Cenário B: HTML e CSS → 200, Console mostra TypeError em JavaScript. Hipótese forte: problema de execução no cliente. Cenário C: tentativa HTTPS falha por certificado inválido antes de exibir conteúdo: não classificar o ocorrido como status HTTP 500.",
+    "pitfall": "Não confunda os rótulos \"erro do cliente\" (classe 4xx) e \"erro do servidor\" (classe 5xx) com certeza de culpa do programador ou do usuário. Códigos são classificações do protocolo, não perícia completa. Evite publicar capturas do Network que contenham tokens, cookies ou dados pessoais.",
+    "exercise": "Construa uma matriz com cinco sintomas: site não resolve, certificado inválido, CSS 404, API 500, script TypeError. Para cada um, escreva ao menos duas hipóteses, o primeiro painel/ferramenta a consultar, um teste seguro e um critério para abandonar a hipótese. Não compartilhe informações de login ou sessão.",
+    "questions": [
+      "Classificar falhas de resolução de nomes, transporte, TLS, HTTP e JavaScript.",
+      "Distinguir hipótese, observação, previsão e teste controlado.",
+      "Construir contraexemplos para afirmações absolutas sobre códigos HTTP.",
+      "Praticar diagnóstico com cuidado de privacidade e segurança."
+    ],
+    "reading": "MDN — Códigos de status HTTP: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Status ; RFC 9110 HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110 ; Chrome DevTools Network: https://developer.chrome.com/docs/devtools/network/"
+  },
+  "M01-1-3": {
+    "definition": "Compreender a Web exige conectar modelos em camadas a conceitos anteriores: o que é um programa, a diferença entre dado e representação, endereçamento, cliente-servidor e critérios para reconhecer uma evidência. Pré-requisitos não são uma lista decorativa: cada um ajuda a explicar uma etapa observável.",
+    "deep": "Um modelo explica apenas um recorte da realidade. A URL identifica um recurso; DNS pode auxiliar a encontrar endereços para o host; IP permite encaminhamento; protocolos de transporte organizam a comunicação entre processos; TLS protege conexões quando aplicável; HTTP define a semântica de requisição e resposta; o navegador interpreta HTML e pode solicitar novos recursos. Essas responsabilidades não ocorrem sempre em uma ordem fixa: caches, reutilização de conexões, Service Workers, HTTP/3 e intermediários alteram o fluxo. Aprender consiste em declarar o que se sabe, o que se supõe e o que seria necessário observar.",
+    "example": "Situação A: o navegador encontra um host mas recebe HTTP 404 para /aula. Situação B: o navegador informa que não conseguiu resolver o host. Em A há evidência de resposta HTTP; em B não é correto inventar um status HTTP. O mesmo usuário pode perceber ambos como “site não abriu”, mas os modelos apontam hipóteses e testes diferentes.",
+    "pitfall": "Não trate modelos de camadas como um roteiro obrigatório de eventos em cada acesso. Não confunda endereço IP com URL, nome de domínio com DNS, código HTTP com erro de rede, ou HTTPS com garantia de honestidade do conteúdo. Não conclua causas a partir de apenas um sintoma.",
+    "exercise": "Construa um mapa de dependências: navegador → URL/host → resolução de nomes (se necessária) → comunicação pela rede → requisição/resposta HTTP → interpretação do conteúdo. Para cada seta, escreva uma afirmação que poderia ser verificada e uma situação na qual o caminho fosse diferente. Depois descreva como distinguir uma falha DNS de uma resposta HTTP 404 sem expor informações pessoais.",
+    "questions": [
+      "Relacionar cada camada à pergunta que ela ajuda a responder.",
+      "Distinguir eventos observados de hipóteses sobre o carregamento.",
+      "Explicar por que uma sequência de navegação admite exceções.",
+      "Formular testes que diferenciem falha de rede e resposta HTTP."
+    ],
+    "reading": "RFC 9110 — HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110 ; MDN — Como a Web funciona: https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works ; MDN — HTTP overview: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+  },
+  "M01-2-0": {
+    "definition": "Diagnosticar uma aplicação Web é investigar sintomas com um método reproduzível. Ferramentas como DevTools, painel Network, Console e inspeção do documento fornecem evidências diferentes; usá-las corretamente requer formular hipóteses e evitar conclusões a partir de um único sinal.",
+    "deep": "Um diagnóstico começa por reproduzir um problema e delimitar seu escopo: qual URL, qual ação, qual navegador, em que momento, com qual mensagem? Depois observam-se requisições, resposta HTTP, tipo de recurso, erros de JavaScript, cache e elementos do DOM. A sequência científica é observação → hipótese → previsão → teste controlado → conclusão provisória. Respostas privadas e cabeçalhos de autenticação não devem ser copiados para relatórios públicos. Um teste pode descartar hipóteses, mas nem sempre revela a causa definitiva.",
+    "example": "Uma página aparece sem estilos. No Network, o documento retorna 200 e a folha /assets/app.css retorna 404. Hipótese: caminho incorreto ou recurso não publicado; teste: conferir a URL gerada e os arquivos do build. Se o CSS retorna 200, a hipótese precisa mudar: conteúdo errado, especificidade ou seletor inadequado são possibilidades.",
+    "pitfall": "Não confunda “status 200” com aplicação saudável, nem “erro no Console” com prova de falha da rede. Não desabilite mecanismos de segurança ou compartilhe HAR sem sanitização. Um resultado de cache pode não reproduzir uma requisição de rede externa.",
+    "exercise": "Abra uma página pública de teste e use DevTools > Network. Registre apenas método, domínio público, tipo de recurso e status de três requisições; não publique cookies, tokens, IDs de sessão ou corpos privados. Formule duas hipóteses para uma falha simulada de CSS 404 e escreva um teste que as diferencie.",
+    "questions": [
+      "Usar ferramentas de observação sem confundir painel e responsabilidade.",
+      "Ler uma requisição HTTP e seus limites.",
+      "Registrar um experimento reproduzível e ético.",
+      "Aplicar o método de diagnóstico a problemas comuns."
+    ],
+    "reading": "Chrome DevTools — Network: https://developer.chrome.com/docs/devtools/network/ ; Firefox Developer Tools — Network Monitor: https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/ ; MDN — HTTP response status codes: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+  },
+  "M01-2-1": {
+    "definition": "Documentação técnica é uma fonte de especificações, contratos e exemplos que precisa ser lida criticamente. A Web reúne padrões produzidos por organismos distintos, documentação de navegadores, guias educativos e referências comunitárias. Saber escolher a fonte certa evita confundir regra normativa com exemplo ilustrativo.",
+    "deep": "Para investigar HTML, HTTP ou URLs, identifique o conceito e a autoridade correspondente. RFCs descrevem aspectos de protocolos da Internet, enquanto especificações de HTML são mantidas no WHATWG; a MDN oferece explicações pedagógicas e compatibilidade. Um texto pode ser informativo, normativo, histórico ou específico de produto. Antes de aplicar uma recomendação, verifique data ou versão, contexto, suporte dos navegadores, dependências e notas de segurança. A habilidade central é transformar trechos de documentação em hipóteses testáveis e explicar o que a fonte realmente afirma.",
+    "example": "Uma pessoa encontra um tutorial antigo afirmando “todas as requisições HTTP usam TCP”. Em vez de repetir a frase, consulta a documentação atual de HTTP/3 e sua relação com QUIC. Conclusão: a regra era generalização incorreta; HTTP/3 utiliza QUIC sobre UDP. Outro exemplo: uma especificação de HTML define conformidade do documento, enquanto um artigo de introdução mostra um uso típico sem listar todos os requisitos.",
+    "pitfall": "Não use um blog aleatório como prova normativa. Não trate uma demonstração particular como garantia de suporte universal. Citar um link sem entender o trecho não demonstra domínio; e referências técnicas podem sofrer atualizações.",
+    "exercise": "Escolha dois conceitos entre URL, resposta HTTP e elemento HTML. Encontre uma fonte primária apropriada (RFC ou especificação WHATWG) e uma explicação didática confiável (como MDN). Registre título, URL, seção, data de consulta e uma afirmação sustentada por cada uma. Identifique um limite ou ressalva e escreva como testaria o comportamento em navegador.",
+    "questions": [
+      "Distinguir fonte normativa, referência e tutorial.",
+      "Localizar seções de especificações e interpretar ressalvas.",
+      "Comparar documentação com exemplos observados.",
+      "Citar fontes com contexto e verificar alegações técnicas."
+    ],
+    "reading": "WHATWG — HTML Living Standard: https://html.spec.whatwg.org/ ; RFC 9110 — HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110 ; MDN Web Docs: https://developer.mozilla.org/ ; WHATWG — URL Standard: https://url.spec.whatwg.org/"
+  },
+  "M01-2-2": {
+    "definition": "Exercícios graduais permitem reconstruir, com evidência, o que acontece quando o navegador solicita recursos. Nesta aula, você aprende a observar requisições sem confundir o que a ferramenta registra com o que você imagina ter acontecido.",
+    "deep": "O painel Network reúne informações de várias solicitações e pode conter requisições servidas pelo cache, respostas de APIs, recursos de terceiros e carregamentos iniciados por JavaScript. O método científico aplicado à depuração exige definir uma pergunta, coletar evidência mínima, levantar hipóteses concorrentes e repetir o experimento sob condições declaradas. Status HTTP, duração, tamanho e iniciador descrevem aspectos diferentes do evento; nenhum deles, isoladamente, prova a causa de uma falha.",
+    "example": "Exemplo hipotético: documento /inicio recebe HTTP 200, /estilos.css recebe 404 e /dados retorna 200 com JSON vazio. O documento principal pode abrir, a aparência pode ficar incorreta e a interface pode exibir uma lista vazia. O diagnóstico depende de investigar três recursos distintos, não de dizer apenas “o site caiu”.",
+    "pitfall": "Não divulgue capturas com cookies, cabeçalhos Authorization, tokens, dados pessoais ou URLs com credenciais. Não interprete a ordem visual de linhas como prova de dependência causal; requisições podem ocorrer paralelamente. Recarregar pode usar cache, conexão reutilizada ou Service Worker.",
+    "exercise": "Em uma página pública de teste ou projeto local, abra DevTools > Network, ative Preserve log somente quando necessário, recarregue e escolha uma solicitação de documento, uma de CSS ou imagem e uma de API se houver. Registre método, URL sem dados sensíveis, status/ausência de resposta, tipo e iniciador. Formule uma hipótese e diga como tentaria refutá-la. Não compartilhe arquivos HAR completos sem sanitização.",
+    "questions": [
+      "Separar requisição de recurso e navegação",
+      "Interpretar campos básicos do Network",
+      "Identificar limites de evidências de status e tempo",
+      "Construir uma hipótese testável em situações novas"
+    ],
+    "reading": "Chrome DevTools Network: https://developer.chrome.com/docs/devtools/network/reference/ ; RFC 9110 HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110.html ; MDN HTTP overview: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+  },
+  "M01-2-3": {
+    "definition": "Diagnosticar erros na Web é delimitar onde uma falha se manifesta, distinguir sintoma de causa e escolher testes que possam desconfirmar hipóteses. O navegador oferece pistas, mas nenhuma tela de erro substitui análise de evidências.",
+    "deep": "Uma falha pode ocorrer na resolução de nomes, na conexão, na validação TLS, no protocolo HTTP, na aplicação do servidor ou na execução de código cliente. Alguns sintomas parecem iguais para o usuário. Um roteiro robusto começa perguntando se houve resposta HTTP, depois identifica o recurso e os efeitos no DOM, Console e Network. Reproduzir o problema, alterar uma variável por vez e documentar resultados são competências centrais para trabalho profissional.",
+    "example": "Cenário hipotético: /login recebe 401 com desafio de autenticação, enquanto /admin recebe 403 após sessão válida. O primeiro contexto sinaliza necessidade de autenticação; o segundo pode significar recusa de acesso. Um erro de certificado é de natureza diferente: ocorre na verificação da conexão segura, não é um status 401 ou 403.",
+    "pitfall": "Nunca aconselhe desativar segurança do navegador, ignorar certificados ou compartilhar tokens para “corrigir” um erro. Um 500 não revela automaticamente o arquivo com defeito; um 404 não demonstra ausência global do servidor. Não desabilite cache ou extensões sem registrar isso como alteração experimental.",
+    "exercise": "Monte uma matriz com quatro sintomas: host não resolvido, erro de certificado, CSS 404 e API 500. Para cada um, registre camada provável, evidência necessária, hipótese alternativa e um teste seguro. Em seu projeto local, reproduza 404 por uma URL inexistente e descreva exatamente o que aparece no Network sem expor dados de autenticação.",
+    "questions": [
+      "Distinguir sintomas por camada",
+      "Separar resposta HTTP de erro de transporte",
+      "Escolher testes seguros e reproduzíveis",
+      "Documentar limitações e próximos passos"
+    ],
+    "reading": "RFC 9110: https://www.rfc-editor.org/rfc/rfc9110.html ; Chrome DevTools Network: https://developer.chrome.com/docs/devtools/network/reference/ ; MDN HTTP response status: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+  },
+  "M01-3-0": {
+    "definition": "Um projeto integrador reúne conceitos, método e comunicação técnica. Você irá estudar o carregamento de uma aplicação Web, registrar evidências e elaborar um relatório que outra pessoa possa reproduzir. O foco é demonstrar raciocínio, não acumular capturas de tela.",
+    "deep": "O trabalho conecta endereço e URL, cliente/servidor, requisições e respostas, cache, segurança, renderização e ferramentas de desenvolvedor. Defina antes o objetivo e o escopo: uma página própria ou pública autorizada, sem ações invasivas. Produza uma linha do tempo conceitual, identifique pelo menos três recursos e proponha testes para duas hipóteses distintas. O relatório deve destacar dados observados, inferências e incertezas. Não interprete um único status ou uma execução como diagnóstico completo.",
+    "example": "Projeto-exemplo: uma página local possui documento HTML, CSS e script. O HTML retorna 200; o CSS não carrega e o Console indica um seletor inválido em JavaScript. Duas falhas podem coexistir. A análise deve separar o problema de recurso do problema de execução, propor testes independentes e recomendar ações reversíveis sem inventar evidências.",
+    "pitfall": "Não faça tráfego artificial volumoso, varreduras, exploração de autenticação ou testes invasivos em sites de terceiros. Não exporte HARs completos nem credenciais. Um caso fictício precisa estar claramente rotulado como simulação; um print não substitui explicação causal.",
+    "exercise": "Escolha uma aplicação própria ou página de demonstração permitida. Documente ambiente e escopo, observe documento + CSS + imagem/API (quando disponíveis), trace a cadeia URL → requisições → respostas → renderização, formule duas hipóteses, planeje testes e entregue relatório com conclusões provisórias e próximos passos. Inclua um quadro explícito do que você ainda não consegue afirmar.",
+    "questions": [
+      "Conectar fundamentos estudados",
+      "Planejar inspeção segura com DevTools",
+      "Construir relatório técnico verificável",
+      "Defender conclusões sem exagerar evidências"
+    ],
+    "reading": "Chrome DevTools: https://developer.chrome.com/docs/devtools/network/reference/ ; RFC 9110: https://www.rfc-editor.org/rfc/rfc9110.html ; MDN How the Web works: https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+  },
+  "M01-3-1": {
+    "definition": "Implementar uma demonstração Web pequena é uma maneira de transformar conceitos de Internet, HTTP e navegador em evidências. Nesta aula você monta uma página estática local, documenta os recursos solicitados e distingue comportamento do navegador, do servidor e do código HTML.",
+    "deep": "Uma demonstração mínima, com HTML, CSS e uma imagem local, permite observar a cadeia de solicitações e diagnosticar problemas sem depender de serviço externo. O HTML descreve a estrutura, CSS controla apresentação e uma imagem é um recurso separado; a rede pode servir cada um de forma independente. Um servidor HTTP local entrega recursos com cabeçalhos e códigos de resposta. Abrir um arquivo via file:// é útil para conferir marcação, mas não reproduz necessariamente as condições de uma aplicação servida por HTTP. O projeto deve ser reproduzível, reversível e isento de credenciais.",
+    "example": "Projeto de referência: uma pasta contendo index.html, estilos.css e figura.svg. Em vez de assumir que “carregou tudo” ao ver a página, observe no painel Network quais recursos foram solicitados, o status de cada resposta e se o CSS foi aplicado. Um CSS ausente pode deixar o texto legível enquanto altera o aspecto visual.",
+    "pitfall": "Não confunda um servidor HTTP local de desenvolvimento com um serviço pronto para produção. Não publique o diretório de trabalho nem permita que terceiros acessem dados pessoais. Um resultado visual correto não prova que o documento seja semanticamente adequado, acessível ou seguro.",
+    "exercise": "Crie numa pasta isolada um index.html com título, um link para estilos.css e uma figura SVG simples. Se tiver Python disponível, sirva somente essa pasta com `python3 -m http.server 8000 --bind 127.0.0.1`; abra http://127.0.0.1:8000/ no navegador. Observe Document e Stylesheet no Network. Registre os resultados, pare o servidor com Ctrl+C e explique o que mudaria se o CSS fosse removido.",
+    "questions": [
+      "Distinguir página, recurso e servidor local",
+      "Construir um experimento pequeno e reproduzível",
+      "Observar efeitos de um recurso indisponível",
+      "Justificar resultados com evidências"
+    ],
+    "reading": "MDN: https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website ; Python http.server: https://docs.python.org/3/library/http.server.html ; MDN HTTP overview: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+  },
+  "M01-3-2": {
+    "definition": "Testar uma aplicação Web significa comparar comportamentos observados com critérios definidos antecipadamente. Documentar significa registrar ambiente, passos, resultados e limites para que outra pessoa possa conferir a conclusão.",
+    "deep": "Testes de uma página simples podem ser classificados em funcionais, técnicos, de acessibilidade e de desempenho inicial. Nenhuma dessas categorias substitui as outras: status 200 não comprova legibilidade; visual correto não comprova acessibilidade; uma execução rápida não comprova desempenho consistente. Uma matriz de testes com requisito, procedimento, esperado, observado e resultado evita frases vagas como “funcionou”. Erros devem ser reproduzíveis, registrando versões, condições de cache e arquivos pertinentes, sem compartilhar segredos.",
+    "example": "Caso hipotético: o título e o parágrafo aparecem; o CSS retorna 404; um link aponta a um caminho inexistente. Um relatório separa teste da renderização do texto, teste do recurso CSS e teste do link. Classificar a página inteira como “aprovada” esconderia dois defeitos observáveis.",
+    "pitfall": "Não use nota ou aprovação automática do estudante com base no preenchimento de uma checklist. Acessibilidade não se reduz a uma pontuação de ferramenta; requer também avaliação da experiência. Teste em ambiente autorizado e não publique logs com dados privados.",
+    "exercise": "Monte uma matriz com pelo menos seis verificações de seu laboratório local: carregamento HTML, folha CSS, imagem/alt, navegação por teclado quando aplicável, zoom e um caminho incorreto controlado. Para cada item registre esperado, observado, evidência e conclusão; execute os testes, identifique uma hipótese alternativa e escreva um relatório de uma página.",
+    "questions": [
+      "Definir critérios de aceitação antes da execução",
+      "Registrar testes reproduzíveis",
+      "Distinguir resultado observado de interpretação",
+      "Construir documentação técnica sem dados sensíveis"
+    ],
+    "reading": "MDN Learn testing: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing ; W3C WAI Easy Checks: https://www.w3.org/WAI/test-evaluate/preliminary/ ; Chrome DevTools Network: https://developer.chrome.com/docs/devtools/network/reference/"
+  },
+  "M01-3-3": {
+    "definition": "Escolher uma alternativa técnica é uma decisão baseada em requisitos e restrições, não uma competição para declarar uma tecnologia universalmente superior. Nesta aula você compara opções para servir páginas, carregar recursos e organizar responsabilidades.",
+    "deep": "Uma aplicação pode ser predominantemente estática ou depender de processamento no servidor; pode utilizar cache em várias camadas ou exigir dados atualizados; pode concentrar a lógica num único serviço ou distribuir partes. Os trade-offs incluem complexidade, custo, desempenho, manutenção, segurança e facilidade de testes. O estudante deve explicitar contexto, critérios de escolha e evidências, evitando frases absolutas. Protocolos, navegador, CDN e hospedagem cumprem papéis distintos; comparar alternativas exige manter a mesma finalidade e identificar os limites de cada opção.",
+    "example": "Cenário fictício: um site de documentação com páginas públicas, raramente alteradas e sem login pode ser servido estaticamente com cache apropriado. Um painel de dados privados precisa de autenticação e decisões de autorização no servidor. Isso não torna um modelo sempre “melhor”: necessidades diferentes favorecem arquiteturas diferentes.",
+    "pitfall": "Não assuma que CDN é sinônimo de segurança, que HTTPS garante ausência de vulnerabilidades ou que renderização no servidor dispensa JavaScript em todos os casos. Evite comparar medição de um ambiente com sensação subjetiva de velocidade em outro. Documente explicitamente hipóteses e limitações.",
+    "exercise": "Escolha dois cenários fictícios: site público de documentação e painel privado de estudos. Construa tabela de requisitos e compare publicação estática e aplicação com backend usando segurança, atualização, custo operacional, acessibilidade e facilidade de diagnóstico. Defenda uma escolha por cenário e identifique uma condição que faria você mudar a decisão.",
+    "questions": [
+      "Construir critérios objetivos de comparação",
+      "Distinguir site estático e conteúdo dinâmico",
+      "Analisar cache, hospedagem e dados privados",
+      "Defender decisões com trade-offs e limites"
+    ],
+    "reading": "MDN Static vs dynamic website: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview ; MDN Caching: https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching ; OWASP Authorization Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+  },
+  "M01-4-0": {
+    "definition": "Nesta avaliação teórica você deverá integrar fundamentos de Internet, Web, comunicação cliente-servidor, DNS, HTTP e diagnóstico. O objetivo não é memorizar siglas, mas explicar relações causais, identificar limites de evidências e justificar conclusões.",
+    "deep": "Resolva as questões sem consultar o gabarito; registre hipóteses e indique quando um dado não permite conclusão. Diferencie infraestrutura de rede, protocolos de aplicação e conteúdo Web. Um status HTTP descreve uma resposta recebida, não prova que o usuário viu uma interface correta nem que a aplicação é segura. Uma resposta discursiva precisa ser avaliada pelo argumento, não pelo tamanho do texto.",
+    "example": "Um navegador exibe texto sem estilos. Network mostra documento 200 e stylesheet 404. A hipótese prioritária é que o documento chegou, mas o recurso CSS não foi encontrado. Não é válido concluir que DNS falhou ou que a Internet caiu apenas com esse registro.",
+    "pitfall": "Não consulte os gabaritos antes de tentar. A aba Avaliação do Atlas ainda não concede nota oficial; esta prova é material de estudo, com correção orientada e critérios explícitos.",
+    "exercise": "Faça a prova das dez questões em uma sessão. Anote hora, recursos consultados (idealmente nenhum) e perguntas difíceis. Depois revise respostas pelo conteúdo, justifique cada correção e solicite análise de um professor ou IA, quando necessário.",
+    "questions": [
+      "Distinguir modelos e protocolos com precisão",
+      "Analisar evidências de requisições e falhas",
+      "Redigir justificativas técnicas próprias",
+      "Identificar questões que precisam ser revistas"
+    ],
+    "reading": "RFC 9110 — https://www.rfc-editor.org/rfc/rfc9110.html ; MDN HTTP — https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview ; Chrome DevTools Network — https://developer.chrome.com/docs/devtools/network/overview"
+  },
+  "M01-4-1": {
+    "definition": "Conhecer termos não é suficiente: um profissional precisa explicar sistemas com clareza, adequar a linguagem ao público e demonstrar por que uma conclusão decorre das evidências. Esta aula exercita comunicação técnica escrita e oral.",
+    "deep": "A explicação técnica eficaz distingue observação, hipótese e decisão. Prefira afirmações verificáveis; defina siglas na primeira ocorrência e evite metáforas que distorçam o funcionamento real. Organize sua resposta por contexto, mecanismo, evidência, limites e próximos testes. A avaliação é humana ou por critérios de autoavaliação, não uma nota automática.",
+    "example": "Relato ruim: “a Internet caiu”. Relato melhor: “às 10h, a página inicial carregou, mas /estilos.css respondeu 404 no painel Network; vou conferir se o arquivo está no caminho publicado. Ainda não tenho evidência de falha de conexão geral”.",
+    "pitfall": "Escrever mais não significa explicar melhor. Uma narrativa com causalidade inventada pode soar convincente e estar errada. Não inclua tokens, URLs privadas, cookies de sessão nem dados pessoais em relatórios compartilhados.",
+    "exercise": "Grave ou escreva uma explicação de dois minutos do caminho de uma requisição Web. Prepare também um relatório de incidente simulado com observação, hipótese, teste, resultado e limite. Reescreva o texto para um leitor iniciante e um desenvolvedor.",
+    "questions": [
+      "Construir explicações causais verificáveis",
+      "Separar fato observado de hipótese",
+      "Adequar linguagem para públicos distintos",
+      "Criticar e revisar justificativas"
+    ],
+    "reading": "RFC 9110 — https://www.rfc-editor.org/rfc/rfc9110.html ; MDN HTTP — https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview ; Chrome DevTools Network — https://developer.chrome.com/docs/devtools/network/overview"
+  },
+  "M01-4-2": {
+    "definition": "Transferir conhecimento é utilizar princípios aprendidos em uma situação não memorizada. Você investigará uma aplicação simulada com sintomas mistos, priorizará hipóteses e proporá testes sem modificar produção.",
+    "deep": "Situação inédita: um guia público abre em desktop, mas alguns usuários relatam imagens ausentes, redirecionamentos inesperados e formulário que não responde. Parte dos sinais pode ocorrer simultaneamente e por causas distintas. A tarefa é não colapsar todos os sintomas em “Internet ruim”, mas especificar evidências a coletar e decisões de baixo risco.",
+    "example": "Cenário: documento 200, imagem 404, submit gera POST que responde 403. Investigue separadamente o caminho da imagem e a política/autorização associada ao POST. Sem logs ou detalhes do servidor, 403 não prova que o usuário digitou a senha errada.",
+    "pitfall": "Não faça testes invasivos, varreduras ou alterações em sistemas de terceiros. O exercício é conceitual e, quando prático, limitado à sua própria aplicação local. Um teste deve minimizar risco e explicitar o que poderia confirmar ou refutar.",
+    "exercise": "Desenhe um mapa de hipóteses para o cenário proposto. Ordene os testes por capacidade de discriminar causas e baixo risco. Registre evidência esperada, resultado alternativo e próximo passo em cada ramo. Defenda seu plano por escrito.",
+    "questions": [
+      "Aplicar conceitos em um cenário novo",
+      "Decompor sintomas independentes",
+      "Selecionar testes seguros e informativos",
+      "Comparar alternativas com critérios claros"
+    ],
+    "reading": "RFC 9110 — https://www.rfc-editor.org/rfc/rfc9110.html ; MDN HTTP — https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview ; Chrome DevTools Network — https://developer.chrome.com/docs/devtools/network/overview"
+  },
+  "M01-4-3": {
+    "definition": "A revisão espaçada fortalece a recuperação de conceitos ao longo do tempo. Esta aula organiza revisões cumulativas de Internet, Web, HTTP, segurança, diagnóstico e comunicação técnica sem presumir que completar uma lista garante domínio.",
+    "deep": "Planeje duas revisões indicativas: uma após cerca de sete dias e outra após cerca de trinta dias, contados da conclusão da sua primeira tentativa, não da instalação do pacote. Na revisão, recupere ideias de memória antes de abrir o material. Compare desempenhos por explicações independentes, reconhecimento de erros e transferência de conhecimento.",
+    "example": "No dia inicial, você explicou 404 como “sem Internet”. Na revisão, responde: “o cliente recebeu uma resposta HTTP de recurso não encontrado; preciso verificar caminho, publicação e configuração”. A melhora é conceitual; não é medida apenas por quantidade de questões respondidas.",
+    "pitfall": "Não marque uma revisão como realizada automaticamente porque o prazo chegou; ela depende de uma nova tentativa real. O Atlas não cria lembretes nem comprova domínio por esse pacote. Evite copiar respostas antigas sem refazer o raciocínio.",
+    "exercise": "Registre no caderno a data da tentativa inicial; planeje revisões por volta dos dias +7 e +30. Em cada sessão, resolva as dez questões sem consultar a resposta anterior. Depois compare o raciocínio, documente lacunas e selecione um exercício novo.",
+    "questions": [
+      "Planejar revisões espaçadas realistas",
+      "Recuperar conceitos sem consultar respostas",
+      "Detectar e corrigir erros recorrentes",
+      "Demonstrar transferência em novo cenário"
+    ],
+    "reading": "RFC 9110 — https://www.rfc-editor.org/rfc/rfc9110.html ; MDN HTTP — https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview ; Chrome DevTools Network — https://developer.chrome.com/docs/devtools/network/overview"
   }
 }

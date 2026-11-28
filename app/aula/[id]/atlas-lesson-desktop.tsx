@@ -8,6 +8,7 @@ import {
   Lightbulb, ListTree, NotebookPen, Target,
 } from "lucide-react"
 import AtlasModuleExercises from "@/components/atlas-module-exercises"
+import Practice from "@/components/practice"
 import module01ExerciseSets from "@/lib/atlas-module01-exercise-sets.json"
 import module0205ExerciseSets from "@/lib/atlas-module02-05-exercise-sets.json"
 import type { ExerciseSet } from "@/lib/atlas-exercise-types"
@@ -89,7 +90,7 @@ export default function AtlasLessonDesktop({ lessonId, courseTitle, topicTitle, 
   const shownChapter: Chapter | undefined = localized?.chapter ?? chapter
   const shownSet: ExerciseSet | undefined = (localized?.exercise_set as unknown as ExerciseSet | undefined) ?? (moduleExerciseSets as unknown as Record<string, ExerciseSet>)[lessonId]
   const shownTopicTitle = localized?.chapter.title ?? topicTitle
-  const translatedNavigation = language === "en" || language === "es" ? C00_NAV_TRANSLATIONS[language] : null
+  const translatedNavigation = lessonId.startsWith("C00-") && (language === "en" || language === "es") ? C00_NAV_TRANSLATIONS[language] : null
   const visibleModuleTitle = translatedNavigation?.[Number(/^.+-(\d+)-\d+$/.exec(lessonId)?.[1] ?? 0)]?.title ?? moduleTitle
   const navTopic = (mi: number, ti: number, fallback: string) => translatedNavigation?.[mi]?.topics[ti] ?? fallback
   const localText = (pt: string, en: string, es: string) => language === "en" ? en : language === "es" ? es : pt
@@ -117,6 +118,7 @@ export default function AtlasLessonDesktop({ lessonId, courseTitle, topicTitle, 
     window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash)
   }
   const match = /^(.+)-(\d+)-(\d+)$/.exec(lessonId)
+  const courseCode = match?.[1] ?? "C00"
   const moduleIndex = Number(match?.[2] ?? 0)
   const topicIndex = Number(match?.[3] ?? 0)
   const nextId = modules[moduleIndex]?.topics[topicIndex + 1]
@@ -167,7 +169,7 @@ export default function AtlasLessonDesktop({ lessonId, courseTitle, topicTitle, 
           <nav className={styles.breadcrumb} aria-label="Caminho da aula">
             <Link href="/catalogo" className={styles.breadcrumbLink} title="Voltar para o catálogo de cursos"><ArrowLeft size={15} aria-hidden="true" /> {t("Cursos")}</Link>
             <span className={styles.breadcrumbSeparator} aria-hidden="true">›</span>
-            <Link href="/disciplina/C00" className={styles.breadcrumbLink} title="Voltar à visão geral da disciplina"><BookOpen size={15} aria-hidden="true" /> <span>{shownCourseTitle}</span></Link>
+            <Link href={`/disciplina/${courseCode}`} className={styles.breadcrumbLink} title="Voltar à visão geral da disciplina"><BookOpen size={15} aria-hidden="true" /> <span>{shownCourseTitle}</span></Link>
           </nav>
           <header className={styles.hero}>
             <div className={styles.heroIcon}><BrainCircuit size={41} aria-hidden="true" /></div>
@@ -190,6 +192,7 @@ export default function AtlasLessonDesktop({ lessonId, courseTitle, topicTitle, 
           {language !== "pt-BR" && !localized && <div role="status" className={styles.card}>{t("Português não traduzido")}</div>}
           {localized && <div role="status" className={styles.card}>{translationDraftNotice}</div>}
           <section id="atlas-panel-aula" role="tabpanel" aria-labelledby="atlas-tab-aula" hidden={tab !== "aula"} className={styles.tabPanel}>
+            {!shownLesson && !shownChapter && <div className={styles.card} role="status"><strong>Conteúdo ainda em desenvolvimento</strong><p>Este tópico está mapeado, mas ainda não possui texto didático validado.</p></div>}
             <div className={styles.objectives}>
               <h2><Target size={20} aria-hidden="true" /> {t("Objetivos da aula")}</h2>
               <ul>
@@ -214,16 +217,18 @@ export default function AtlasLessonDesktop({ lessonId, courseTitle, topicTitle, 
               <p>{shownLesson.example}</p>
             </section>}
             {(shownLesson?.code || shownChapter?.code) && <section className={styles.textSection}>
-              <h2><span className={styles.number}>{(shownChapter?.sections?.length ?? 0) + 2}</span> {t("Exemplo de algoritmo")}</h2>
-              <div className={styles.codeBox}><div className={styles.codeHeader}><FileText size={16} aria-hidden="true"/> {localText("Pseudocódigo — exemplo didático", "Pseudocode — educational example", "Pseudocódigo — ejemplo didáctico")}</div><pre>{shownChapter?.code ?? shownLesson?.code}</pre></div>
+              <h2><span className={styles.number}>{(shownChapter?.sections?.length ?? 0) + 2}</span> {lessonId.startsWith("C00-") ? t("Exemplo de algoritmo") : "Exemplo de código"}</h2>
+              <div className={styles.codeBox}><div className={styles.codeHeader}><FileText size={16} aria-hidden="true"/> {lessonId.startsWith("C00-") ? localText("Pseudocódigo — exemplo didático", "Pseudocode — educational example", "Pseudocódigo — ejemplo didáctico") : "Código — exemplo didático"}</div><pre>{shownChapter?.code ?? shownLesson?.code}</pre></div>
             </section>}
             {shownLesson?.exercise && <div className={styles.example}><strong>{t("Exercício orientador")}</strong><p>{shownLesson.exercise}</p></div>}
           </section>
 
           <section id="atlas-panel-exercicios" role="tabpanel" aria-labelledby="atlas-tab-exercicios" hidden={tab !== "exercicios"} className={styles.tabPanel}>
-            {Object.prototype.hasOwnProperty.call(moduleExerciseSets, lessonId)
-              ? <AtlasModuleExercises set={shownSet!} />
-              : <div className={styles.card}>{t("Ainda não há exercícios cadastrados para esta aula.")}</div>}
+            {shownSet
+              ? <AtlasModuleExercises set={shownSet} />
+              : questions.length > 0
+                ? <Practice lessonId={lessonId} questions={questions} />
+                : <div className={styles.card}>{t("Ainda não há exercícios cadastrados para esta aula.")}</div>}
           </section>
           <section id="atlas-panel-avaliacao" role="tabpanel" aria-labelledby="atlas-tab-avaliacao" hidden={tab !== "avaliacao"} className={styles.tabPanel}>
             <div className={styles.card}><h2><ClipboardCheck size={22} aria-hidden="true" />{localText("Avaliação de domínio", "Mastery assessment", "Evaluación del dominio")}</h2><p>{localText("Esta interface será integrada depois da análise e aprovação do protótipo de avaliação do Claude. Suas respostas atuais continuam na aba Exercícios. Nenhuma nota ou aprovação automática será inventada.", "This interface will be integrated after review and approval of the assessment prototype. Your existing answers remain in the Exercises tab. No grade or automatic approval will be fabricated.", "Esta interfaz se integrará después de revisar y aprobar el prototipo de evaluación. Tus respuestas actuales permanecen en la pestaña Ejercicios. No se inventará ninguna calificación ni aprobación automática.")}</p></div>
@@ -239,12 +244,12 @@ export default function AtlasLessonDesktop({ lessonId, courseTitle, topicTitle, 
         </div>
 
         <aside className={styles.summarySide} aria-label="Resumo da aula">
-          <section className={styles.card}><h2><ListTree size={21} aria-hidden="true" /> {t("Nesta aula você verá")}</h2><ol className={styles.summaryList}><li>{shownTopicTitle}</li>{shownChapter?.sections?.map(s => <li key={s.title}>{s.title}</li>)}{(shownLesson?.code || shownChapter?.code) && <li>{t("Exemplo de algoritmo")}</li>}</ol></section>
+          <section className={styles.card}><h2><ListTree size={21} aria-hidden="true" /> {t("Nesta aula você verá")}</h2><ol className={styles.summaryList}><li>{shownTopicTitle}</li>{shownChapter?.sections?.map(s => <li key={s.title}>{s.title}</li>)}{(shownLesson?.code || shownChapter?.code) && <li>{lessonId.startsWith("C00-") ? t("Exemplo de algoritmo") : "Exemplo de código"}</li>}</ol></section>
           <section className={`${styles.card} ${styles.tip}`}><h2><GraduationCap size={21} aria-hidden="true" /> {t("Importante")}</h2><p>{shownLesson?.pitfall || "Defina o problema, seus limites e os critérios antes de escolher uma solução."}</p></section>
         </aside>
 
         <nav className={styles.bottomNav} aria-label="Navegação entre aulas">
-          <Link href="/disciplina/C00" className={styles.navCard} aria-label="Voltar à visão geral do curso">
+          <Link href={`/disciplina/${courseCode}`} className={styles.navCard} aria-label="Voltar à visão geral do curso">
             <ListTree aria-hidden="true" />
             <span><small>Voltar</small><strong className={styles.navDesktopText}>Visão geral do curso</strong><strong className={styles.navMobileText}>Visão geral</strong></span>
           </Link>
