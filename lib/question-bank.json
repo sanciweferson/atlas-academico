@@ -666,5 +666,1113 @@
       "prompt": "Identifique uma limitação ou erro frequente associado a este conteúdo: Corrigir um bug sem conseguir construir um caso que o reproduza.",
       "answer": null
     }
+  ],
+  "M65-0-0": [
+    {
+      "kind": "Compreensão",
+      "prompt": "Explique o papel de React e o papel de React Native no desenvolvimento de um aplicativo.",
+      "answer": null
+    },
+    {
+      "kind": "Comparação",
+      "prompt": "Por que uma interface React Web não pode ser presumida compatível com componentes nativos? Apresente um exemplo.",
+      "answer": null
+    },
+    {
+      "kind": "Aplicação",
+      "prompt": "Descreva as três telas de um pequeno aplicativo mobile e justifique suas escolhas.",
+      "answer": null
+    }
+  ],
+  "M65-0-1": [
+    {
+      "kind": "Compreensão",
+      "prompt": "Diferencie Expo Go de uma development build.",
+      "answer": null
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "Um módulo nativo necessário não está disponível no Expo Go. Como você planeja testar o projeto?",
+      "answer": null
+    },
+    {
+      "kind": "Aplicação",
+      "prompt": "Apresente critérios para escolher o fluxo de ferramentas de um aplicativo de estudos.",
+      "answer": null
+    }
+  ],
+  "M65-0-2": [
+    {
+      "kind": "Compreensão",
+      "prompt": "Quais elementos mínimos compõem um ambiente para desenvolver e testar React Native?",
+      "answer": null
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "A aplicação falha ao abrir no dispositivo. Organize uma sequência de verificação e explique a ordem.",
+      "answer": null
+    },
+    {
+      "kind": "Segurança",
+      "prompt": "Por que não se deve instalar dependências sem verificar origem e compatibilidade?",
+      "answer": null
+    }
+  ],
+  "M65-0-3": [
+    {
+      "kind": "Compreensão",
+      "prompt": "Explique por que componentes, rotas e acesso a dados não precisam compartilhar o mesmo arquivo.",
+      "answer": null
+    },
+    {
+      "kind": "Aplicação",
+      "prompt": "Proponha uma estrutura de pastas para um pequeno aplicativo de estudos, justificando sua organização.",
+      "answer": null
+    },
+    {
+      "kind": "TypeScript",
+      "prompt": "Defina um tipo para uma aula com id, título e conclusão. Explique o valor dos tipos no projeto.",
+      "answer": null
+    }
+  ],
+  "M01-0-0": [
+    {
+      "kind": "Conceito",
+      "prompt": "Explique a diferença entre Internet e World Wide Web, com um exemplo de serviço que não seja uma página Web.",
+      "answer": "A Internet é a infraestrutura de redes interconectadas; a Web é um serviço que usa essa infraestrutura para acessar recursos, sobretudo por HTTP/HTTPS. O correio eletrônico é exemplo de outro serviço. Explique com suas próprias palavras."
+    },
+    {
+      "kind": "Vocabulário",
+      "prompt": "Qual é a diferença entre navegador, mecanismo de busca e servidor? Dê um exemplo da função de cada um.",
+      "answer": "Navegador é aplicativo cliente que solicita e exibe recursos Web; mecanismo de busca indexa/organiza resultados para pesquisa; servidor atende requisições e fornece recursos ou dados. O mecanismo de busca pode ser acessado pelo navegador, mas não é o próprio navegador."
+    },
+    {
+      "kind": "Análise",
+      "prompt": "Na URL https://exemplo.com/curso/aula?tema=web, identifique esquema, host, caminho e consulta.",
+      "answer": "Esquema: https; host: exemplo.com; caminho: /curso/aula; consulta: tema=web. O URL completo não é apenas o nome do domínio."
+    },
+    {
+      "kind": "Raciocínio",
+      "prompt": "Explique por que um computador pequeno pode atuar como servidor e um computador poderoso pode atuar como cliente.",
+      "answer": "Cliente e servidor descrevem papéis no protocolo: quem solicita e quem atende. Não são categorias determinadas pelo tamanho ou potência do equipamento."
+    },
+    {
+      "kind": "Sequência",
+      "prompt": "Descreva um caminho possível entre digitar uma URL HTTPS e visualizar uma página, sem afirmar que todas as visitas seguem exatamente a mesma sequência.",
+      "answer": "Interpretação da URL; possivelmente DNS; conexão ou reutilização de conexão; proteção TLS; requisição e resposta HTTP; análise de HTML e recursos relacionados; apresentação da página. Cache, HTTP/2 e HTTP/3, redirecionamentos etc. podem alterar as etapas."
+    },
+    {
+      "kind": "Interpretação",
+      "prompt": "O que significam, em linhas gerais, o método GET, o status 200 e o status 404 em HTTP?",
+      "answer": "GET solicita a representação de um recurso; 200 indica resultado bem-sucedido para a solicitação; 404 indica que o recurso solicitado não foi encontrado. Um 200, sozinho, não comprova funcionamento completo da interface."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "Um site não abre, mas outros serviços na Internet funcionam. Cite pelo menos três possíveis causas sem concluir de imediato que o problema é o Wi-Fi.",
+      "answer": "Exemplos: falha de DNS, servidor indisponível, erro de certificado/TLS, conexão bloqueada, redirecionamento incorreto, resposta HTTP de erro, problema de cache, erro de JavaScript. É necessário observar evidências."
+    },
+    {
+      "kind": "Prática",
+      "prompt": "Abra o DevTools em uma página pública e registre método, URL, status e tipo de conteúdo de uma requisição. O que cada informação permite concluir? Não inclua tokens ou dados privados.",
+      "answer": null
+    },
+    {
+      "kind": "Justificativa",
+      "prompt": "Por que um documento HTML recebido do servidor não determina sozinho a aparência final de uma página?",
+      "answer": "Porque CSS, layout, fontes, viewport, recursos externos e JavaScript podem influenciar o DOM e a renderização. O documento inicial não representa necessariamente todo o estado final."
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Uma pessoa diz: “Se meu navegador funciona, toda a Internet está funcionando”. Você concorda? Justifique com exemplos.",
+      "answer": "Não. O navegador pode abrir conteúdo em cache ou páginas específicas enquanto outros serviços e destinos falham. O sucesso de um recurso não testa toda a infraestrutura e os serviços da Internet."
+    }
+  ],
+  "M01-0-1": [
+    {
+      "kind": "Conceito",
+      "prompt": "Explique por que a Internet já existia antes da Web. Cite dois serviços ou usos anteriores à Web.",
+      "answer": "A infraestrutura de redes e seus protocolos precedem a Web. Correio eletrônico, transferência de arquivos e acesso remoto são exemplos de usos anteriores. A Web é um serviço posterior que usa redes já existentes."
+    },
+    {
+      "kind": "História",
+      "prompt": "O que representou a ARPANET de 1969? Por que é incorreto dizer que ela já era a Web?",
+      "answer": "Foi uma rede pioneira ligada à pesquisa e à interconexão de instituições. A Web, com hipertexto distribuído, URLs e HTTP, surgiu posteriormente; não estava presente na ARPANET inicial."
+    },
+    {
+      "kind": "Raciocínio",
+      "prompt": "Por que a adoção do TCP/IP na ARPANET em 1983 foi importante? Qual problema ajudava a resolver?",
+      "answer": "Adoção de protocolos comuns favoreceu comunicação/interoperabilidade e integração entre redes distintas. Não significou a disponibilização imediata de toda a Internet moderna."
+    },
+    {
+      "kind": "Sequência",
+      "prompt": "Organize e explique os marcos: proposta da Web (1989), ARPANET (1969), liberação de software pelo CERN (1993), TCP/IP na ARPANET (1983).",
+      "answer": "1969 ARPANET; 1983 TCP/IP; 1989 proposta da Web; 1993 software da Web em domínio público. Explique a contribuição de cada acontecimento."
+    },
+    {
+      "kind": "Análise",
+      "prompt": "Que problema Tim Berners-Lee procurava resolver ao propor a Web no CERN?",
+      "answer": "Facilitar organização, associação e compartilhamento de informações/documentos distribuídos entre pesquisadores e computadores por hipertexto e ferramentas interoperáveis."
+    },
+    {
+      "kind": "Vocabulário",
+      "prompt": "Diferencie hipertexto, navegador e servidor Web usando um exemplo fictício de laboratório.",
+      "answer": "Hipertexto relaciona conteúdos por links; navegador é cliente que solicita e apresenta recursos; servidor responde a solicitações de recursos. Os três exercem funções diferentes."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "Avalie a frase: “A Internet foi criada por Tim Berners-Lee em 1989”. Quais são os erros históricos e conceituais?",
+      "answer": "Berners-Lee propôs a Web em 1989; redes e protocolos relacionados à Internet já existiam. A Internet foi construída por muitas pessoas e organizações ao longo de décadas."
+    },
+    {
+      "kind": "Aplicação",
+      "prompt": "Compare correio eletrônico acessado em um programa de e-mail com webmail aberto no navegador. O que muda na interface e nos protocolos?",
+      "answer": "Ambos usam infraestrutura de rede; webmail tem interface Web (HTTPS/HTTP para navegador), enquanto cliente tradicional pode usar protocolos de e-mail. As tecnologias envolvidas não são idênticas."
+    },
+    {
+      "kind": "Justificativa",
+      "prompt": "Por que padrões compartilhados foram importantes para expandir a Web além de um laboratório?",
+      "answer": "Padrões permitem implementações compatíveis por equipes diferentes, em sistemas distintos, reduzindo dependência de um único fornecedor e favorecendo adoção."
+    },
+    {
+      "kind": "Prática",
+      "prompt": "Monte uma linha do tempo com seis marcos e suas consequências técnicas. Qual deles você considera mais importante para interoperabilidade, e por quê?",
+      "answer": null
+    }
+  ],
+  "M01-0-2": [
+    {
+      "kind": "Conceito",
+      "prompt": "Diferencie a responsabilidade de DNS e de HTTP ao acessar uma página.",
+      "answer": "DNS resolve nomes em informações de registros, como endereços IP; HTTP define a troca de requisições e respostas de recursos. DNS não envia o HTML ao navegador."
+    },
+    {
+      "kind": "Vocabulário",
+      "prompt": "Explique cliente e servidor usando o navegador e uma API. Um servidor também pode ser cliente?",
+      "answer": "Navegador solicita; serviço responde. Um servidor pode, por sua vez, solicitar dados de outro servidor, assumindo papel de cliente naquela comunicação."
+    },
+    {
+      "kind": "Análise",
+      "prompt": "Separe https://exemplo.com:443/curso/aula?modo=leitura#resumo em esquema, host, porta, caminho, consulta e fragmento.",
+      "answer": "https; exemplo.com; 443; /curso/aula; modo=leitura; resumo. O fragmento costuma ser processado pelo navegador, e não enviado ao servidor na requisição HTTP."
+    },
+    {
+      "kind": "Raciocínio",
+      "prompt": "Por que a mesma URL pode ser atendida por vários servidores ou endereços IP?",
+      "answer": "CDN, balanceamento, DNS e arquitetura distribuída permitem que diversos endereços/sistemas atendam um mesmo nome ou serviço."
+    },
+    {
+      "kind": "Comparação",
+      "prompt": "Explique uma diferença entre HTTP/1.1, HTTP/2 e HTTP/3 relevante ao transporte.",
+      "answer": "HTTP/1.1 e HTTP/2 normalmente usam TCP; HTTP/3 usa QUIC sobre UDP. Não é correto afirmar que todo HTTP usa sempre TCP."
+    },
+    {
+      "kind": "Interpretação",
+      "prompt": "Uma resposta HTTP 404 prova que o computador está desconectado? Justifique.",
+      "answer": "Não. Pode indicar justamente que a solicitação alcançou um serviço capaz de responder, mas o recurso solicitado não foi encontrado."
+    },
+    {
+      "kind": "Conceito",
+      "prompt": "Qual é o papel de TLS em HTTPS? Por que o cadeado não garante que um site seja honesto?",
+      "answer": "TLS ajuda a proteger a comunicação e autenticar o destino conforme certificados; isso não verifica a qualidade, veracidade ou honestidade do conteúdo."
+    },
+    {
+      "kind": "Investigação",
+      "prompt": "No DevTools, você encontra um documento, um CSS e uma imagem. Explique por que aparecem como requisições diferentes.",
+      "answer": "O HTML pode referenciar recursos externos e o navegador os solicita para completar a apresentação. Cache e otimizações podem influenciar o que aparece."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "A página carrega o texto HTML, mas a aparência está desorganizada. Formule duas hipóteses relacionadas à rede e aos recursos.",
+      "answer": "Falha de download do CSS, erro de URL de recurso, bloqueio de conteúdo, cache desatualizado ou erro de aplicação; investigar requisições e console."
+    },
+    {
+      "kind": "Prática",
+      "prompt": "Abra uma página pública, observe o Network e descreva o ciclo de uma requisição real: URL, método, status, tipo de recurso e uma limitação da sua observação.",
+      "answer": null
+    }
+  ],
+  "M01-0-3": [
+    {
+      "kind": "Interpretação",
+      "prompt": "Uma resposta HTTP 404 prova que o Wi-Fi está desligado? Explique a diferença entre resposta do servidor e falha de conexão.",
+      "answer": "Não. O 404 é uma resposta HTTP sobre um recurso não encontrado; uma falha de conexão pode impedir qualquer resposta HTTP do destino."
+    },
+    {
+      "kind": "Classificação",
+      "prompt": "Diferencie, em termos gerais, códigos HTTP 2xx, 3xx, 4xx e 5xx.",
+      "answer": "2xx sucesso da requisição; 3xx redirecionamento; 4xx erros classificados do cliente; 5xx erros do servidor. É necessário consultar cada código específico."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "A página HTML aparece sem estilos e o CSS retornou 404. Proponha duas verificações concretas.",
+      "answer": "Conferir URL e caminho do CSS na aba Network; verificar arquivo publicado, diferenças de maiúsculas/minúsculas e configuração de rotas."
+    },
+    {
+      "kind": "Comparação",
+      "prompt": "Uma falha de DNS e um erro HTTP 500 pertencem à mesma etapa? Justifique.",
+      "answer": "Não. DNS resolve nomes/endereços; HTTP 500 é uma resposta de erro interno do servidor ao processar uma requisição. A ordem e o tipo de falha diferem."
+    },
+    {
+      "kind": "Segurança",
+      "prompt": "Por que não é apropriado ignorar um aviso de certificado HTTPS para que uma página abra?",
+      "answer": "O aviso pode indicar falha na autenticação ou na segurança da conexão. Ignorá-lo remove proteção importante sem investigar a causa."
+    },
+    {
+      "kind": "Raciocínio",
+      "prompt": "Uma API responde 200, mas a tela apresenta um erro de JavaScript. O status 200 prova que tudo funcionou?",
+      "answer": "Não. O status relata o sucesso daquela requisição HTTP, não valida o formato dos dados nem o funcionamento do código que os consome."
+    },
+    {
+      "kind": "Análise",
+      "prompt": "Como o cache pode dificultar um diagnóstico após uma atualização do site?",
+      "answer": "Pode fornecer resposta anterior, ocultar alterações recentes ou evitar nova requisição ao servidor; é preciso examinar a origem do recurso e as políticas de cache."
+    },
+    {
+      "kind": "Método",
+      "prompt": "Descreva um teste controlado para investigar “uma imagem não aparece” sem alterar várias configurações ao mesmo tempo.",
+      "answer": "Registrar URL e sintoma; examinar requisição da imagem no Network; verificar status, tipo e caminho; testar uma hipótese por vez e documentar a evidência."
+    },
+    {
+      "kind": "Privacidade",
+      "prompt": "Quais dados de uma captura de Network não devem ser compartilhados publicamente? Por quê?",
+      "answer": "Cookies, tokens, Authorization, URLs privadas, identificadores e dados pessoais. Podem permitir acesso indevido ou expor informações sensíveis."
+    },
+    {
+      "kind": "Estudo de caso",
+      "prompt": "Uma página mostra conteúdo antigo, mas seus colegas veem a versão nova. Formule três hipóteses e proponha um teste seguro para uma delas.",
+      "answer": null
+    }
+  ],
+  "M01-1-0": [
+    {
+      "kind": "Conceito",
+      "prompt": "Por que \"servidor\" não significa necessariamente um computador físico único?",
+      "answer": "Porque servidor é papel de um serviço/processo, que pode ser executado em múltiplas instâncias e máquinas."
+    },
+    {
+      "kind": "Comparação",
+      "prompt": "Distinga cliente HTTP e usuário humano num acesso à Web.",
+      "answer": "O usuário opera a interface; o navegador ou outro aplicativo envia as requisições HTTP."
+    },
+    {
+      "kind": "Camadas",
+      "prompt": "Dê uma função típica de IP, transporte e HTTP.",
+      "answer": "IP encaminha pacotes entre redes; transporte comunica processos; HTTP define semântica de requisições/respostas de aplicação."
+    },
+    {
+      "kind": "Correção",
+      "prompt": "\"Todo HTTP sempre usa TCP.\" Está correto?",
+      "answer": "Não. HTTP/3 usa QUIC sobre UDP; HTTP/1.1 e HTTP/2 normalmente usam TCP."
+    },
+    {
+      "kind": "Análise",
+      "prompt": "O caminho /perfil numa URL precisa representar um arquivo de mesmo nome no servidor?",
+      "answer": "Não; pode ser uma rota lógica cujo conteúdo é gerado dinamicamente."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "Uma página retorna HTML mas falha ao carregar uma imagem. Isso prova que todo o servidor caiu?",
+      "answer": "Não. Recursos são requisitados separadamente; a falha pode estar no caminho, permissão, cache ou serviço de imagem."
+    },
+    {
+      "kind": "Segurança",
+      "prompt": "HTTPS garante que tudo que aparece numa página seja verdadeiro?",
+      "answer": "Não. HTTPS protege a comunicação em trânsito e ajuda a autenticar o servidor, mas não valida a veracidade do conteúdo."
+    },
+    {
+      "kind": "Arquitetura",
+      "prompt": "Explique por que uma CDN pode mudar o trajeto observado de uma requisição.",
+      "answer": "Um nó intermediário pode responder com conteúdo em cache, sem ir à origem em toda solicitação."
+    },
+    {
+      "kind": "Modelo",
+      "prompt": "Cite uma limitação de um desenho com apenas navegador e servidor.",
+      "answer": "Ele omite DNS, roteadores, TLS, proxies, cache, CDNs, múltiplos serviços e chamadas de recursos adicionais."
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Desenhe e justifique o fluxo de uma página que usa API, indicando pelo menos uma incerteza que exigiria observação real.",
+      "answer": null
+    }
+  ],
+  "M01-1-1": [
+    {
+      "kind": "Identificação",
+      "prompt": "Separe esquema, host, caminho, consulta e fragmento de https://site.test/curso?id=12#cap2.",
+      "answer": "Esquema https; host site.test; caminho /curso; consulta id=12; fragmento cap2."
+    },
+    {
+      "kind": "Conceito",
+      "prompt": "O fragmento #cap2 costuma ser enviado ao servidor no alvo da requisição HTTP?",
+      "answer": "Não. É usado pelo cliente para navegação/identificação de fragmento do recurso."
+    },
+    {
+      "kind": "DNS",
+      "prompt": "Se uma página abriu sem consulta DNS visível, isso significa que DNS não existe?",
+      "answer": "Não. Informações podem ter vindo de cache, configuração local ou mecanismo anterior."
+    },
+    {
+      "kind": "Transporte",
+      "prompt": "Explique por que nem sempre ocorre nova conexão para cada arquivo de uma página.",
+      "answer": "Conexões podem ser reutilizadas e multiplexar requisições, dependendo do protocolo e navegador."
+    },
+    {
+      "kind": "HTTP",
+      "prompt": "Diferencie método GET de status 200.",
+      "answer": "GET é método da requisição; 200 é código de status da resposta, geralmente indicando sucesso."
+    },
+    {
+      "kind": "Cabeçalhos",
+      "prompt": "Para que servem Content-Type e Cache-Control, em termos gerais?",
+      "answer": "Content-Type indica tipo de mídia da representação; Cache-Control fornece diretivas para mecanismos de cache."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "Um erro na Console após HTML 200 prova falha DNS?",
+      "answer": "Não. O HTML pode ter chegado corretamente e o JavaScript falhar na execução."
+    },
+    {
+      "kind": "Status",
+      "prompt": "Por que ausência de resposta de rede não deve ser descrita automaticamente como HTTP 404?",
+      "answer": "404 exige uma resposta HTTP; falha antes de obter resposta não oferece esse código."
+    },
+    {
+      "kind": "Investigação",
+      "prompt": "Quais informações mínimas você anotaria ao observar uma requisição no Network?",
+      "answer": "Método, URL/recurso, status quando existente, tipo, momento/tempo e origem da observação, sem expor credenciais."
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Uma URL redireciona e outra etapa usa cache. Explique por que a sequência pode diferir do fluxo simplificado estudado.",
+      "answer": null
+    }
+  ],
+  "M01-1-2": [
+    {
+      "kind": "Classificação",
+      "prompt": "Por que erro DNS não equivale a HTTP 500?",
+      "answer": "DNS é etapa de resolução de nomes; 500 é resposta HTTP do servidor após uma requisição atendida com falha."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "Uma página sem estilo apresenta CSS 404 no Network. O que você verificaria primeiro?",
+      "answer": "URL do recurso, caminho de importação e publicação; não mudar configurações aleatórias."
+    },
+    {
+      "kind": "Contraexemplo",
+      "prompt": "Dê um caso em que HTML 200 não significa aplicativo funcionando.",
+      "answer": "HTML pode responder 200 enquanto JavaScript falha ou uma API retorna erro."
+    },
+    {
+      "kind": "Segurança",
+      "prompt": "Por que não é adequado ignorar alerta de certificado HTTPS?",
+      "answer": "Pode indicar falha de autenticação/proteção da conexão; contorná-lo arrisca segurança."
+    },
+    {
+      "kind": "Raciocínio",
+      "prompt": "Um 404 prova que o servidor inteiro saiu do ar?",
+      "answer": "Não. O recurso pode estar ausente enquanto outros recursos são atendidos normalmente."
+    },
+    {
+      "kind": "Mecanismo",
+      "prompt": "O que um código 302 costuma indicar?",
+      "answer": "Redirecionamento temporário para outro recurso; é preciso observar o contexto e semântica específica."
+    },
+    {
+      "kind": "Interpretação",
+      "prompt": "Uma API responde 200, mas o JavaScript apresenta TypeError. Qual painel consultar?",
+      "answer": "Console para erro de execução e Network para verificar a resposta e o formato dos dados."
+    },
+    {
+      "kind": "Método",
+      "prompt": "Explique a sequência observação, hipótese, previsão, teste e conclusão.",
+      "answer": "Registrar sintoma, sugerir causa, prever sinal observável, testar uma variável e aceitar/revisar a explicação segundo evidências."
+    },
+    {
+      "kind": "Privacidade",
+      "prompt": "Que informação você deve ocultar antes de enviar capturas do DevTools?",
+      "answer": "Cookies, cabeçalhos Authorization, tokens, identificadores sensíveis e dados pessoais."
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Crie um relatório curto para uma falha inédita com duas hipóteses e teste que as diferencie.",
+      "answer": null
+    }
+  ],
+  "M01-1-3": [
+    {
+      "kind": "Conceito",
+      "prompt": "Por que conhecer os componentes de uma URL é um pré-requisito útil para diagnosticar uma requisição?",
+      "answer": "Porque permite distinguir esquema, host, caminho, consulta e fragmento e formular hipóteses sobre o recurso solicitado sem confundir identificador com endereço IP."
+    },
+    {
+      "kind": "Comparação",
+      "prompt": "Qual a diferença entre uma falha de DNS e uma resposta HTTP 404?",
+      "answer": "Falha DNS afeta resolução de nome e pode ocorrer antes de comunicação HTTP; 404 é um status recebido em uma resposta HTTP."
+    },
+    {
+      "kind": "Modelo",
+      "prompt": "Explique por que o navegador pode carregar uma página sem fazer nova consulta DNS.",
+      "answer": "Pode haver informação em cache, conexão reutilizada ou outra forma de evitar nova resolução, conforme implementação e estado."
+    },
+    {
+      "kind": "Raciocínio",
+      "prompt": "Qual a diferença entre a ação de clicar em um link e uma requisição HTTP?",
+      "answer": "Clique é uma ação de interface do usuário; o software decide se e como solicita recursos e pode utilizar cache ou navegação interna."
+    },
+    {
+      "kind": "Segurança",
+      "prompt": "Por que HTTPS não garante que uma informação publicada seja verdadeira?",
+      "answer": "TLS protege a comunicação em trânsito e autenticação do serviço sob condições adequadas, não verifica a veracidade semântica do conteúdo."
+    },
+    {
+      "kind": "Camadas",
+      "prompt": "“HTTP/3 usa TCP obrigatoriamente.” Corrija a frase.",
+      "answer": "HTTP/3 utiliza QUIC sobre UDP; outros usos de HTTP, como HTTP/1.1 e HTTP/2, frequentemente usam TCP."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "O documento HTML carregou, mas imagens falham. Qual suposição inicial você deve evitar?",
+      "answer": "Evitar concluir que o servidor inteiro caiu; cada recurso pode ter caminho, cache, permissão e resposta próprios."
+    },
+    {
+      "kind": "Evidência",
+      "prompt": "Uma tela de erro mostra “não foi possível conectar”. Por que não devemos escrever “o servidor respondeu 500”?",
+      "answer": "Sem observar uma resposta HTTP não há base para atribuir um status; a falha pode ter ocorrido antes do protocolo de aplicação."
+    },
+    {
+      "kind": "Aplicação",
+      "prompt": "Descreva um teste para diferenciar falha de CSS de falha de JavaScript numa página sem formatação.",
+      "answer": "Examinar Network para solicitações CSS e seus resultados; verificar Console para erros de script; comparar efeito da remoção/alteração controlada de estilos, sem modificar produção."
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Escolha uma falha inédita de navegação e construa um mapa de camadas com duas hipóteses, evidências esperadas e teste decisivo.",
+      "answer": null
+    }
+  ],
+  "M01-2-0": [
+    {
+      "kind": "Método",
+      "prompt": "Por que “o site está quebrado” é um registro insuficiente para diagnosticar?",
+      "answer": "Não delimita ação, página, ambiente, resultado esperado nem sintoma observável; não permite reprodução confiável."
+    },
+    {
+      "kind": "Ferramenta",
+      "prompt": "Quando o painel Network é mais adequado que o Console?",
+      "answer": "Ao investigar requisições, recursos, URLs, status e temporizações; Console é útil para erros de execução e mensagens."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "Uma folha CSS responde 404. Cite duas hipóteses e um teste para distingui-las.",
+      "answer": "Ex.: URL de importação incorreta ou arquivo ausente no build. Conferir URL solicitada, configuração de caminhos e artefatos publicados."
+    },
+    {
+      "kind": "Interpretação",
+      "prompt": "Por que um HTML 200 não comprova que toda a aplicação funciona?",
+      "answer": "Recursos adicionais, scripts, APIs e estados da aplicação podem falhar separadamente."
+    },
+    {
+      "kind": "Precisão",
+      "prompt": "O que significa uma entrada Network marcada como proveniente de cache?",
+      "answer": "Que o recurso pode ter sido atendido por armazenamento/cache; não representa necessariamente nova transferência externa."
+    },
+    {
+      "kind": "Ferramenta",
+      "prompt": "Uma regra CSS carregou, mas não altera um elemento. Qual painel ajuda a investigar?",
+      "answer": "Elements e as visões Styles/Computed, conferindo seleção, cascata, media queries e herança."
+    },
+    {
+      "kind": "Segurança",
+      "prompt": "Por que não devemos compartilhar um HAR bruto de uma sessão autenticada?",
+      "answer": "Pode conter cookies, tokens, cabeçalhos e dados pessoais ou sensíveis."
+    },
+    {
+      "kind": "Hipótese",
+      "prompt": "O Console exibe TypeError após uma resposta de API 200. Que hipótese merece teste?",
+      "answer": "Incompatibilidade do formato de resposta com as suposições do código; verificar estrutura real dos dados e linha da exceção."
+    },
+    {
+      "kind": "Procedimento",
+      "prompt": "Explique a diferença entre observação e hipótese usando o exemplo “imagem não aparece”.",
+      "answer": "Observação: imagem ausente/status específico no Network. Hipótese: URL incorreta, bloqueio, recurso inexistente ou estilo que oculta imagem; exigir teste."
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Elabore um pequeno relatório de diagnóstico para uma falha simulada, incluindo evidência, duas hipóteses e teste distintivo.",
+      "answer": null
+    }
+  ],
+  "M01-2-1": [
+    {
+      "kind": "Fonte",
+      "prompt": "Qual a diferença entre uma especificação normativa e um tutorial introdutório?",
+      "answer": "Especificação define requisitos e comportamentos dentro de um escopo; tutorial orienta o aprendizado e pode simplificar ou omitir exceções."
+    },
+    {
+      "kind": "Pesquisa",
+      "prompt": "Onde procurar a definição técnica dos elementos e do parsing HTML?",
+      "answer": "No HTML Living Standard mantido pelo WHATWG, consultando seções relevantes; guias da MDN podem apoiar o estudo."
+    },
+    {
+      "kind": "Protocolo",
+      "prompt": "Qual fonte primária seria adequada para estudar semântica de métodos e status HTTP?",
+      "answer": "RFC 9110, entre os documentos modernos da especificação HTTP; verificar a seção e seu contexto."
+    },
+    {
+      "kind": "Referência",
+      "prompt": "Por que citar apenas “a Internet diz que…” não sustenta uma explicação técnica?",
+      "answer": "Não identifica fonte, autoridade, versão, trecho ou condições de validade; impede verificação independente."
+    },
+    {
+      "kind": "Atualização",
+      "prompt": "Por que uma afirmação antiga sobre HTTP e TCP pode ser inadequada hoje?",
+      "answer": "HTTP/3 utiliza QUIC sobre UDP; generalizações antigas podem ignorar versões e extensões."
+    },
+    {
+      "kind": "Comparação",
+      "prompt": "A MDN e a especificação WHATWG possuem exatamente a mesma função? Explique.",
+      "answer": "Não. MDN fornece guias e referências pedagógicas; WHATWG mantém especificações, incluindo requisitos normativos do HTML."
+    },
+    {
+      "kind": "Precisão",
+      "prompt": "Por que o fato de um navegador mostrar um documento HTML não comprova sua conformidade?",
+      "answer": "Navegadores recuperam vários erros de marcação; renderização tolerante não é sinônimo de validade ou conformidade."
+    },
+    {
+      "kind": "Interpretação",
+      "prompt": "O que você deve verificar antes de dizer que determinada API Web funciona em todos os navegadores?",
+      "answer": "Compatibilidade, versões, contexto de execução, limitações de segurança e resultados de teste nos navegadores-alvo."
+    },
+    {
+      "kind": "Aplicação",
+      "prompt": "Monte uma referência técnica para uma afirmação sobre URL, incluindo seção e uma ressalva.",
+      "answer": "Ex.: WHATWG URL Standard, seção relevante para componentes/fragmentos; resumir com precisão que fragmento é processado no cliente e citar endereço e data de consulta."
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Escolha uma alegação técnica inédita, compare fonte primária e didática, registre divergências aparentes e apresente um teste.",
+      "answer": null
+    }
+  ],
+  "M01-2-2": [
+    {
+      "kind": "Identificação",
+      "prompt": "Qual diferença entre uma navegação completa e uma linha individual de requisição no Network?",
+      "answer": "Uma página pode disparar diversas requisições para recursos independentes, cada linha representa um evento/recurso registrado."
+    },
+    {
+      "kind": "Análise",
+      "prompt": "Se /pagina responde 200 e /style.css responde 404, qual conclusão é apoiada pelas evidências?",
+      "answer": "O documento principal recebeu sucesso HTTP; o arquivo CSS solicitado não foi encontrado naquele contexto. A aparência pode ser afetada."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "Por que 200 na API não prova que a lista de produtos será exibida corretamente?",
+      "answer": "O corpo pode ser vazio, inesperado ou o JavaScript pode falhar ao renderizar; status HTTP não verifica a lógica da interface."
+    },
+    {
+      "kind": "Interpretação",
+      "prompt": "Um navegador mostra falha de resolução DNS. Você pode escrever que recebeu HTTP 404? Justifique.",
+      "answer": "Não. Uma falha de DNS pode ocorrer antes de qualquer troca de mensagens HTTP, então não há prova de resposta 404."
+    },
+    {
+      "kind": "Aplicação",
+      "prompt": "Quais quatro campos você registraria para investigar o carregamento de CSS sem divulgar credenciais?",
+      "answer": "Método, URL sanitizada, status ou erro e tipo/iniciador; complementados por contexto e observação."
+    },
+    {
+      "kind": "Evidência",
+      "prompt": "Por que um waterfall lento não demonstra, sozinho, que o servidor está com problema?",
+      "answer": "Pode envolver fila, rede, negociação, transferência, cache e condições do cliente. É necessário examinar fases e comparar observações."
+    },
+    {
+      "kind": "Cache",
+      "prompt": "Como planejar comparação entre recarga com cache ativo e desativado?",
+      "answer": "Declarar ambiente, realizar duas execuções, registrar diferenças, isolar outras variáveis e lembrar que outros caches/Service Workers podem intervir."
+    },
+    {
+      "kind": "Segurança",
+      "prompt": "Quais campos nunca devem aparecer em prints de tráfego compartilhados publicamente?",
+      "answer": "Cookies, tokens, Authorization, URLs com credenciais, dados pessoais e outros segredos."
+    },
+    {
+      "kind": "Hipótese",
+      "prompt": "Um script aparece como initiator de uma requisição que falhou. O que é observado e o que ainda é hipótese?",
+      "answer": "Observado: o DevTools atribui a iniciação àquele script; a causa da falha e seu impacto dependem de testes adicionais."
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Crie um relatório de diagnóstico com duas hipóteses concorrentes para uma página sem imagens e descreva testes distintos.",
+      "answer": null
+    }
+  ],
+  "M01-2-3": [
+    {
+      "kind": "Classificação",
+      "prompt": "Explique a diferença entre falha de resolução DNS e resposta HTTP 500.",
+      "answer": "DNS pode falhar antes da conexão HTTP; 500 é um status gerado por servidor ao atender requisição."
+    },
+    {
+      "kind": "Segurança",
+      "prompt": "Por que não se deve orientar usuários a ignorar aviso de certificado TLS?",
+      "answer": "Porque a validação de identidade e proteção da conexão podem estar comprometidas; ignorar o aviso cria risco de interceptação."
+    },
+    {
+      "kind": "Comparação",
+      "prompt": "Em linhas gerais, como 401 difere de 403?",
+      "answer": "401 envolve ausência de credenciais válidas/desafio de autenticação; 403 indica recusa do servidor ao pedido compreendido."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "Se uma imagem responde 404 e o HTML principal responde 200, qual hipótese inicial é razoável?",
+      "answer": "O recurso da imagem pode estar ausente, em caminho incorreto ou não publicado; o documento principal foi atendido."
+    },
+    {
+      "kind": "Limites",
+      "prompt": "Por que um status 500 não permite apontar qual função no back-end falhou?",
+      "answer": "É um código genérico; é preciso correlacionar logs, request IDs e outras evidências."
+    },
+    {
+      "kind": "Aplicação",
+      "prompt": "Quais informações mínimas devem constar num relatório de falha reproduzível?",
+      "answer": "Ação e passos, ambiente, URL sanitizada, esperado, observado, evidências e teste realizado."
+    },
+    {
+      "kind": "Interpretação",
+      "prompt": "Explique por que timeout não deve ser registrado como HTTP 408 sem evidência.",
+      "answer": "Timeout de conexão/cliente pode ocorrer sem resposta HTTP; 408 tem semântica própria e exige status efetivamente recebido."
+    },
+    {
+      "kind": "Investigação",
+      "prompt": "Qual papel do Console ao lado do Network quando uma API responde 200 mas a tela permanece vazia?",
+      "answer": "Verificar erros de JavaScript, manipulação de dados e renderização que não são explicados apenas pelo status."
+    },
+    {
+      "kind": "Método",
+      "prompt": "Como testar duas hipóteses sem modificar várias condições de uma vez?",
+      "answer": "Controlar ambiente e alterar uma variável por tentativa, registrando evidências e reavaliando."
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Construa uma matriz com quatro sintomas, hipóteses alternativas e testes seguros. Explique limites das conclusões.",
+      "answer": null
+    }
+  ],
+  "M01-3-0": [
+    {
+      "kind": "Objetivo",
+      "prompt": "Formule um problema de investigação para uma página local, com resultado esperado e observação.",
+      "answer": "Ex.: verificar se HTML, CSS e imagem são solicitados e atendidos; anotar situação real observada."
+    },
+    {
+      "kind": "Escopo",
+      "prompt": "Por que projeto próprio é preferível ao teste invasivo em site de terceiros?",
+      "answer": "Permite instrumentação autorizada e ajustes reversíveis; evita riscos legais, operacionais e de exposição."
+    },
+    {
+      "kind": "Modelo",
+      "prompt": "Descreva o caminho conceitual da navegação e indique duas etapas que podem ser omitidas por cache/conexão reutilizada.",
+      "answer": "Navegador identifica URL, pode resolver host, comunicar, receber HTTP e renderizar; DNS novo e transferência de recurso podem ser evitados por cache/reuso."
+    },
+    {
+      "kind": "Coleta",
+      "prompt": "Quais três tipos de recursos você escolheria e que dado registraria de cada um?",
+      "answer": "Documento, folha CSS e imagem ou API; método, URL sanitizada, status/erro e efeito na UI."
+    },
+    {
+      "kind": "Evidências",
+      "prompt": "Por que HTML 200 e tela em branco não são necessariamente contraditórios?",
+      "answer": "Documento pode ter sido recebido, mas script ou renderização pode falhar; é necessário verificar Console e DOM."
+    },
+    {
+      "kind": "Hipótese",
+      "prompt": "Crie duas hipóteses distintas para CSS ausente e uma verificação para cada.",
+      "answer": "Caminho incorreto: verificar href/URL; folha entregue mas estilo inaplicável: examinar regras, seletores e elementos."
+    },
+    {
+      "kind": "Privacidade",
+      "prompt": "O que fazer antes de compartilhar uma captura de Network?",
+      "answer": "Remover cookies, Authorization, tokens, parâmetros sensíveis e dados pessoais; preferir exemplo fictício."
+    },
+    {
+      "kind": "Método",
+      "prompt": "Como manter a investigação reproduzível se comparar carregamentos com e sem cache?",
+      "answer": "Registrar ambiente, mesma ação, alteração controlada de cache, horários e diferenças observadas."
+    },
+    {
+      "kind": "Comunicação",
+      "prompt": "Qual diferença entre “foi observado um 404” e “o arquivo não foi publicado”?",
+      "answer": "Primeira é observação da resposta; segunda é hipótese possível que requer checagem de publicação/roteamento."
+    },
+    {
+      "kind": "Projeto final",
+      "prompt": "Escreva um pequeno relatório com 3 recursos, duas hipóteses, testes seguros e conclusões com limites explícitos.",
+      "answer": null
+    }
+  ],
+  "M01-3-1": [
+    {
+      "kind": "Compreensão",
+      "prompt": "Por que uma página HTML pode aparecer mesmo que o CSS referenciado falhe?",
+      "answer": "HTML e CSS são recursos independentes; o documento pode ser recebido e renderizado com estilos padrão apesar da falha da folha externa."
+    },
+    {
+      "kind": "Identificação",
+      "prompt": "Qual é a função de href em um elemento link com rel=\"stylesheet\"?",
+      "answer": "Indicar o endereço da folha de estilos a ser solicitada pelo navegador."
+    },
+    {
+      "kind": "Método",
+      "prompt": "Por que executar um servidor HTTP local ajuda a estudar respostas e cabeçalhos?",
+      "answer": "Porque a navegação por http:// produz intercâmbio HTTP observável, diferente de abrir diretamente o arquivo sob file://."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "A página recebeu 200 e a imagem recebeu 404. O que foi efetivamente demonstrado?",
+      "answer": "O documento teve resposta HTTP bem-sucedida; o caminho requisitado da imagem não foi encontrado naquele contexto. A causa exata requer investigação."
+    },
+    {
+      "kind": "Segurança",
+      "prompt": "Qual risco existe ao executar http.server dentro da raiz do projeto real?",
+      "answer": "Pode expor arquivos e segredos servidos pelo diretório; use pasta isolada e bind 127.0.0.1, sem considerar o servidor apropriado para produção."
+    },
+    {
+      "kind": "Aplicação",
+      "prompt": "Descreva como testar de modo reversível a hipótese de que uma folha CSS ausente altera a aparência.",
+      "answer": "Renomear temporariamente o arquivo, recarregar, observar request e aparência, registrar resultado, restaurar o nome."
+    },
+    {
+      "kind": "Acessibilidade",
+      "prompt": "Quando alt=\"\" é apropriado em uma imagem e quando não é?",
+      "answer": "Em imagem puramente decorativa; quando transmite informação, alt deve representar sua função ou conteúdo relevante."
+    },
+    {
+      "kind": "Interpretação",
+      "prompt": "É correto afirmar que um status 200 da folha CSS prova que todas as regras foram aplicadas? Justifique.",
+      "answer": "Não; o status descreve a resposta HTTP. Seletor incorreto, cascata, parse ou outras condições ainda podem impedir o efeito pretendido."
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Explique por que um experimento em file:// pode diferir do mesmo conteúdo servido em http://.",
+      "answer": "São esquemas e contextos diferentes, com condições de origem e transferência distintas; file:// não oferece resposta HTTP típica do documento."
+    },
+    {
+      "kind": "Projeto independente",
+      "prompt": "Descreva seu experimento: arquivos, servidor, dois recursos, hipótese, resultado observado e como você reverteu a falha.",
+      "answer": null
+    }
+  ],
+  "M01-3-2": [
+    {
+      "kind": "Conceito",
+      "prompt": "Explique a diferença entre resultado esperado e observado em um teste Web.",
+      "answer": "Esperado é comportamento definido antes; observado é o comportamento registrado durante a execução."
+    },
+    {
+      "kind": "Critério",
+      "prompt": "Reescreva “minha página funciona bem” como dois critérios verificáveis.",
+      "answer": "Ex.: documento retorna resposta bem-sucedida e folha CSS solicitada recebe o recurso esperado; critérios podem incluir teclado/zoom."
+    },
+    {
+      "kind": "Matriz",
+      "prompt": "Quais campos mínimos tornam um caso de teste reproduzível?",
+      "answer": "Identificação, objetivo, pré-condição/ambiente, ação, esperado, observado, evidência e estado."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "Uma ferramenta informou 200 para index.html. Isso aprova todos os links? Por quê?",
+      "answer": "Não; links e recursos têm endereços próprios e precisam de testes independentes."
+    },
+    {
+      "kind": "Acessibilidade",
+      "prompt": "Por que somente uma pontuação automática não certifica acessibilidade?",
+      "answer": "Ferramentas cobrem subconjuntos; avaliação manual, contexto e experiência de usuários também importam."
+    },
+    {
+      "kind": "Rede",
+      "prompt": "Que condições precisam ser registradas ao comparar tempos de carregamento?",
+      "answer": "Ambiente, navegador, ação, cache, recursos, rede e repetição, dentre outras relevantes."
+    },
+    {
+      "kind": "Relato",
+      "prompt": "Como descrever um bug de CSS ausente sem declarar uma causa não comprovada?",
+      "answer": "Registrar passos, status/erro do recurso, aparência observada e hipótese separada, marcada como provisória."
+    },
+    {
+      "kind": "Revisão",
+      "prompt": "Qual é a diferença entre retestar uma correção e executar teste de regressão?",
+      "answer": "Primeiro verifica o defeito corrigido; segundo verifica que outros comportamentos não foram prejudicados."
+    },
+    {
+      "kind": "Segurança",
+      "prompt": "Que informações devem ser removidas de logs ou capturas antes de compartilhar um relatório?",
+      "answer": "Credenciais, tokens, cookies, Authorization, informações pessoais e URLs com parâmetros sensíveis."
+    },
+    {
+      "kind": "Entrega",
+      "prompt": "Elabore uma matriz com seis testes reais do seu projeto, evidências obtidas e justificativa para cada conclusão.",
+      "answer": null
+    }
+  ],
+  "M01-3-3": [
+    {
+      "kind": "Distinção",
+      "prompt": "Uma página com JavaScript no navegador é necessariamente dinâmica no servidor? Justifique.",
+      "answer": "Não. Arquivos estáticos podem incluir JavaScript; a dinâmica do servidor depende da geração/resposta e dos serviços envolvidos."
+    },
+    {
+      "kind": "Responsabilidade",
+      "prompt": "Por que ocultar um botão no frontend não substitui autorização no backend?",
+      "answer": "O cliente pode ser manipulado; o serviço responsável por dados e operações sensíveis precisa verificar permissões."
+    },
+    {
+      "kind": "Cache",
+      "prompt": "Quando cache agressivo pode prejudicar uma aplicação?",
+      "answer": "Quando há risco de dados obsoletos, respostas personalizadas mal tratadas ou políticas inadequadas para informação privada."
+    },
+    {
+      "kind": "Arquitetura",
+      "prompt": "Um site público de documentação precisa obrigatoriamente de servidor de aplicação próprio?",
+      "answer": "Não. Conteúdo estático pode ser distribuído por hospedagem estática/CDN conforme os requisitos."
+    },
+    {
+      "kind": "CDN",
+      "prompt": "Por que CDN não substitui controle de acesso?",
+      "answer": "CDN distribui/armazenha recursos sob regras, mas não é garantia automática de autenticação e autorização corretas."
+    },
+    {
+      "kind": "Comparação",
+      "prompt": "Cite quatro critérios para comparar duas formas de hospedar uma aplicação Web.",
+      "answer": "Segurança, manutenção, custo, desempenho, disponibilidade, observabilidade e privacidade, conforme o cenário."
+    },
+    {
+      "kind": "Renderização",
+      "prompt": "Por que escolher renderização no servidor não garante uma interface acessível?",
+      "answer": "Acessibilidade depende do HTML final, semântica, interações e testes, não só do local de renderização."
+    },
+    {
+      "kind": "Cenário",
+      "prompt": "Qual requisito diferencia mais claramente um guia público de um painel de notas privadas?",
+      "answer": "Necessidade de autenticação/autorização e tratamento de informações específicas de cada usuário."
+    },
+    {
+      "kind": "Decisão",
+      "prompt": "Como justificar uma recomendação se você ainda não mediu desempenho e custos?",
+      "answer": "Explicitar pressupostos, critérios e incertezas; propor medições antes de decisão irreversível."
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Compare duas arquiteturas para o Atlas em dois cenários e defenda sua escolha com riscos e gatilho de revisão.",
+      "answer": null
+    }
+  ],
+  "M01-4-0": [
+    {
+      "kind": "Definições",
+      "prompt": "Explique por que Internet e Web não são sinônimos, oferecendo um serviço da Internet que não exija uma página Web.",
+      "answer": "Internet é a infraestrutura de redes; Web é sistema de recursos acessados tipicamente por HTTP. E-mail via SMTP é exemplo de serviço distinto."
+    },
+    {
+      "kind": "Análise",
+      "prompt": "Uma URL usa HTTPS e nome de domínio. Diferencie DNS, TLS e HTTP no processo de acesso.",
+      "answer": "DNS auxilia a resolução de nomes; TLS protege/autentica o canal configurado; HTTP expressa requisições e respostas da aplicação."
+    },
+    {
+      "kind": "Interpretação",
+      "prompt": "Document retorna 200, CSS retorna 404. O que você pode concluir e o que ainda precisa verificar?",
+      "answer": "O documento recebeu resposta de sucesso e o caminho solicitado de CSS não foi encontrado. Verificar URL, servidor, cache e configuração antes de fixar causa-raiz."
+    },
+    {
+      "kind": "Justificativa",
+      "prompt": "Por que status 500 não prova necessariamente defeito no computador de quem acessa?",
+      "answer": "500 representa erro interno do servidor que respondeu. Sem outras evidências não atribui defeito ao cliente."
+    },
+    {
+      "kind": "Conceitual",
+      "prompt": "Explique as diferenças entre cliente, servidor e recurso em um exemplo de página com imagem.",
+      "answer": "Navegador faz requisições, serviço HTTP responde, documento e imagem são recursos potencialmente requisitados separadamente."
+    },
+    {
+      "kind": "Aplicação",
+      "prompt": "Compare requisição GET e POST sem afirmar que POST é, por si só, criptografado.",
+      "answer": "GET solicita representação; POST submete dados para processamento conforme semântica do recurso. Confidencialidade depende de TLS/HTTPS e do tratamento da aplicação."
+    },
+    {
+      "kind": "Erro conceitual",
+      "prompt": "Analise a frase: “se tem cadeado, o site é confiável em tudo”. Explique os limites.",
+      "answer": "HTTPS protege canal e autentica endpoint segundo validação, mas não atesta honestidade, qualidade ou segurança integral do conteúdo e servidor."
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "Uma página abre, porém uma imagem falha. Dê três hipóteses verificáveis, sem inventar evidências.",
+      "answer": "Exemplos: caminho incorreto, recurso ausente, bloqueio por política/CORS em certos contextos, erro do servidor ou falha de rede específica. Conferir Network e console."
+    },
+    {
+      "kind": "Raciocínio",
+      "prompt": "Por que observar um 200 não basta para garantir que a página funciona para o usuário?",
+      "answer": "Código 200 indica resposta HTTP bem-sucedida, mas o conteúdo, scripts, recursos, acessibilidade e operações posteriores podem falhar."
+    },
+    {
+      "kind": "Síntese",
+      "prompt": "Descreva, com ressalvas, as etapas para acessar uma URL HTTPS até o navegador exibir conteúdo.",
+      "answer": "Interpretação da URL, obtenção de endereço ou conexão existente, estabelecimento de transporte/TLS, requisição e resposta HTTP, busca de recursos, parsing e renderização. DNS/cache e protocolos variam."
+    }
+  ],
+  "M01-4-1": [
+    {
+      "kind": "Reescrita",
+      "prompt": "Reescreva “o DNS devolveu o site” de maneira tecnicamente correta.",
+      "answer": "DNS pode auxiliar a obter informações necessárias para localizar o serviço; o conteúdo Web é transferido por interações posteriores, tipicamente HTTP."
+    },
+    {
+      "kind": "Relato",
+      "prompt": "Redija um incidente de CSS 404 com sintomas observados, hipótese e próximo teste.",
+      "answer": null
+    },
+    {
+      "kind": "Adaptação",
+      "prompt": "Explique HTTPS a um iniciante em até cinco frases sem prometer segurança absoluta.",
+      "answer": null
+    },
+    {
+      "kind": "Análise",
+      "prompt": "Identifique fato e hipótese em “Network mostrou 500, então o banco de dados caiu”.",
+      "answer": "Fato: resposta HTTP 500 observada. Hipótese não comprovada: falha de banco. Muitas outras causas são possíveis."
+    },
+    {
+      "kind": "Contraexemplo",
+      "prompt": "Crie um contraexemplo à afirmação “página com status 200 sempre funciona”.",
+      "answer": "O HTML pode receber 200 e JavaScript falhar, imagens estarem ausentes ou interface ser inacessível."
+    },
+    {
+      "kind": "Estrutura",
+      "prompt": "Escreva um resumo de DNS, TLS e HTTP em ordem explicativa e aponte exceções.",
+      "answer": null
+    },
+    {
+      "kind": "Rigor",
+      "prompt": "Por que “parece ser rede” não basta como conclusão de relatório?",
+      "answer": "Atribuição precisa de indícios e testes para diferenciar falhas de DNS, conexão, servidor, aplicação ou cache."
+    },
+    {
+      "kind": "Segurança",
+      "prompt": "Que dados você deve retirar de um relatório de Network antes de compartilhá-lo?",
+      "answer": "Cookies, tokens, cabeçalhos de autorização, dados pessoais e parâmetros sensíveis, entre outros."
+    },
+    {
+      "kind": "Oral",
+      "prompt": "Prepare roteiro de dois minutos para explicar cliente-servidor com um exemplo de CSS solicitado separadamente.",
+      "answer": null
+    },
+    {
+      "kind": "Autoavaliação",
+      "prompt": "Revise uma resposta sua, identifique uma generalização excessiva e corrija-a com evidência ou ressalva.",
+      "answer": null
+    }
+  ],
+  "M01-4-2": [
+    {
+      "kind": "Caso",
+      "prompt": "HTML recebe 200, imagem 404 e API 503: por que são três evidências distintas?",
+      "answer": "Cada resposta pertence a um recurso/serviço e sem mais dados não é legítimo atribuir uma única causa."
+    },
+    {
+      "kind": "Hipóteses",
+      "prompt": "Proponha duas causas verificáveis para imagem que falha apenas em uma rota.",
+      "answer": null
+    },
+    {
+      "kind": "Diagnóstico",
+      "prompt": "Por que 403 em POST não prova uma senha incorreta?",
+      "answer": "403 expressa recusa; causas podem envolver autorização, política de acesso ou lógica do serviço. Senha não é inferida apenas do status."
+    },
+    {
+      "kind": "Teste",
+      "prompt": "Que teste de baixo risco ajuda a verificar uma URL de imagem incorreta?",
+      "answer": "Conferir a URL final no Network e compará-la com os caminhos de recursos publicados em ambiente autorizado."
+    },
+    {
+      "kind": "Risco",
+      "prompt": "Explique por que modificar firewall em produção não é primeiro passo de investigação.",
+      "answer": "Alto impacto e baixa reversibilidade relativa; inicialmente devem ser coletadas evidências e usados testes seguros."
+    },
+    {
+      "kind": "Redirecionamento",
+      "prompt": "Liste os dados necessários para estudar um ciclo de redirecionamentos.",
+      "answer": "Sequência de respostas 3xx, Location quando presente, URLs, protocolo, cache, cookies não sensíveis e configuração autorizada."
+    },
+    {
+      "kind": "Causalidade",
+      "prompt": "Dê um exemplo de evidência que refute a hipótese “o DNS está indisponível para tudo”.",
+      "answer": "Requisições a outros recursos com resolução e tráfego adequados no mesmo ambiente; ainda exige cautela quanto a cache e serviços distintos."
+    },
+    {
+      "kind": "Plano",
+      "prompt": "Elabore uma sequência de cinco testes seguros para o cenário misto apresentado.",
+      "answer": null
+    },
+    {
+      "kind": "Comparação",
+      "prompt": "Compare cache antigo e conteúdo realmente ausente como explicações para uma página desatualizada.",
+      "answer": null
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Um aplicativo agora falha somente ao enviar dados. Adapte seu diagnóstico e explique o que mudou.",
+      "answer": null
+    }
+  ],
+  "M01-4-3": [
+    {
+      "kind": "Recuperação",
+      "prompt": "Explique Internet e Web sem consultar material e crie um exemplo para cada uma.",
+      "answer": null
+    },
+    {
+      "kind": "Modelo",
+      "prompt": "Desenhe e descreva o caminho possível de uma requisição HTTPS, incluindo exceções.",
+      "answer": null
+    },
+    {
+      "kind": "Precisão",
+      "prompt": "Por que um 404 indica algo diferente de uma falha total de conexão?",
+      "answer": "404 é resposta HTTP; houve comunicação suficiente para recebê-la. O recurso pedido não foi encontrado naquele contexto."
+    },
+    {
+      "kind": "Limites",
+      "prompt": "O que o HTTPS protege e o que ele não garante?",
+      "answer": "Protege comunicação via TLS conforme configuração; não prova honestidade, acessibilidade ou ausência de falhas da aplicação."
+    },
+    {
+      "kind": "Investigação",
+      "prompt": "Um documento 200 e imagem 404 aparecem juntos. Qual seria seu primeiro teste de baixo risco?",
+      "answer": "Inspecionar URL e requisição da imagem, comparar caminho com o recurso publicado em ambiente autorizado."
+    },
+    {
+      "kind": "Contraexemplo",
+      "prompt": "Produza um contraexemplo à frase “DNS devolve o HTML da página”.",
+      "answer": "DNS pode retornar registros de resolução; resposta HTML vem de interação posterior de aplicação."
+    },
+    {
+      "kind": "Raciocínio",
+      "prompt": "Diferencie observação e hipótese em um problema de API que responde 503.",
+      "answer": "Observação: resposta HTTP 503. Hipótese: falha de dependência, saturação ou indisponibilidade temporária; requer evidências adicionais."
+    },
+    {
+      "kind": "Explicação",
+      "prompt": "Escreva uma justificativa clara para um colega sobre a diferença entre GET e POST.",
+      "answer": null
+    },
+    {
+      "kind": "Transferência",
+      "prompt": "Imagine uma página com fonte indisponível e API redirecionando inesperadamente. Escreva plano de diagnóstico.",
+      "answer": null
+    },
+    {
+      "kind": "Metacognição",
+      "prompt": "Compare sua resposta de hoje com a anterior e indique a principal lacuna, o estudo corretivo e a evidência de melhoria.",
+      "answer": null
+    }
   ]
 }

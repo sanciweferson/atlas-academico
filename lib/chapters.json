@@ -279,23 +279,39 @@
     "title": "O que é pensamento computacional?",
     "sections": [
       {
-        "title": "Problemas e representações",
-        "body": "Pensamento computacional é a formulação sistemática de problemas de maneira que uma solução possa ser expressa e avaliada. Não depende exclusivamente de computadores ou de uma linguagem específica."
+        "title": "Do problema à especificação",
+        "body": "Problema é uma situação ou pergunta que exige decisão ou transformação. Especificação é uma descrição verificável do que uma solução deve fazer. Compare “organizar livros” com “ordenar livros disponíveis por título, ignorando artigos iniciais e mantendo os exemplares do mesmo título juntos”. A segunda formulação permite conferir resultados. Um requisito não deve ser inferido apenas de um exemplo: é preciso indicar o domínio das entradas, o resultado esperado e as exceções."
       },
       {
-        "title": "Quatro estratégias",
-        "body": "Decomposição divide tarefas; abstração destaca características relevantes; reconhecimento de padrões encontra semelhanças; algoritmização organiza passos precisos. Essas estratégias são úteis, mas não constituem uma receita universal."
+        "title": "Dados, entradas, saídas e restrições",
+        "body": "Entrada é a informação recebida: uma lista de nomes, um formulário ou um número. Saída é o resultado: a lista ordenada, a confirmação ou o aviso. Restrições limitam a solução: tempo disponível, privacidade, precisão, recursos e regras do contexto. Se uma lista estiver vazia, uma solução não pode presumir que existe primeiro elemento. Tratar esse caso exige um contrato explícito: indicar “sem resultados” ou outra resposta previamente definida."
       },
       {
-        "title": "Correção e limites",
-        "body": "Um algoritmo deve ter entradas e saídas identificáveis, condições de aplicação e critérios de término quando exigidos. A correção depende de uma especificação: sem saber o resultado esperado, não há como provar que a solução é correta."
+        "title": "Decomposição",
+        "body": "Decompor é dividir um problema em partes que possam ser compreendidas, verificadas e integradas. Para preparar uma feira, podemos separar orçamento, divulgação, inscrições e logística. Isso não significa que as partes sejam independentes: a quantidade de inscritos afeta a logística. Definir relações entre partes, seus dados de entrada e os produtos de cada etapa é tão importante quanto listar tarefas."
+      },
+      {
+        "title": "Padrões e generalização",
+        "body": "Reconhecer padrões é identificar semelhanças relevantes entre instâncias de um problema. Se empréstimos de livros e equipamentos exigem identificar pessoa, item e prazo, podemos reaproveitar parte do procedimento. Generalizar, porém, não é ignorar diferenças: equipamentos podem exigir inspeção e livros podem seguir outras regras. Sempre teste um caso semelhante e outro diferente antes de reutilizar a solução."
+      },
+      {
+        "title": "Abstração",
+        "body": "Abstrair é construir uma representação com os detalhes necessários ao objetivo. Num mapa de ônibus, linhas, paradas e conexões são essenciais; a cor dos bancos, geralmente, não. O que é irrelevante depende da pergunta: num projeto de acessibilidade, a existência de degraus deixa de ser detalhe dispensável. Uma abstração deve explicitar o que mostra e o que deixa de fora."
+      },
+      {
+        "title": "Algoritmos e programas",
+        "body": "Algoritmo é uma descrição de passos e decisões para resolver instâncias de um problema, com comportamento e término definidos para entradas do domínio considerado. Um programa é uma implementação em uma linguagem executável por um sistema. O mesmo algoritmo pode ser explicado em português, pseudocódigo, fluxograma ou diferentes linguagens; uma implementação pode conter defeitos mesmo quando a ideia do algoritmo é adequada."
+      },
+      {
+        "title": "Verificação e aprendizagem",
+        "body": "Uma resposta plausível não basta. Teste uma situação comum, uma situação-limite e um caso que possa contrariar a estratégia. Para localizar o maior valor de uma lista, experimente [4, 9, 2], [-8, -3, -5] e []. Começar com máximo igual a zero falha no segundo exemplo; assumir sempre um primeiro item falha no terceiro. Explicar por que essas falhas ocorrem ajuda mais que decorar a solução."
       }
     ],
-    "code": "ENTRADA: lista de números\nSE lista vazia: informar ausência de máximo\nSENÃO: percorrer lista guardando o maior\nSAÍDA: maior valor",
+    "code": "",
     "questions": [
-      "Defina algoritmo e especifique um exemplo cotidiano.",
-      "Explique por que uma lista vazia exige tratamento.",
-      "Crie um contraexemplo para uma solução que assume números positivos."
+      "Defina problema, algoritmo e programa com um exemplo próprio.",
+      "Indique entradas, saídas e uma exceção numa rotina cotidiana.",
+      "Explique como testar uma solução para uma lista vazia."
     ]
   },
   "M03-9-0": {
@@ -470,6 +486,1389 @@
       {
         "title": "Leitura primária",
         "body": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling"
+      }
+    ]
+  },
+  "C00-0-1": {
+    "title": "Contexto histórico e aplicações do pensamento computacional",
+    "sections": [
+      {
+        "title": "Antes da eletrônica",
+        "body": "Receitas, tabelas de cálculo, técnicas aritméticas, instrumentos de contagem e instruções de trabalho mostram que procedimentos sistemáticos são antigos. Não é correto afirmar que todos eram “programas” no sentido moderno: uma descrição escrita, uma regra matemática e um programa executável têm propriedades distintas. O que os conecta é o interesse por operações repetíveis, comunicação de métodos e verificação de resultados."
+      },
+      {
+        "title": "Al-Khwārizmī e a terminologia",
+        "body": "O nome de Muḥammad ibn Mūsā al-Khwārizmī, estudioso do século IX, está na trajetória histórica da palavra “algoritmo”. Seu trabalho com procedimentos de aritmética e álgebra foi influente. A associação etimológica não significa que tenha inventado a ideia de procedimento passo a passo: sociedades já utilizavam métodos de cálculo antes dele. Contextualizar evita histórias simplificadas."
+      },
+      {
+        "title": "Máquinas e programa armazenado",
+        "body": "No século XIX, Charles Babbage propôs uma Máquina Analítica, que permaneceu como projeto não concluído. Ada Lovelace discutiu operações e possibilidades mais amplas que cálculos numéricos. No século XX, modelos matemáticos de computação e arquiteturas de máquinas eletrônicas contribuíram para computadores de propósito geral. Uma proposta, um modelo teórico, uma máquina construída e um software em execução não são o mesmo tipo de realização."
+      },
+      {
+        "title": "Lógica, computabilidade e limites",
+        "body": "A pergunta “que tarefas podem ser resolvidas por um procedimento efetivo?” impulsionou estudos de computabilidade no século XX. Um algoritmo especifica operações que podem ser seguidas; isso não implica que todo problema tenha solução algorítmica. Além disso, mesmo quando existe um algoritmo, ele pode ser lento ou exigir recursos demais na prática. É importante separar possibilidade teórica, correção e viabilidade."
+      },
+      {
+        "title": "Aplicações além da programação",
+        "body": "Na pesquisa científica, uma rotina pode organizar dados e registrar hipóteses; na logística, etapas podem separar recebimento, conferência e distribuição; na educação, critérios ajudam a revisar respostas. Essas aplicações ganham clareza com decomposição e representação, mas não dispensam conhecimento do domínio. Resolver o problema errado com precisão continua sendo um erro."
+      },
+      {
+        "title": "Dados, responsabilidade e vieses",
+        "body": "Soluções podem reproduzir pressupostos inadequados. Uma classificação pode prejudicar pessoas se os dados não representarem a população afetada; um formulário pode excluir quem não tem determinado documento; uma regra pode revelar dados sensíveis. Antes de automatizar, pergunte quais pessoas serão afetadas, como contestar resultados e quem é responsável por revisar falhas."
+      },
+      {
+        "title": "Estudo de caso comparativo",
+        "body": "Compare duas propostas para organizar horários de atendimento: A) registrar ordem de chegada; B) considerar chegada, prioridade legal e horários disponíveis. A opção A é simples, mas pode falhar para o contexto; a opção B requer mais dados e regras transparentes. O exercício não é escolher uma resposta universal, e sim formular critérios e testar consequências antes de adotar um procedimento."
+      }
+    ],
+    "code": "",
+    "questions": [
+      "Explique por que algoritmos são anteriores a computadores eletrônicos.",
+      "Diferencie uma proposta de máquina de um programa em execução.",
+      "Discuta uma aplicação moderna e um risco de automatização."
+    ]
+  },
+  "C00-0-2": {
+    "title": "Conceitos fundamentais e exemplos",
+    "sections": [
+      {
+        "title": "Sequência e dependência",
+        "body": "Sequência significa executar operações numa ordem estabelecida. Algumas operações dependem de anteriores: não se calcula um desconto sem ter definido o valor-base e a regra aplicável. Entretanto, nem toda tarefa precisa de ordem linear; atividades independentes podem ocorrer em paralelo. Uma representação fiel deve mostrar dependências reais, não impor uma ordem arbitrária."
+      },
+      {
+        "title": "Seleção e condições",
+        "body": "Seleção é escolher um caminho com base numa condição verificável: “se houver inscrição válida, emitir comprovante; caso contrário, informar o motivo”. Uma condição não deve esconder uma avaliação subjetiva impossível de repetir. “Se o cadastro estiver bom” precisa de critérios explícitos, como campos obrigatórios presentes e valores em intervalos aceitos."
+      },
+      {
+        "title": "Repetição e término",
+        "body": "Repetição aplica operações a uma coleção ou até satisfazer condição. Ao conferir itens de uma lista, a cada etapa avançamos para o item seguinte; após o último item, terminamos. Uma repetição sem atualização de estado pode nunca encerrar. Distinguir “enquanto houver itens não processados” de “para sempre” é fundamental para garantir o comportamento esperado."
+      },
+      {
+        "title": "Pré-condições, pós-condições e invariantes",
+        "body": "Pré-condição descreve o que deve ser verdadeiro antes da execução: uma lista de preços contém números válidos. Pós-condição descreve o resultado esperado: o total corresponde à soma dos itens considerados. Invariante é uma propriedade que permanece verdadeira durante a execução: ao percorrer a lista, o subtotal corresponde à soma dos elementos já examinados. Essas declarações apoiam a revisão lógica."
+      },
+      {
+        "title": "Rastreamento manual",
+        "body": "Considere a lista [3, 1, 4]. Comece com subtotal 0; após 3, subtotal 3; após 1, subtotal 4; após 4, subtotal 8. Uma tabela de rastreamento pode conter colunas item, posição e subtotal. Compare com a lista vazia: nenhuma iteração ocorre, e o subtotal continua 0. Esse método revela defeitos de atualização e permite justificar resultados."
+      },
+      {
+        "title": "Casos comuns, limites e inválidos",
+        "body": "Casos de teste devem representar o domínio: lista com vários elementos, lista com um elemento, lista vazia e dados inválidos se houver validação. Para encontrar o menor número, testar apenas números positivos oculta erros de inicialização. A escolha dos testes deriva da especificação, não de números aleatórios."
+      },
+      {
+        "title": "Fluxogramas e pseudocódigo",
+        "body": "Fluxogramas representam visualmente fluxo e decisões; pseudocódigo usa instruções expressas em linguagem estruturada. Nenhum deles é uma linguagem única com sintaxe universal. Escolha a representação que permita discutir entradas, decisões, repetição e saída. A mesma ideia pode ser apresentada em texto, fluxograma ou, posteriormente, código HTML/CSS/JavaScript quando o problema o exigir."
+      },
+      {
+        "title": "Projeto orientado: empréstimos",
+        "body": "Defina um procedimento para empréstimo de um item: conferir usuário, disponibilidade e prazo; em caso válido, registrar operação e devolver comprovante; caso contrário, informar a razão. Especifique se um item pode ser reservado, o que ocorre com cadastros suspensos e como evitar registro duplicado. A resposta final deve ser verificável contra casos de teste."
+      }
+    ],
+    "code": "",
+    "questions": [
+      "Modele uma seleção com duas condições claras.",
+      "Rastreie o subtotal de [3,1,4] e de [].",
+      "Explique o que torna uma condição de parada adequada."
+    ]
+  },
+  "C00-0-3": {
+    "title": "Limites, erros conceituais e análise crítica",
+    "sections": [
+      {
+        "title": "Problemas mal definidos",
+        "body": "“Criar o melhor sistema” não informa quem usa, qual objetivo, nem como comparar alternativas. Uma especificação deve mencionar usuários, resultados, condições e critérios de aceitação. A busca de precisão não exige eliminar a complexidade do mundo: algumas necessidades são conflitantes e devem ser negociadas explicitamente."
+      },
+      {
+        "title": "Abstrações inadequadas",
+        "body": "Toda abstração elimina detalhes. Se uma rota considera somente distância, pode ignorar acessibilidade, segurança ou horário. Se o objetivo envolve uma pessoa com mobilidade reduzida, esses fatores passam a ser requisitos centrais. Uma abstração é boa em relação ao objetivo declarado; fora desse contexto pode falhar gravemente."
+      },
+      {
+        "title": "Padrões falsos e generalização",
+        "body": "Encontrar semelhanças é útil, mas não autoriza assumir que casos distintos obedecem à mesma regra. Se duas turmas aprendem com um método, isso não demonstra que ele funciona em todas. Procure exemplos contrários, mudanças de contexto e variáveis não consideradas. Generalizar requer justificar quais propriedades permanecem constantes."
+      },
+      {
+        "title": "Correção, eficiência e custo",
+        "body": "Correção significa satisfazer uma especificação dentro do domínio definido. Eficiência diz respeito a recursos, como tempo e memória. Um algoritmo pode ser correto, mas muito lento para grandes entradas; outro pode ser rápido e gerar respostas erradas. A qualidade final também envolve manutenção, acessibilidade, privacidade e clareza — critérios que não cabem apenas na contagem de passos."
+      },
+      {
+        "title": "Entradas inesperadas e casos extremos",
+        "body": "Soluções falham quando presumem valores que não foram garantidos. Exemplos: divisão por zero, lista vazia, texto sem nome ou datas inválidas. Não basta adicionar uma mensagem genérica de erro: é necessário dizer quais entradas são aceitas e como as rejeitadas são tratadas. Um teste de borda verifica uma região onde o comportamento muda."
+      },
+      {
+        "title": "Condições de término e laços",
+        "body": "Um procedimento pode ficar preso se nenhuma instrução altera a condição que controla a repetição. Exemplo: “enquanto houver pedidos pendentes, repita a verificação”, mas não marque nenhum pedido como atendido. A correção precisa explicar como o número de pendências diminui ou por que o processo termina. Essa ideia é diferente de serviços projetados para funcionar continuamente."
+      },
+      {
+        "title": "Vieses e responsabilidade",
+        "body": "Regras automáticas podem institucionalizar injustiças ou amplificar dados deficientes. Antes de usar resultados em contextos de alto impacto, identifique responsáveis, usuários afetados, dados utilizados, possibilidades de contestação e medidas de proteção. Pensamento computacional ajuda a explicitar escolhas, mas não substitui avaliação ética, legal ou profissional."
+      },
+      {
+        "title": "Revisão com contraexemplos",
+        "body": "Para cada solução proposta, pergunte: existe uma entrada válida para a qual falha? Uma condição omitida? Um usuário excluído? Um custo inaceitável? Construa um contraexemplo específico e revise o procedimento. Um único caso contrário pode invalidar uma afirmação universal; vários testes bem-sucedidos, por si só, não demonstram correção em todos os casos."
+      }
+    ],
+    "code": "",
+    "questions": [
+      "Diferencie correção de eficiência com exemplo.",
+      "Construa um contraexemplo para abstração que ignore acessibilidade.",
+      "Explique como testar um laço que pode não terminar."
+    ]
+  },
+  "C00-1-0": {
+    "title": "Modelos formais e pressupostos",
+    "sections": [
+      {
+        "title": "Estado e transição",
+        "body": "O estado reúne as informações suficientes para decidir a próxima operação. Em uma fila, estado pode ser a sequência de senhas ainda não chamadas. Uma transição altera o estado seguindo uma regra: chamar retira a primeira senha, quando a fila não está vazia."
+      },
+      {
+        "title": "Pré-condição e pós-condição",
+        "body": "Pré-condição é o que deve valer antes de uma operação; pós-condição é o que se espera depois. Em retirar um livro, a pré-condição inclui disponibilidade; a pós-condição registra empréstimo e reduz o estoque disponível."
+      },
+      {
+        "title": "Invariantes e término",
+        "body": "Uma invariante permanece verdadeira ao longo das operações válidas; por exemplo, estoque disponível nunca é negativo. O critério de término indica quando o procedimento termina. Considere o que ocorre se a condição nunca for atingida."
+      },
+      {
+        "title": "Precisão e limites do modelo",
+        "body": "Um diagrama pode ser suficiente para comunicar transições, mas talvez não para provar todas as propriedades. A escolha da representação depende do problema e do nível de rigor necessário."
+      }
+    ]
+  },
+  "C00-1-1": {
+    "title": "Raciocínio e justificativas",
+    "sections": [
+      {
+        "title": "Afirmações e evidências",
+        "body": "Dizer \"o algoritmo funciona\" é uma afirmação; executar três exemplos fornece evidência limitada. Uma justificativa mais forte explica o mecanismo que assegura o resultado para o conjunto de entradas permitido."
+      },
+      {
+        "title": "Raciocínio por casos",
+        "body": "Separar casos exclusivos ajuda a cobrir decisões: fila vazia ou não vazia, número positivo, negativo ou zero. Todos os casos previstos no domínio precisam ter comportamento definido."
+      },
+      {
+        "title": "Invariantes como argumento",
+        "body": "No algoritmo que acumula uma soma, após processar k valores, o acumulador deve igualar a soma dos k valores já vistos. Essa propriedade conecta a execução parcial ao resultado final."
+      },
+      {
+        "title": "Comunicação da prova",
+        "body": "Uma explicação clara informa hipótese, passos essenciais e conclusão, incluindo limitações. Evite uma sequência de exemplos sem identificar o princípio que os conecta."
+      }
+    ]
+  },
+  "C00-1-2": {
+    "title": "Análise de casos e contraexemplos",
+    "sections": [
+      {
+        "title": "Afirmação universal e refutação",
+        "body": "A frase \"funciona para toda lista\" é refutada por uma única lista válida que produza resposta errada. Isso não significa que um caso correto prove a afirmação."
+      },
+      {
+        "title": "Particionamento de entradas",
+        "body": "Agrupe entradas com comportamento esperado semelhante: vazia, unitária, múltiplos elementos, valores repetidos e negativos. Escolha representantes e casos de limite."
+      },
+      {
+        "title": "Contraexemplo mínimo",
+        "body": "Ao encontrar falha, tente reduzir a entrada sem perder o erro. Um contraexemplo pequeno é mais fácil de explicar e ajuda a localizar o pressuposto incorreto."
+      },
+      {
+        "title": "Domínio e contrato",
+        "body": "Se o problema exige lista não vazia, a lista vazia não refuta a implementação dentro desse contrato; ela pode, porém, indicar que o contrato precisa ser documentado."
+      }
+    ]
+  },
+  "C00-1-3": {
+    "title": "Relação com pré-requisitos",
+    "sections": [
+      {
+        "title": "Dependências conceituais",
+        "body": "Para analisar uma busca binária, é necessário compreender ordenação, comparação e intervalos. Aprender apenas a escrever os passos não basta para entender quando a busca é válida."
+      },
+      {
+        "title": "Pré-condições operacionais",
+        "body": "Uma busca binária depende de entrada ordenada; isso é condição do dado no momento da execução. Conhecer o conceito de ordem é um pré-requisito para estudar a técnica."
+      },
+      {
+        "title": "Grafo de aprendizagem",
+        "body": "Organize os conhecimentos em uma sequência de dependências: entradas e saídas → comparação → laços → invariantes → estratégias de busca. Algumas competências podem ser estudadas em paralelo."
+      },
+      {
+        "title": "Verificação antes da aplicação",
+        "body": "Antes de recomendar um método, liste pressupostos e confira se são satisfeitos. Em caso contrário, prepare os dados, escolha outro método ou registre a limitação."
+      }
+    ]
+  },
+  "C00-2-0": {
+    "title": "Técnicas e procedimentos",
+    "sections": [
+      {
+        "title": "Refinamento sucessivo",
+        "body": "Comece por uma descrição de alto nível e detalhe apenas os passos necessários. \"Validar pedido\" pode ser refinado em verificar cadastro, disponibilidade, limites e registrar o resultado."
+      },
+      {
+        "title": "Tabela de decisão",
+        "body": "Quando várias condições interagem, uma tabela relaciona combinações de condições e ações. Ela ajuda a encontrar casos omitidos, como pagamento aprovado com item indisponível."
+      },
+      {
+        "title": "Simulação manual",
+        "body": "Percorra as instruções com valores concretos e registre estados intermediários. O rastreamento ajuda a detectar atualizações incorretas e laços sem progresso."
+      },
+      {
+        "title": "Critérios de escolha",
+        "body": "Considere clareza, facilidade de verificação, esforço de execução e tratamento de exceções. Compare opções antes de automatizar."
+      }
+    ]
+  },
+  "C00-2-1": {
+    "title": "Leitura de documentação e fontes primárias",
+    "sections": [
+      {
+        "title": "Hierarquia de fontes",
+        "body": "Uma especificação oficial descreve o comportamento esperado; um tutorial é uma explicação secundária. Ambos podem ser úteis, mas respondem a perguntas diferentes."
+      },
+      {
+        "title": "Versão e contexto",
+        "body": "A documentação pode mudar. Registre versão, data de consulta e seção relevante. Um exemplo de API antiga pode não se aplicar a um ambiente atual."
+      },
+      {
+        "title": "Leitura ativa",
+        "body": "Anote pergunta, pré-condições, entradas, saídas, erros e um exemplo mínimo reproduzível. Reescreva com suas palavras antes de implementar."
+      },
+      {
+        "title": "Verificação cruzada",
+        "body": "Confira se uma interpretação está de acordo com definições e casos da fonte. Quando houver ambiguidade, teste em ambiente controlado e documente a conclusão."
+      }
+    ]
+  },
+  "C00-2-2": {
+    "title": "Exercícios graduais",
+    "sections": [
+      {
+        "title": "Níveis de demanda",
+        "body": "No nível inicial, identifique entradas e saídas. Depois, execute um algoritmo manualmente. Em seguida, corrija falhas, justifique escolhas e adapte o procedimento a um problema novo."
+      },
+      {
+        "title": "Feedback diagnóstico",
+        "body": "Um erro é dado sobre uma hipótese do estudante. Registre a justificativa inicial e identifique a etapa falha antes de consultar o gabarito."
+      },
+      {
+        "title": "Repetição com variação",
+        "body": "Refaça o conceito com exemplos novos: um contador de pessoas, um estoque e uma fila. Isso reduz a memorização de respostas específicas."
+      },
+      {
+        "title": "Critério de avanço",
+        "body": "Domínio envolve resolver, explicar e transferir sem ajuda excessiva. Acertar um exemplo por tentativa não é evidência suficiente."
+      }
+    ]
+  },
+  "C00-2-3": {
+    "title": "Diagnóstico de erros",
+    "sections": [
+      {
+        "title": "Esperado e observado",
+        "body": "Defina previamente o resultado esperado para a entrada. Sem referência, não é possível identificar com precisão o comportamento incorreto."
+      },
+      {
+        "title": "Rastreamento de estado",
+        "body": "Registre os valores relevantes a cada etapa. Num contador, inspecione valor inicial, condição do laço, incremento e condição de término."
+      },
+      {
+        "title": "Isolamento de hipótese",
+        "body": "Mude uma variável do teste por vez. Um caso mínimo diferencia falha de entrada, regra de negócio e algoritmo."
+      },
+      {
+        "title": "Correção e regressão",
+        "body": "Após corrigir, execute novamente o caso que falhava e também os que funcionavam. Uma correção local pode introduzir uma regressão em outro cenário."
+      }
+    ]
+  },
+  "C00-3-0": {
+    "title": "Problema integrador",
+    "sections": [
+      {
+        "title": "Escopo e atores",
+        "body": "Identifique quem usa o procedimento, que decisão precisa tomar e quais situações estão fora do escopo. Evite aumentar o problema antes de validar o essencial."
+      },
+      {
+        "title": "Requisitos verificáveis",
+        "body": "Uma regra como \"atender rapidamente\" é vaga; \"chamar a próxima senha sem repetir\" é verificável. Distinga requisitos funcionais de restrições."
+      },
+      {
+        "title": "Artefatos do projeto",
+        "body": "Registre fluxograma ou pseudocódigo, tabela de exemplos, critérios de aceitação e resultados dos testes. Cada artefato responde a uma necessidade."
+      },
+      {
+        "title": "Evolução incremental",
+        "body": "Valide primeiro o fluxo normal, depois casos alternativos e falhas. Guarde evidências de revisão e explique decisões tomadas."
+      }
+    ]
+  },
+  "C00-3-1": {
+    "title": "Implementação ou demonstração conforme a disciplina",
+    "sections": [
+      {
+        "title": "Escolha do suporte",
+        "body": "Papel e cartões são suficientes para testar uma fila pequena; código ajuda a automatizar operações repetidas. Justifique o suporte de acordo com o objetivo."
+      },
+      {
+        "title": "Estado explícito",
+        "body": "Declare onde estão os dados e quem pode alterá-los. Sem estado explícito, a simulação costuma perder senhas, repetir atendimentos ou ignorar cancelamentos."
+      },
+      {
+        "title": "Tratamento de exceções",
+        "body": "Defina a operação quando não há pessoa aguardando, quando uma senha é inválida ou quando ocorre desistência. Não dependa apenas do cenário ideal."
+      },
+      {
+        "title": "Demonstração reprodutível",
+        "body": "Prepare uma entrada inicial, uma sequência de ações e as saídas esperadas. Outra pessoa deve poder repetir a experiência."
+      }
+    ]
+  },
+  "C00-3-2": {
+    "title": "Testes e documentação",
+    "sections": [
+      {
+        "title": "Plano de testes",
+        "body": "Relacione cada regra a pelo menos um caso normal e, quando aplicável, um caso de limite. A chamada deve funcionar com pessoas aguardando e responder adequadamente à fila vazia."
+      },
+      {
+        "title": "Oráculo de teste",
+        "body": "É o critério que define o resultado esperado. Sem oráculo, uma saída inesperada pode ser aceita por engano."
+      },
+      {
+        "title": "Registro de execução",
+        "body": "Anote caso, pré-condições, passos, saída observada e status. Quando houver falha, guarde um caso mínimo e a hipótese da causa."
+      },
+      {
+        "title": "Documentação de uso",
+        "body": "Explique objetivo, entradas permitidas, limites, passos, exemplos e como recuperar uma situação de erro. Prefira instruções executáveis a afirmações vagas."
+      }
+    ]
+  },
+  "C00-3-3": {
+    "title": "Comparação de alternativas",
+    "sections": [
+      {
+        "title": "Alternativas legítimas",
+        "body": "Uma fila pode ser administrada com cartões, planilha ou aplicativo. Todas podem funcionar em certos contextos, mas diferem em escala, custo, manutenção e resiliência."
+      },
+      {
+        "title": "Critérios ponderados",
+        "body": "Defina critérios antes de escolher: precisão, transparência, acesso, custo, esforço de implementação e capacidade de lidar com erros."
+      },
+      {
+        "title": "Cenários comparáveis",
+        "body": "Teste as alternativas com as mesmas situações: demanda baixa e alta, cancelamentos, falta de energia ou indisponibilidade de rede."
+      },
+      {
+        "title": "Decisão justificada",
+        "body": "Registre o motivo da escolha, custos aceitos e condições que fariam a recomendação mudar. Uma escolha é contextual, não universal."
+      }
+    ]
+  },
+  "C00-4-0": {
+    "title": "Prova teórica inédita",
+    "sections": [
+      {
+        "title": "O que uma prova pode investigar",
+        "body": "Diferencie definição, aplicação, análise de falhas e justificativa. Um enunciado novo pode exigir reconhecer entradas, estados, pré-condições e contraexemplos."
+      },
+      {
+        "title": "Questões inéditas e transferência",
+        "body": "Alterar nomes sem mudar raciocínio não torna uma questão genuinamente diferente. Novos cenários e restrições permitem avaliar se o conhecimento foi transferido."
+      },
+      {
+        "title": "Critérios explícitos",
+        "body": "Uma resposta forte define termos, identifica hipóteses, usa exemplos coerentes e reconhece limites. Escolhas isoladas não substituem justificativas."
+      },
+      {
+        "title": "Prática sem nota oficial",
+        "body": "As questões desta aba de Exercícios são formativas. A interface de Avaliação será implementada separadamente após aprovação do protótipo."
+      }
+    ]
+  },
+  "C00-4-1": {
+    "title": "Explicação oral ou escrita",
+    "sections": [
+      {
+        "title": "Estrutura da explicação",
+        "body": "Apresente problema, entradas, objetivo e restrições; descreva a estratégia; percorra um caso; explique limites e como foi testado."
+      },
+      {
+        "title": "Precisão sem jargão excessivo",
+        "body": "Palavras como \"estado\" e \"invariante\" devem ser definidas quando o público não as conhece. Evite substituir o raciocínio por termos técnicos."
+      },
+      {
+        "title": "Argumentação com evidência",
+        "body": "Mostre por que as operações preservam as condições do procedimento. Uma descrição de passos isolada não explica a correção."
+      },
+      {
+        "title": "Autoavaliação da comunicação",
+        "body": "Confira se alguém consegue reproduzir sua explicação, apontar as entradas e entender por que o resultado é válido."
+      }
+    ]
+  },
+  "C00-4-2": {
+    "title": "Transferência para novo problema",
+    "sections": [
+      {
+        "title": "Estrutura comum",
+        "body": "Uma fila de atendimento e uma fila de impressão compartilham uma ideia de ordem, mas podem ter regras diferentes de prioridade, interrupção e cancelamento."
+      },
+      {
+        "title": "Diferenças que importam",
+        "body": "Reveja capacidade, urgência, privacidade, disponibilidade e falhas. Transferir sem analisar o domínio pode introduzir erros."
+      },
+      {
+        "title": "Adaptação do modelo",
+        "body": "Atualize estados e transições para refletir novas condições. Uma fila com urgências exige regra explícita de prioridade, que não existe em FIFO simples."
+      },
+      {
+        "title": "Validação no novo cenário",
+        "body": "Construa casos que testem tanto o comportamento herdado quanto as novas regras. Documente o que foi reutilizado e o que mudou."
+      }
+    ]
+  },
+  "C00-4-3": {
+    "title": "Revisão após 7 e 30 dias",
+    "sections": [
+      {
+        "title": "Recuperação ativa",
+        "body": "Sem consultar, escreva as definições e faça um exercício novo. Em seguida, compare com o material e anote lacunas específicas."
+      },
+      {
+        "title": "Revisão de sete dias",
+        "body": "Retome conceitos centrais e um caso novo. Avalie se lembra a justificativa, não apenas a palavra ou alternativa correta."
+      },
+      {
+        "title": "Revisão de trinta dias",
+        "body": "Resolva um problema de outro contexto e explique as escolhas. Volte aos pré-requisitos se não conseguir justificar."
+      },
+      {
+        "title": "Registro de domínio",
+        "body": "Use um caderno ou registro local com data, conceito, erro e próxima ação. Uma checklist de atividade não substitui avaliação de desempenho."
+      }
+    ]
+  },
+  "M01-0-0": {
+    "title": "Internet, Web e o primeiro caminho de uma requisição",
+    "sections": [
+      {
+        "title": "1. Um problema real: como uma página chega até você",
+        "body": "Considere um dispositivo conectado à rede e um endereço de página digitado no navegador. A tela não contém previamente todos os dados daquela página. Algum sistema precisa localizar o destino, transportar informações, receber a resposta e representar o resultado. Esta aula apresenta uma visão geral; DNS, TCP/IP, TLS, HTTP e renderização serão aprofundados em aulas próprias. Em cada etapa, pergunte: quem está agindo, que informação está sendo enviada e por quê?"
+      },
+      {
+        "title": "2. Internet não é Web",
+        "body": "Internet é uma rede de redes: diferentes redes são interconectadas e encaminham pacotes usando protocolos da família TCP/IP. A Web é um sistema de recursos interligados e aplicações acessíveis por navegadores e outros clientes, utilizando principalmente HTTP/HTTPS. Um e-mail pode viajar pela Internet sem ser uma página Web. Um site, por sua vez, depende de conectividade e de servidores para ser acessado remotamente. A distinção é entre infraestrutura de comunicação e um dos serviços que a utilizam."
+      },
+      {
+        "title": "3. Cliente, servidor e recursos",
+        "body": "Cliente é o programa que inicia uma solicitação; servidor é o programa ou sistema que atende solicitações. Os termos descrevem papéis na comunicação, não necessariamente computadores de tamanhos diferentes. Um notebook pode atuar como servidor local e uma aplicação móvel pode ser cliente. Um recurso pode ser um documento HTML, uma imagem, um arquivo CSS, uma resposta JSON ou outro conteúdo. O servidor pode gerar dados dinamicamente, em vez de apenas entregar arquivos prontos."
+      },
+      {
+        "title": "4. Endereço: esquema, domínio, caminho e consulta",
+        "body": "Observe https://exemplo.com/curso/aula?tema=web. O esquema https indica o protocolo usado para acessar o recurso; exemplo.com é o nome do host; /curso/aula é o caminho; ?tema=web é a consulta (query string). O URL completo não é igual ao domínio. Um endereço pode ainda incluir porta, fragmento e outras partes. Um fragmento (#secao) em geral é processado pelo cliente e não é enviado como parte da requisição HTTP."
+      },
+      {
+        "title": "5. Uma viagem simplificada pela Web",
+        "body": "Em uma navegação comum, o navegador interpreta a URL; pode obter um endereço IP por resolução de nomes (DNS); estabelece ou reutiliza uma conexão; se usa HTTPS, realiza comunicação protegida por TLS; envia uma solicitação HTTP; recebe status, cabeçalhos e corpo da resposta; interpreta HTML e obtém outros recursos, como CSS e imagens. Essa é uma descrição conceitual, não uma sequência obrigatória em todos os casos: caches, conexões persistentes, HTTP/2, HTTP/3, proxies e redirecionamentos mudam detalhes."
+      },
+      {
+        "title": "6. HTTP: pedido e resposta",
+        "body": "HTTP é um protocolo de aplicação baseado em mensagens de requisição e resposta. Um método como GET descreve o propósito da solicitação. O status, como 200 ou 404, informa o resultado da requisição. Cabeçalhos incluem metadados; o corpo pode conter HTML, JSON, imagem ou outro tipo de conteúdo. Importante: receber HTTP 200 não garante que toda a aplicação esteja funcionando corretamente; é necessário examinar também o comportamento e o conteúdo."
+      },
+      {
+        "title": "7. Renderização: de dados a interface",
+        "body": "Ao receber HTML, o navegador analisa a marcação e constrói estruturas internas; CSS influencia a apresentação; JavaScript pode alterar conteúdo e comportamento. O resultado visual depende de layout, fontes, tamanho da viewport e outros fatores. A Web não é apenas um conjunto de arquivos: aplicações modernas podem buscar dados adicionais e atualizar partes da tela sem recarregar todo o documento."
+      },
+      {
+        "title": "8. Investigação prática segura com DevTools",
+        "body": "Abra uma página pública, pressione F12 ou use as ferramentas de desenvolvedor e escolha Network/Rede. Recarregue a página e observe uma requisição do tipo document. Anote método, URL, status e tipo de conteúdo. Depois identifique uma requisição de CSS ou imagem. Não copie cookies, tokens, cabeçalhos de autorização ou dados privados ao compartilhar resultados. O objetivo é identificar evidências do processo explicado na teoria."
+      },
+      {
+        "title": "9. Erros frequentes de iniciantes",
+        "body": "Erro 1: dizer que navegador e Internet são a mesma coisa. Erro 2: supor que todo endereço digitado é um domínio. Erro 3: imaginar que servidores apenas armazenam arquivos estáticos. Erro 4: concluir que qualquer falha de carregamento é defeito do Wi-Fi; problemas podem envolver DNS, servidor, certificado, resposta HTTP ou o próprio JavaScript. Erro 5: achar que o texto visível na tela é todo o HTML original; o DOM pode ser modificado após o carregamento."
+      },
+      {
+        "title": "10. Síntese e critérios de domínio",
+        "body": "Você deverá conseguir distinguir Internet de Web, explicar cliente e servidor com um exemplo, decompor uma URL, descrever conceitualmente DNS–conexão–HTTPS–HTTP–renderização, reconhecer que há variações reais nesse caminho e coletar evidências na aba Network. Não avance apenas porque leu a explicação: responda às perguntas com suas palavras e execute a atividade prática."
+      }
+    ],
+    "code": "URL: https://exemplo.com/curso/aula?tema=web\nEsquema: https\nHost: exemplo.com\nCaminho: /curso/aula\nConsulta: tema=web\n\nExemplo ilustrativo de requisição HTTP/1.1:\nGET /curso/aula?tema=web HTTP/1.1\nHost: exemplo.com\nAccept: text/html\n\nExemplo de resposta:\nHTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\n\n<!doctype html><html lang=\"pt-BR\"><title>Exemplo</title><body>Olá!</body></html>",
+    "questions": [
+      "Reconstrua o caminho conceitual de uma requisição HTTPS sem confundir endereço, transporte, protocolo e renderização.",
+      "Explique por que o navegador pode exibir um site que não foi completamente carregado.",
+      "Compare a URL inteira ao nome de domínio, apontando cada parte do exemplo.",
+      "Descreva duas evidências que você observou no DevTools e o que elas demonstram."
+    ]
+  },
+  "M01-0-1": {
+    "title": "Da interconexão de redes à Web pública",
+    "sections": [
+      {
+        "title": "1. Por que estudar a história?",
+        "body": "O estudo histórico explica decisões técnicas que continuam visíveis no desenvolvimento Web. Redes diferentes precisam trocar informações, por isso interoperabilidade importa. Documentos dispersos precisam ser localizados e associados, por isso links e endereços importam. Pessoas com equipamentos e programas diferentes precisam compreender dados comuns, por isso protocolos e formatos importam. Em vez de decorar uma “data da criação da Internet”, identifique qual necessidade de comunicação ou organização da informação motivou cada etapa. Um protocolo bem documentado permite que vários fabricantes e desenvolvedores construam programas capazes de conversar entre si."
+      },
+      {
+        "title": "2. Comutação de pacotes e ARPANET",
+        "body": "A comunicação em redes de dados pode dividir informações em unidades menores que atravessam a infraestrutura e são reconstruídas pelo destino. Essa abordagem favorece o compartilhamento dos meios de transmissão. A ARPANET, desenvolvida com financiamento de pesquisa dos Estados Unidos, conectou instituições a partir de 1969 e foi um marco importante na evolução das redes de computadores. Ela não era a Web; tampouco correspondia à Internet pública global atual. Histórias simplificadas de uma rede criada exclusivamente para sobreviver a uma guerra apagam a diversidade de objetivos científicos e técnicos. A lição relevante é o problema de permitir comunicação entre máquinas e instituições."
+      },
+      {
+        "title": "3. O problema das redes incompatíveis",
+        "body": "Uma rede local isolada pode funcionar muito bem sem conseguir trocar dados com outra rede que utilize tecnologias diferentes. A ideia de interligar redes exige regras comuns para endereçamento, encaminhamento e entrega de dados. Pesquisas que envolveram muitas pessoas e organizações levaram à família TCP/IP. O IP está relacionado à entrega de pacotes entre redes; TCP fornece um transporte confiável e orientado à conexão para aplicações que o utilizam. Nem todas as aplicações atuais usam TCP; UDP também é importante. A arquitetura em camadas separa preocupações para permitir evolução de uma parte do sistema sem recriar todas as demais."
+      },
+      {
+        "title": "4. A transição para TCP/IP em 1983",
+        "body": "Em 1º de janeiro de 1983, a ARPANET realizou uma transição marcante para TCP/IP, substituindo seu protocolo de comunicação anterior entre hosts. Essa data é um marco de interoperabilidade e não o “dia em que todos os serviços da Internet ficaram prontos”. Outras redes e instituições participaram da expansão posterior. Uma tecnologia amplamente adotada depende de compatibilidade operacional, documentação e esforços de implantação, não só da publicação de uma ideia. Ao narrar a história, prefira frases como “marco importante da evolução da Internet” a declarações absolutas e inexatas."
+      },
+      {
+        "title": "5. Internet antes da Web",
+        "body": "Antes de existirem páginas Web populares, as redes já permitiam diferentes usos: correio eletrônico, acesso remoto a computadores e transferência de arquivos. Isso demonstra uma distinção crucial: rede não é sinônimo de um serviço específico. O navegador moderno é apenas uma das portas para acessar serviços conectados. Ao estudar aplicações, pergunte qual protocolo é usado, quais papéis estão envolvidos e se há ou não uma interface Web. Um cliente de e-mail tradicional pode trocar mensagens usando protocolos de e-mail, enquanto o webmail oferece uma interface Web para funcionalidades relacionadas."
+      },
+      {
+        "title": "6. O problema do CERN e o nascimento da Web",
+        "body": "Pesquisadores precisavam compartilhar e relacionar documentos distribuídos por computadores e equipes. Em 1989, Tim Berners-Lee apresentou no CERN uma proposta de sistema de hipertexto apoiado em redes existentes. A ideia de hipertexto permite seguir referências de um documento para outro. No fim de 1990 já existiam implementações iniciais de servidor e navegador. HTML descrevia os documentos, HTTP viabilizava solicitações e respostas, e endereços identificavam recursos. A Web foi construída sobre a Internet, não no lugar dela. Esse arranjo abriu caminho para sistemas publicados em servidores e consultados por diferentes clientes."
+      },
+      {
+        "title": "7. 1993, abertura e crescimento do ecossistema",
+        "body": "Em 30 de abril de 1993, o CERN colocou o software central da Web em domínio público. Esse gesto favoreceu uso e desenvolvimento sem dependência exclusiva de uma licença proprietária para aqueles componentes. Com programas de navegação mais acessíveis e servidores se multiplicando, a Web alcançou públicos muito maiores. O crescimento também exigiu regras compartilhadas, mecanismos de compatibilidade e novas práticas de engenharia. A expansão não ocorreu em um só dia: interfaces, infraestrutura e modelos de publicação evoluíram em ritmos diferentes."
+      },
+      {
+        "title": "8. Da página estática às aplicações Web",
+        "body": "Uma página inicial pode conter apenas HTML e links; uma aplicação atual pode combinar HTML, CSS, JavaScript, APIs, armazenamento, sessões de usuário e serviços de implantação. O navegador tornou-se ambiente para interfaces ricas, mas não deixou de depender de protocolos e de recursos de rede. A fronteira entre “site” e “aplicação Web” nem sempre é rígida: é mais útil examinar suas funções. Um sistema educacional como o Atlas pode consultar dados, registrar preferências e exibir exercícios; essas funcionalidades exigem decisões de front-end e, quando necessário, back-end."
+      },
+      {
+        "title": "9. Padrões abertos e participação",
+        "body": "O ecossistema depende de colaboração entre comunidades técnicas, empresas, instituições acadêmicas e organismos responsáveis por protocolos e especificações. Padrões e documentações reduzem ambiguidades e permitem criar implementações independentes. Isso não significa que tudo seja gratuito, livre de patente ou operado por entidades públicas. Uma especificação define comportamento interoperável; um produto pode ser comercial e ainda implementar padrões abertos. O programador precisa saber consultar documentação técnica e distinguir convenção, especificação, ferramenta e produto."
+      },
+      {
+        "title": "10. Linha do tempo comentada e critérios de domínio",
+        "body": "Síntese orientadora: 1969, início operacional da ARPANET; 1983, transição da ARPANET para TCP/IP; 1989, proposta da Web no CERN; 1990, navegador e servidor iniciais; 1993, liberação dos componentes de software da Web pelo CERN; anos seguintes, ampliação do acesso, padrões e aplicações. Cada marco deve ser acompanhado do problema que ajudou a resolver. Para demonstrar domínio, explique sem consulta por que um usuário de redes em 1985 não podia simplesmente acessar a Web como hoje e por que uma aplicação Web atual continua dependente de infraestrutura, protocolos e formatos."
+      }
+    ],
+    "code": "1969  ARPANET: pesquisa e conectividade entre instituições\n1983  TCP/IP na ARPANET: interoperação entre redes\n1989  Proposta da Web no CERN: hipertexto distribuído\n1990  Primeiras implementações de servidor/navegador Web\n1993  CERN libera componentes do software da Web\nHoje  Redes + padrões + navegadores + aplicações\n\nPergunta-chave: que problema foi resolvido em cada etapa?"
+  },
+  "M01-0-2": {
+    "title": "A viagem de uma requisição: do endereço à página",
+    "sections": [
+      {
+        "title": "1. Uma visão em camadas",
+        "body": "É útil imaginar camadas porque nenhuma tecnologia faz todo o trabalho. Aplicação significa, por exemplo, HTTP; transporte pode envolver TCP ou QUIC, que utiliza UDP; endereçamento e encaminhamento envolvem IP; redes físicas ou sem fio conduzem sinais. O navegador organiza as requisições e apresenta a interface. A separação não quer dizer que todas as camadas operem de maneira independente do restante: há otimizações e interações entre elas. O objetivo inicial é reconhecer responsabilidades, não memorizar cada detalhe de implementação."
+      },
+      {
+        "title": "2. Cliente e servidor são papéis",
+        "body": "Cliente é o software que inicia uma solicitação; servidor é o software ou serviço capaz de respondê-la. O navegador é um cliente HTTP típico. Um mesmo computador pode executar clientes e servidores em portas diferentes: durante o desenvolvimento, localhost frequentemente aponta para serviços no próprio dispositivo. Um servidor também pode tornar-se cliente de outro serviço ao consultar uma API. Portanto, cliente-servidor descreve uma relação de comunicação, não tamanhos de computadores nem o local em que estão instalados."
+      },
+      {
+        "title": "3. IP e encaminhamento na Internet",
+        "body": "Endereços IP permitem identificar interfaces de rede e destinos de pacotes. Equipamentos de roteamento encaminham tráfego entre redes de acordo com suas tabelas e políticas. Uma URL não é um endereço IP, e uma aplicação Web pode usar vários endereços e máquinas por causa de CDNs, balanceamento e infraestrutura distribuída. Redes domésticas podem usar tradução de endereços (NAT). Para a primeira investigação, basta compreender que entregar pacotes exige endereçamento e que “conectado ao Wi-Fi” não prova acesso irrestrito à Internet."
+      },
+      {
+        "title": "4. Nomes de domínio e DNS",
+        "body": "Pessoas costumam lembrar nomes como exemplo.com, enquanto comunicações de rede dependem de informações de endereçamento. O DNS é um sistema distribuído que fornece registros associados a nomes. Um registro A pode trazer um endereço IPv4, e AAAA pode trazer IPv6; existem outros tipos de registros. Respostas podem ser armazenadas em cache por períodos delimitados. DNS não transfere o HTML da página, não garante que o servidor esteja disponível e pode ser consultado por componentes diferentes do navegador. A mesma aplicação pode funcionar usando diversos endereços."
+      },
+      {
+        "title": "5. Interpretando uma URL",
+        "body": "Considere https://exemplo.com:443/curso/aula?modo=leitura#resumo. O esquema é https; o host é exemplo.com; 443 é uma porta explícita; /curso/aula é o caminho; ?modo=leitura é a consulta; #resumo identifica um fragmento. Em geral o fragmento é tratado pelo cliente e não integra o alvo enviado na requisição HTTP. A porta 443 é a porta padrão convencional de HTTPS, mas pode ser explicitada. A URL identifica um recurso; o domínio é apenas uma das partes possíveis do endereço."
+      },
+      {
+        "title": "6. Conexão, transporte e HTTPS",
+        "body": "Com os detalhes necessários para alcançar o destino, o cliente estabelece ou reutiliza comunicação de transporte. Em HTTP/1.1 e HTTP/2 normalmente há TCP; em HTTP/3, QUIC opera sobre UDP. HTTPS envolve proteção criptográfica, autenticação do servidor por certificados e negociação de comunicação segura, com detalhes diferentes conforme a pilha utilizada. O cadeado do navegador indica aspectos da conexão, não que o negócio, a informação ou o arquivo recebido sejam necessariamente confiáveis. Uma conexão anterior ou conteúdo armazenado pode eliminar etapas de uma nova visita."
+      },
+      {
+        "title": "7. Requisição e resposta HTTP",
+        "body": "Uma requisição HTTP possui método, alvo, cabeçalhos e, conforme a operação, corpo. GET costuma solicitar a representação de um recurso; POST frequentemente envia dados para processamento. A resposta traz status e cabeçalhos e pode incluir um corpo HTML, JSON, CSS, imagem ou outro formato. O código 200 indica sucesso da requisição, 301/302 redirecionamento, 404 recurso não encontrado, e 500 falha interna do servidor. Os detalhes de cada status precisam ser interpretados no contexto. Um 404 não prova falta de Internet: o servidor pode ter sido alcançado e informado que não encontrou o recurso."
+      },
+      {
+        "title": "8. HTML, CSS, JavaScript e renderização",
+        "body": "O navegador recebe recursos e constrói estruturas que sustentam a apresentação. HTML descreve estrutura e conteúdo, CSS participa do estilo e do layout, e JavaScript pode alterar a página e executar novas requisições. Nem todo recurso aparece de uma vez: fontes, imagens e APIs podem chegar em instantes distintos. O DOM que você inspeciona depois do carregamento pode diferir do documento HTML inicial. Também existe renderização no servidor, na qual o HTML já chega com conteúdo gerado dinamicamente antes de alcançar o cliente."
+      },
+      {
+        "title": "9. Examinando evidências no DevTools",
+        "body": "Abra Developer Tools e selecione Network/Rede antes de recarregar uma página pública. Use o filtro Doc para identificar uma resposta de documento HTML quando houver. Observe URL, método, status, tipo MIME e tempos; depois encontre uma imagem ou arquivo CSS. Se um recurso vem de cache, esse fato deve ser considerado na análise. Não compartilhe cabeçalhos Authorization, cookies, tokens, formulários preenchidos ou URLs privadas. A ferramenta mostra evidências concretas, mas não revela automaticamente todos os detalhes de roteamento dentro da Internet."
+      },
+      {
+        "title": "10. Do diagrama ao raciocínio técnico",
+        "body": "Construa um diagrama conceitual com seis partes: (1) interpretação da URL; (2) informação de DNS quando necessária; (3) conexão ou reutilização; (4) comunicação HTTPS/HTTP; (5) resposta com recursos; (6) interpretação e apresentação. Escreva em cada etapa quem age, que informação circula e o que pode falhar. Depois acrescente exceções: cache, redirecionamento, HTTP/3, múltiplas requisições e serviços intermediários. O domínio real do conceito consiste em explicar o fluxo e suas variações, não recitar uma única ordem obrigatória."
+      }
+    ],
+    "code": "URL: https://exemplo.com/artigos?categoria=web\nEsquema: https\nHost: exemplo.com\nCaminho: /artigos\nConsulta: categoria=web\n\nRequisição HTTP/1.1 ilustrativa:\nGET /artigos?categoria=web HTTP/1.1\nHost: exemplo.com\nAccept: text/html\n\nResposta ilustrativa:\nHTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\n\n<!doctype html><html><body><h1>Artigos</h1></body></html>"
+  },
+  "M01-0-3": {
+    "title": "Método de diagnóstico: evidência, hipótese e teste",
+    "sections": [
+      {
+        "title": "1. Sintoma não é causa",
+        "body": "Quando uma página falha, o que se observa é um sintoma: tela em branco, imagem ausente, lentidão, mensagem de certificado ou conteúdo incorreto. A causa pode estar em uma camada diferente daquela em que o sintoma aparece. Uma tela em branco pode resultar de erro de JavaScript mesmo quando o HTML chegou com status 200. O diagnóstico técnico começa registrando condições reproduzíveis: URL, momento da falha, navegador, mensagens públicas de erro e comportamento de outras páginas. Em seguida, formula hipóteses testáveis. Não se deve alterar várias configurações ao mesmo tempo: isso dificulta descobrir qual ação produziu algum resultado."
+      },
+      {
+        "title": "2. Onde a falha pode acontecer?",
+        "body": "Antes de HTTP entrar em cena, o cliente pode enfrentar falta de conectividade, DNS indisponível, rota inacessível, falha no transporte ou negociação segura mal-sucedida. Depois de alcançar o servidor, ele pode receber resposta de erro ou conteúdo incompleto. Após receber os dados, o navegador ainda pode falhar ao interpretar scripts ou carregar dependências. Desenhe as etapas de um acesso Web e marque onde cada sintoma pode ocorrer. Um erro de certificado não é a mesma coisa que um status HTTP 404; em geral, o primeiro impede comunicação HTTPS normal antes de uma resposta HTTP útil."
+      },
+      {
+        "title": "3. Famílias de códigos de status HTTP",
+        "body": "Códigos 1xx indicam respostas informativas; 2xx, sucesso da requisição; 3xx, redirecionamento; 4xx, condições classificadas como erros do cliente; e 5xx, erros do servidor no processamento. Essas famílias ajudam na primeira triagem, mas não substituem a leitura do código específico. Um 400 indica uma requisição considerada inválida; 401 trata da necessidade de autenticação válida; 403 indica recusa de acesso; 404 significa recurso não encontrado; 500 é falha interna; 503 representa indisponibilidade temporária do serviço. Um código 200 também pode acompanhar dados incorretos do ponto de vista da aplicação."
+      },
+      {
+        "title": "4. DNS e conectividade: perguntas diferentes",
+        "body": "Se um domínio não é resolvido, talvez a aplicação nem tenha emitido a requisição HTTP desejada. Mas um endereço IP resolvido não demonstra que o serviço esteja acessível: porta bloqueada, servidor indisponível ou problema de rota podem impedir a conexão. Da mesma forma, conexão Wi-Fi indica associação com uma rede local, não garantia de resolução de DNS nem acesso a todos os destinos. Uma investigação segura compara recursos públicos diferentes, examina a mensagem de erro e observa se a falha se repete. Não altere parâmetros globais da rede apenas para testar uma hipótese inicial."
+      },
+      {
+        "title": "5. HTTPS, certificados e limites do cadeado",
+        "body": "HTTPS protege a comunicação por mecanismos criptográficos e permite autenticação do servidor segundo uma cadeia de confiança. Uma falha de certificado pode envolver nome incompatível, validade vencida, cadeia não confiável ou problemas de configuração. Ignorar alertas de segurança não é solução recomendada. O cadeado também não demonstra que uma loja seja legítima nem que o conteúdo exibido seja verdadeiro. Segurança do transporte e confiança no conteúdo são dimensões distintas. Na prática, registre o erro sem copiar dados pessoais e procure confirmar a configuração por documentação apropriada."
+      },
+      {
+        "title": "6. Recurso ausente: o caso do 404",
+        "body": "Um documento HTML pode carregar corretamente enquanto o CSS retorna 404. Nesse caso, a estrutura pode aparecer sem estilos. Antes de culpar a rede, compare a URL requisitada pelo navegador com a localização esperada do arquivo. Caminhos relativos, letras maiúsculas e minúsculas em servidores, configuração de rotas e publicação incompleta podem explicar o problema. Um 404 geralmente é uma resposta HTTP recebida, não ausência completa de conexão. Se a imagem está ausente, observe a URL e o status da requisição correspondente em vez de concluir que o HTML está quebrado."
+      },
+      {
+        "title": "7. JavaScript, DOM e falhas após o carregamento",
+        "body": "O documento pode chegar, o CSS pode funcionar e ainda assim a interface apresentar erro. Scripts podem acessar valores inesperados, tentar utilizar elementos que não existem ou falhar em chamadas de API. O Console ajuda a observar mensagens produzidas pelo navegador e pelo código; a aba Network mostra solicitações adicionais. Uma requisição com status 200 não garante que o JSON tenha o formato que a aplicação espera. Diagnosticar exige correlacionar dados de rede com a execução de código e a alteração do DOM. Não exponha payloads privados ao compartilhar capturas de tela."
+      },
+      {
+        "title": "8. Cache, redirecionamentos e resultados enganadores",
+        "body": "Navegadores e serviços intermediários podem manter respostas em cache. Uma página pode funcionar sem consultar novamente o servidor, ou apresentar conteúdo antigo mesmo após uma atualização. Redirecionamentos podem levar o cliente para outra URL antes do resultado final. Por isso, a linha visível no Network deve ser interpretada com a informação de origem do recurso, cadeia de requisições e cache. Antes de desativar mecanismos no navegador, observe como a aplicação se comporta normalmente e registre o que a ferramenta indica. Testes diferentes podem produzir resultados distintos sem contradição."
+      },
+      {
+        "title": "9. Método científico aplicado ao debugging",
+        "body": "Use um processo claro: observação → hipótese → previsão → teste controlado → evidência → conclusão provisória. Exemplo: “o estilo não aparece” é observação; “o CSS retorna 404” é hipótese; “a aba Network exibirá status 404 na URL do CSS” é previsão; consultar o painel é teste. Se a evidência contradiz a hipótese, formule outra. Evite frases como “com certeza é o servidor” antes de examinar os fatos. Documente o que foi testado e o que permaneceu desconhecido: isso facilita revisão por colegas e evita repetir experimentos sem necessidade."
+      },
+      {
+        "title": "10. Ética, privacidade e critérios de domínio",
+        "body": "Durante investigações reais, a aba Network pode exibir URLs internas, cookies, tokens e informações de pessoas. Não compartilhe esse material, especialmente em repositórios públicos ou conversas abertas. Para exercícios, prefira páginas públicas e use exemplos fictícios. Uma resposta madura distingue o que foi observado do que foi inferido, indica incertezas e recomenda próximos testes seguros. Para demonstrar domínio, classifique cinco falhas diferentes, explique por que 404 e falha de DNS não são equivalentes e proponha hipóteses alternativas quando uma página parece quebrada."
+      }
+    ],
+    "code": "CASO: documento HTML carregou, CSS não apareceu\n\nObservação: texto visível, layout sem estilos\nHipótese A: URL do CSS incorreta\nPrevisão: Network mostrará 404 para o arquivo CSS\nTeste: conferir requisição do CSS e seu status\n\nHipótese B: CSS chegou, mas foi bloqueado/ignorado\nPrevisão: Network pode mostrar sucesso, Console pode apontar motivo\nTeste: comparar Network e Console\n\nConclusão: só registrar após observar evidências."
+  },
+  "M01-1-0": {
+    "title": "Modelos da comunicação Web, responsabilidades e limites",
+    "sections": [
+      {
+        "title": "1. Um modelo não é a realidade",
+        "body": "Um modelo técnico seleciona características relevantes e deixa outras de fora. Cliente-servidor explica quem solicita e quem responde, mas não revela automaticamente os caminhos dos pacotes ou as decisões de cache. Bons modelos respondem a perguntas específicas. Para entender um problema de conexão, modele camadas e etapas; para estudar um formulário, modele estados e requisições; para diagnosticar desempenho, inclua recursos carregados em paralelo. Pergunte sempre quais pressupostos o desenho possui e quais eventos ele não consegue representar."
+      },
+      {
+        "title": "2. Cliente e servidor são papéis",
+        "body": "O navegador é um cliente HTTP quando solicita uma representação de um recurso. O processo que atende pode estar em uma máquina, em várias instâncias, atrás de um balanceador ou em infraestrutura de nuvem. Um mesmo programa pode desempenhar papéis diferentes em outros protocolos; um servidor também pode agir como cliente diante de outra API. A linguagem cliente-servidor descreve a interação, não a propriedade do hardware. Usuário, aplicativo, processo e computador não são palavras intercambiáveis."
+      },
+      {
+        "title": "3. O recurso e sua representação",
+        "body": "HTTP trabalha com recursos identificados por URIs e representações transmitidas nas respostas. O caminho /aula não é necessariamente um arquivo real no disco: uma aplicação pode gerar o conteúdo dinamicamente. Representações podem variar por idioma, negociação de conteúdo ou autenticação. A mesma URL pode responder em momentos diferentes com dados distintos. Diferencie identificar um recurso, solicitar sua representação e renderizar visualmente a resposta."
+      },
+      {
+        "title": "4. Modelo TCP/IP por função",
+        "body": "Na camada de aplicação aparecem protocolos e formatos usados por softwares, como HTTP e DNS. O transporte oferece mecanismos de comunicação entre processos, com TCP ou UDP e protocolos construídos sobre eles. A camada Internet usa IP e roteamento entre redes. A camada de enlace/acesso se relaciona ao envio de quadros em cada trecho físico ou sem fio. A divisão facilita raciocinar sobre responsabilidades, mas implementações reais não precisam respeitar fronteiras didáticas perfeitamente."
+      },
+      {
+        "title": "5. IP e endereçamento",
+        "body": "IP permite encaminhar datagramas entre redes por meio de endereços. Um endereço IP não identifica automaticamente uma pessoa, nem equivale a uma URL ou ao nome de um site. Endereços podem mudar, ser compartilhados por vários dispositivos via NAT ou corresponder a infraestrutura intermediária. O servidor que responde pode usar endereços diferentes conforme localização, balanceamento e políticas operacionais."
+      },
+      {
+        "title": "6. Transporte: TCP, UDP e QUIC",
+        "body": "TCP fornece fluxo confiável e ordenado de bytes; UDP oferece datagramas, sem impor a mesma garantia. QUIC implementa mecanismos de transporte sobre UDP e é utilizado por HTTP/3. Portanto, não é correto afirmar que toda Web moderna usa obrigatoriamente TCP. A aplicação define requisitos de confiabilidade, latência e segurança, e a pilha de protocolos escolhida influencia o comportamento observado."
+      },
+      {
+        "title": "7. TLS e HTTPS",
+        "body": "HTTPS é HTTP transportado por uma conexão protegida, utilizando TLS de acordo com a versão e o transporte empregados. TLS fornece criptografia em trânsito e autenticação do servidor quando o certificado é validado adequadamente. Isso não garante que o conteúdo do site seja verdadeiro ou seguro. O nome de host, as identidades e a cadeia de confiança importam. Não ignore avisos de certificados em testes cotidianos."
+      },
+      {
+        "title": "8. Proxies, caches e CDN",
+        "body": "Uma resposta pode vir de cache local, proxy reverso ou nó de uma rede de distribuição de conteúdo, em vez de percorrer sempre o mesmo caminho até a origem. Caches podem acelerar acesso e reduzir tráfego; políticas inadequadas podem mostrar dados desatualizados. Um balanceador pode distribuir pedidos entre serviços. Por isso o desenho \"um navegador — um servidor\" é apenas o ponto de partida, não a arquitetura completa."
+      },
+      {
+        "title": "9. Uma navegação pode abrir muitas requisições",
+        "body": "HTML, CSS, JavaScript, imagens, fontes e chamadas de API podem ser buscados separadamente. Algumas solicitações podem ser servidas pelo cache, outras bloqueadas, redirecionadas ou disparadas por JavaScript após a primeira renderização. Uma página visível não demonstra que todos os serviços funcionaram; uma resposta HTTP 200 isolada também não garante sucesso da aplicação. Use Network para observar tipos, URLs, status e tempo das requisições."
+      },
+      {
+        "title": "10. Aplicação do modelo e demonstração de domínio",
+        "body": "Descreva uma navegação em três níveis: visão do usuário, troca HTTP e camadas de transporte/rede. Identifique incertezas — pode ter havido cache ou conexão reutilizada — em vez de inventar etapas observadas. Compare um site estático e uma aplicação com API sem assumir que um deles precisa de um único servidor físico. Faça um diagrama que consiga explicar tanto sucesso quanto falhas de resolução de nomes, transporte e aplicação."
+      }
+    ],
+    "code": "MODELO CONCEITUAL (não representa uma captura de pacotes)\nUsuário → navegador (cliente HTTP)\nNavegador → resolução de nome quando necessária\nNavegador ↔ rede/IP/transporte/TLS ↔ serviço HTTP\nRequisição: GET /aula HTTP/...\nResposta: status + cabeçalhos + representação\nNavegador → interpretação de HTML → novos recursos\n\nIntermediários possíveis: cache, proxy, CDN, balanceador"
+  },
+  "M01-1-1": {
+    "title": "Do endereço ao documento: explicação por evidências",
+    "sections": [
+      {
+        "title": "1. Ler uma URL com precisão",
+        "body": "A URL informa como localizar um recurso e pode conter esquema, autoridade (host e porta), caminho, parâmetros de consulta e fragmento. O caractere ? inicia a consulta; # introduz o fragmento. O fragmento é processado no contexto do documento e não é enviado ao servidor no alvo da requisição HTTP. A ausência de uma porta explícita não significa ausência de porta: o esquema possui padrões usuais. É importante distinguir texto visto na barra de endereços de elementos efetivamente enviados na requisição."
+      },
+      {
+        "title": "2. Nome de domínio versus endereço IP",
+        "body": "DNS é um sistema distribuído de nomes que publica diferentes tipos de registros. Frequentemente uma consulta ajuda a descobrir endereços para determinado host, mas DNS também é usado para outras informações. O navegador pode aproveitar cache ou dados já conhecidos e dispensar uma consulta externa naquele momento. O nome usado na URL não é necessariamente substituído por um endereço IP na experiência do usuário: ele também participa de seleção de serviços e da validação da identidade TLS."
+      },
+      {
+        "title": "3. Quem realmente faz a conexão",
+        "body": "O navegador trabalha com recursos do sistema operacional e protocolos de rede. Em uma navegação com HTTP/2 sobre TCP, normalmente existe conexão de transporte e sessão TLS; em HTTP/3, o transporte envolve QUIC sobre UDP. Uma mesma conexão pode atender várias requisições e ser reutilizada. Não conclua que cada arquivo exige nova negociação de conexão ou que observar um status equivale a ver todos os passos da rede."
+      },
+      {
+        "title": "4. HTTP como conversa de aplicação",
+        "body": "Uma requisição inclui método, alvo e campos de cabeçalho; também pode incluir conteúdo. A resposta apresenta código de status, cabeçalhos e, conforme o caso, conteúdo. GET busca uma representação do recurso; POST costuma submeter dados para processamento. O status deve ser interpretado em conjunto com o método, o contexto e o corpo da resposta. O mecanismo HTTP não dita como a página ficará visualmente; isso envolve interpretação de recursos no navegador."
+      },
+      {
+        "title": "5. Cabeçalhos e negociação",
+        "body": "Content-Type indica o tipo de mídia da representação; Cache-Control descreve diretivas de cache; Accept comunica preferências do cliente. Alguns cabeçalhos são relevantes para segurança, autenticação e negociação de conteúdo. Não confunda Content-Type com uma garantia de que o corpo realmente segue o formato esperado. Um servidor pode errar ou mentir no cabeçalho; ferramentas e validação também precisam examinar o conteúdo recebido."
+      },
+      {
+        "title": "6. Significado e limites dos status",
+        "body": "2xx classifica sucesso HTTP; 3xx inclui redirecionamento; 4xx representa erro classificado do cliente; 5xx erro classificado do servidor. Os números não são resultados gerais do computador. Um 404 indica que o recurso alvo não foi encontrado ou o servidor não deseja revelar sua existência; um 500 indica condição inesperada no servidor que impediu atender a requisição. Ausência de resposta HTTP não deve ser registrada como status 0 do protocolo: esse valor pode ser uma representação de APIs ou ferramentas, não um código HTTP."
+      },
+      {
+        "title": "7. Redirecionamentos e cache",
+        "body": "Uma navegação pode receber 301, 302, 307 ou 308 e continuar em outra URL; cada código tem semântica própria, especialmente sobre método e permanência. Cache pode fornecer representações sem acessar sempre a origem. Um teste precisa considerar se houve requisição real, resposta reutilizada ou redirecionamento. Não atribua automaticamente lentidão a DNS quando uma página carrega múltiplos scripts e imagens depois do HTML."
+      },
+      {
+        "title": "8. Do HTML à interface",
+        "body": "Depois de obter HTML, o navegador analisa a marcação e constrói estruturas para renderização. CSS influencia a apresentação; JavaScript pode alterar o DOM e solicitar dados a APIs. Um documento visualmente pronto pode continuar realizando requisições. Erros de JavaScript são distintos de falhas de transporte e podem ocorrer mesmo quando o HTML respondeu 200. Por isso uma única linha Network não descreve o estado total de uma aplicação."
+      },
+      {
+        "title": "9. Observação com Network e Console",
+        "body": "No Network, registre método, recurso, status, tipo e tempo exibidos. No Console, examine erros de execução com atenção, sem copiar dados de sessão. Antes de formular diagnóstico, diferencie fato (requisição X respondeu Y), hipótese (a folha de estilo está com caminho errado) e explicação causal (por que o código aponta para o caminho). Quando a ferramenta mostra informação incompleta, registre a limitação em vez de inventar dados de pacotes."
+      },
+      {
+        "title": "10. Experimento controlado e justificação",
+        "body": "Compare a primeira abertura de uma página com uma segunda abertura, anotando apenas mudanças observáveis. Não presuma que velocidade menor foi causada por DNS sem medir. Construa uma tabela: evento, evidência, interpretação e hipótese alternativa. A resposta de nível avançado inclui ressalvas como cache ativo, conexão reutilizada, resolução prévia ou recursos bloqueados. Justificar significa expor as premissas e explicar por que a evidência sustenta — ou não — uma conclusão."
+      }
+    ],
+    "code": "URL: https://www.exemplo.test/catalogo?area=web#topo\nEsquema: https\nHost: www.exemplo.test\nCaminho: /catalogo\nConsulta: area=web\nFragmento: topo (processado no cliente)\n\nExemplo conceitual:\nGET /catalogo?area=web HTTP/1.1\nHost: www.exemplo.test\n\nHTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8"
+  },
+  "M01-1-2": {
+    "title": "Pensamento diagnóstico: casos, contraexemplos e evidência",
+    "sections": [
+      {
+        "title": "1. Sintoma versus causa",
+        "body": "O texto \"não carregou\" é uma observação insuficiente, não um diagnóstico. Ele pode significar nenhum documento recebido, um documento sem estilo, um script quebrado ou lentidão na API. Primeiro descreva com precisão o que aconteceu e quando. Depois escolha uma hipótese possível. Não altere ao mesmo tempo DNS, cache, CSS e backend: mudanças simultâneas impedem descobrir qual ação teve efeito."
+      },
+      {
+        "title": "2. Falha de nome e conectividade",
+        "body": "Sem resolver um host quando necessário, o cliente pode não alcançar o destino. Uma rede local sem Internet, um DNS indisponível, um domínio digitado incorretamente e uma política de bloqueio podem produzir sintomas semelhantes. Verifique o nome, a conectividade de forma segura e mensagens específicas do navegador. Se nenhuma resposta HTTP foi recebida, não atribua código de status inventado. Observe diferenças entre falha de resolução, falha de conexão e timeout."
+      },
+      {
+        "title": "3. Certificado e segurança de transporte",
+        "body": "HTTPS depende de estabelecimento de uma comunicação protegida com validação apropriada. Se houver problema de certificado, o navegador pode bloquear a navegação antes de receber uma página HTTP utilizável. Não recomende ignorar avisos apenas para terminar o exercício. Registre o tipo de alerta e investigue host, validade e cadeia de confiança quando apropriado. Mesmo uma conexão HTTPS correta não garante que a aplicação não contenha vulnerabilidades."
+      },
+      {
+        "title": "4. 404 e localização de recursos",
+        "body": "Uma resposta 404 significa que o servidor não encontrou a representação do recurso solicitado ou não quer revelar sua existência. Um CSS com 404 pode deixar a página sem estilos enquanto o HTML permanece correto. Verifique a URL no Network, a referência no HTML, diferenças entre maiúsculas e minúsculas e a implantação. Um 404 não prova que o computador do usuário está desconectado: houve resposta HTTP do serviço ou intermediário que atendeu a solicitação."
+      },
+      {
+        "title": "5. 500 e falhas no serviço",
+        "body": "HTTP 500 corresponde a um erro interno inesperado ao atender uma requisição. Pode decorrer de código de servidor, dependências ou condições de execução, mas o status isolado não revela a linha problemática. Registros de servidor e rastreamento são necessários quando se tem autorização de acesso. Um front-end pode receber 500 de uma API e ainda exibir a estrutura HTML da página. Evite expor mensagens internas ao usuário final."
+      },
+      {
+        "title": "6. 200 com aplicação quebrada",
+        "body": "Um status 200 informa que determinada solicitação HTTP teve sucesso semântico, mas os dados podem ser incompatíveis com a expectativa do código cliente. Uma API pode retornar objeto sem campo necessário; um script pode lançar TypeError; o CSS pode aplicar display:none. Portanto, \"respondeu 200\" não é prova de que toda a experiência do usuário funcionou. Correlacione Network, Console e elementos inspecionados no DOM."
+      },
+      {
+        "title": "7. 3xx, cache e erros aparentes",
+        "body": "O navegador pode seguir redirecionamentos, inclusive para uma página de login. O resultado final pode parecer diferente do esperado mesmo que a primeira etapa tenha respondido 302. Caches podem mostrar recursos antigos; Service Workers podem participar do atendimento. Avalie a cadeia de requisições e o contexto de autenticação. A presença de uma resposta 304 também depende de requisição condicional e indica reuso de representação armazenada, não um documento novo completo."
+      },
+      {
+        "title": "8. Uma hipótese que pode ser refutada",
+        "body": "Método: descreva a evidência, formule hipótese, diga qual observação a confirmaria ou contrariaria, faça teste controlado e atualize a conclusão. Exemplo: \"CSS não aparece\"; hipótese: \"URL incorreta\"; previsão: arquivo retornará 404; teste: examinar URL e status da requisição CSS. Se o arquivo respondeu 200 e foi aplicado, a hipótese original perde força; investigue especificidade, regras CSS ou estrutura do DOM."
+      },
+      {
+        "title": "9. Contraexemplos e raciocínio crítico",
+        "body": "Para combater generalizações, construa casos que as tornem falsas. \"Se HTML chegou, tudo funcionou\" é refutado por HTML 200 com API 500. \"Erro 404 é falta de Internet\" é refutado por uma página que carrega normalmente com uma imagem 404. \"HTTPS significa site confiável\" é refutado por um site malicioso que possui certificado válido. Um contraexemplo bem construído identifica a afirmação, descreve o caso e explica a contradição."
+      },
+      {
+        "title": "10. Relatório técnico, ética e domínio",
+        "body": "Um relatório curto contém ambiente, passos para reproduzir, resultado observado, resultado esperado, evidências, hipóteses e próximos testes. Não compartilhe credenciais, cookies, tokens, URLs internas nem dados pessoais. Identifique o que está confirmado e o que ainda precisa de validação. Para demonstrar domínio, apresente pelo menos três diagnósticos diferentes e justifique por que uma hipótese se tornou mais provável que as alternativas, sem afirmar certeza onde a ferramenta não permite observar."
+      }
+    ],
+    "code": "OBSERVAÇÃO: texto aparece, mas sem estilo\nHIPÓTESE 1: CSS retornou 404\nTESTE: Network → requisição CSS → URL e status\nCONTRAEXEMPLO: CSS 200 com regras inválidas\n\nOBSERVAÇÃO: HTML 200, lista vazia\nHIPÓTESE 2: API não entregou dados esperados\nTESTE: Network + Console; verificar formato sem copiar tokens\nCONTRAEXEMPLO: API 200 com array vazio legítimo\n\nCONCLUSÃO: fundamentar apenas no que foi observado"
+  },
+  "M01-1-3": {
+    "title": "Integração dos modelos e dependências conceituais",
+    "sections": [
+      {
+        "title": "1. O que significa pré-requisito em uma explicação técnica",
+        "body": "Antes de interpretar uma captura do DevTools, é preciso saber o que representa uma requisição, o que é um programa cliente e por que um endereço não é o próprio conteúdo. Um pré-requisito fornece vocabulário e relações causais. Quando alguém diz “o DNS mandou a página”, demonstra dificuldade de distinguir resolução de nomes de transferência de recursos. Volte ao conceito faltante, formule um exemplo e depois retome a investigação. Domínio não é memorizar uma sequência, mas conseguir reconstruir o raciocínio em outro caso."
+      },
+      {
+        "title": "2. Da ação do usuário ao software cliente",
+        "body": "O usuário digita uma URL, segue um link ou interage com a interface. Quem produz requisições é o navegador ou outro programa, não a pessoa diretamente. Uma única interação pode disparar múltiplos pedidos: documento, CSS, JavaScript, imagens e APIs. O navegador também pode atender conteúdo a partir do cache ou de um Service Worker. Separe ação humana, decisão do programa e tráfego efetivamente observado; essa distinção é especialmente importante quando se investiga lentidão ou comportamento inesperado."
+      },
+      {
+        "title": "3. URL, identificadores e endereços",
+        "body": "Uma URL contém componentes como esquema, autoridade, caminho e, possivelmente, consulta e fragmento. O nome de host é parte do identificador do recurso, não uma resposta DNS. A resolução de nomes pode produzir registros relevantes para alcançar serviços, enquanto endereços IP servem ao encaminhamento na rede. Um fragmento como #secao é processado no cliente e não identifica uma etapa nova obrigatória no servidor. Nem toda URL designa um arquivo físico. Rotas lógicas podem gerar respostas dinâmicas."
+      },
+      {
+        "title": "4. DNS como dependência condicional",
+        "body": "A consulta a DNS pode ser necessária para descobrir informações de um host, mas não precisa ocorrer a cada navegação: o resultado pode estar em cache ou já existir uma conexão adequada. DNS não devolve o corpo HTML do site. Uma falha de resolução pode impedir o contato com o serviço HTTP. Por isso, antes de afirmar “o servidor respondeu com erro”, verifique se houve realmente uma resposta HTTP. Em relatórios, registre o sintoma exibido e a evidência disponível, não uma causa imaginada."
+      },
+      {
+        "title": "5. IP e transporte como responsabilidades distintas",
+        "body": "IP endereça e encaminha datagramas entre redes. O transporte associa a comunicação a processos e fornece capacidades que dependem do protocolo. HTTP/1.1 e HTTP/2 frequentemente usam TCP; HTTP/3 opera sobre QUIC, que utiliza UDP. Portanto, “todo HTTP usa TCP” é falso. Erros de conectividade podem surgir antes de existir qualquer mensagem HTTP. O modelo por camadas não pretende revelar cada implementação, mas ajuda a perguntar qual responsabilidade está envolvida em um sintoma."
+      },
+      {
+        "title": "6. TLS, HTTPS e limites de segurança",
+        "body": "HTTPS protege a comunicação HTTP com mecanismos criptográficos apropriados e autenticação do serviço quando a validação do certificado ocorre corretamente. Não garante que a página não tenha erros, malware ou conteúdo enganoso. Um aviso de certificado não é o mesmo que uma resposta 403; não contorne avisos para “fazer funcionar” em uso comum. Analise o nível do problema: confiança da conexão, autorização do recurso ou comportamento da aplicação são questões distintas."
+      },
+      {
+        "title": "7. HTTP: semântica além do código numérico",
+        "body": "O cliente formula uma requisição com método, alvo e cabeçalhos; o servidor responde com status, cabeçalhos e, quando aplicável, conteúdo. Um 404 sinaliza ausência de representação disponível para o recurso identificado naquele contexto; não demonstra queda total da rede. Um 500 informa erro no processamento da requisição pelo servidor; não prova qual arquivo ou função falhou. Mesmo 200 não assegura que a interface carregou ou que a operação atendeu às necessidades do usuário."
+      },
+      {
+        "title": "8. Renderização e solicitações adicionais",
+        "body": "O navegador interpreta o HTML, constrói estruturas internas e usa CSS para apresentação; JavaScript pode alterar o documento e chamar APIs. Quando a tela aparece sem estilos, investigar uma folha CSS que falhou é mais útil do que afirmar que “a Internet caiu”. Uma imagem pode falhar com o documento principal funcionando. O Network ajuda a identificar solicitações específicas; o Console ajuda a verificar falhas de execução. Relacione uma evidência à etapa a que ela pertence."
+      },
+      {
+        "title": "9. Contraexemplos melhoram os modelos",
+        "body": "Para testar a afirmação “o navegador sempre consulta DNS antes de abrir uma página”, considere cache ou conexão reutilizada. Para testar “HTTP 200 significa página correta”, considere um aplicativo que devolve dados vazios ou exibe erro de JavaScript. Para testar “servidor é máquina física”, considere funções distribuídas e proxies reversos. Contraexemplos não destroem modelos úteis; mostram seus limites e ajudam a reescrever frases absolutas em afirmações condicionais verificáveis."
+      },
+      {
+        "title": "10. Síntese: argumento e evidência",
+        "body": "Escolha um cenário: o navegador exibe conteúdo parcial. Escreva uma cadeia causal com três colunas — observação, hipótese e teste. Exemplo: a página tem texto mas não estilos; hipótese: falha de carregamento CSS; teste: procurar requisições CSS e erros no Network. Se o CSS recebeu 200, a hipótese inicial precisa ser refinada; pode haver problema de seletor ou estilo. Um diagnóstico sério admite revisões e evita coletar ou divulgar cookies e tokens."
+      }
+    ],
+    "code": "EXEMPLO — mapa de perguntas por responsabilidade\nURL/host: qual recurso foi identificado?\nDNS (se preciso): como obter informações do nome?\nRede/transporte: foi possível comunicar com o serviço?\nTLS (quando aplicável): a conexão foi validada?\nHTTP: houve requisição e resposta? Qual status?\nNavegador: o conteúdo foi interpretado e apresentado?\n\nNão confunda esse mapa conceitual com uma captura real."
+  },
+  "M01-2-0": {
+    "title": "Método experimental, DevTools e diagnóstico reproduzível",
+    "sections": [
+      {
+        "title": "1. Diagnóstico começa pela descrição do sintoma",
+        "body": "Escreva o comportamento esperado e o observado separadamente: “ao abrir /aula o título aparece, mas o CSS não” é mais informativo que “o site está quebrado”. Registre o caminho seguido, o navegador, uma indicação de horário e se o problema se repete. Não invente detalhes que não foram observados. Antes de alterar qualquer arquivo, procure evidências e delimite o alcance: uma rota, um usuário, uma versão ou todos os recursos?"
+      },
+      {
+        "title": "2. Hipóteses precisam gerar previsões",
+        "body": "Uma hipótese útil prevê algo verificável. “O caminho da folha de estilos está errado” prevê uma solicitação com URL inesperada ou status de recurso indisponível; “o seletor CSS não corresponde ao HTML” prevê que a folha foi carregada, mas as regras não se aplicam ao elemento. Uma previsão diferencia explicações alternativas. Se todas as hipóteses fazem a mesma previsão, ainda não se desenhou um teste decisivo. Registre as revisões do raciocínio."
+      },
+      {
+        "title": "3. Network: o que é observável",
+        "body": "O painel Network registra solicitações relacionadas à página, com campos como método, URL, status, tipo, tamanho e temporização. Dependendo da configuração, entradas podem estar vinculadas ao cache ou Service Workers. Um item da lista não é automaticamente uma conexão de rede nova. Examine a linha específica antes de inferir falha do documento inteiro; HTML, CSS, JavaScript, imagens e respostas de API podem se comportar independentemente."
+      },
+      {
+        "title": "4. Filtros por tipo de recurso",
+        "body": "Filtre por Document, CSS, JS, Img ou Fetch/XHR para responder perguntas diferentes. Se o documento está correto mas a API falha, olhar apenas Document pode esconder a causa. Em páginas dinâmicas, uma navegação pode produzir solicitações após a renderização inicial. Anote qual filtro estava ativo para que outro desenvolvedor consiga reproduzir. Um resultado ausente pode significar falta de solicitação, filtro restritivo ou cache, não necessariamente bloqueio."
+      },
+      {
+        "title": "5. Status e o contexto da resposta",
+        "body": "Famílias de status HTTP incluem 2xx (sucesso), 3xx (redirecionamento), 4xx (situação atribuída à requisição/cliente) e 5xx (erro no processamento do lado servidor). A interpretação depende de método, cabeçalhos e aplicação. 404 não é sinônimo de “Internet desconectada”; 401 e 403 não significam a mesma coisa; 304 se relaciona à validação de cache. Um status HTTP só descreve uma resposta recebida, não todo o estado do produto."
+      },
+      {
+        "title": "6. Console e erros de execução",
+        "body": "O Console mostra mensagens e exceções da execução JavaScript, entre outros eventos. Um TypeError pode indicar que o código tentou acessar uma propriedade inexistente, mas não prova automaticamente falha da API. Primeiro confirme o formato efetivo dos dados e o local do erro. Evite copiar saídas que contenham dados pessoais. Uma exceção de script pode afetar parte da interface mesmo com o documento e as folhas CSS retornando 200."
+      },
+      {
+        "title": "7. Elements, DOM e estilo computado",
+        "body": "Elements ajuda a comparar a estrutura do DOM com os seletores e estilos aplicados. O HTML recebido pode diferir do DOM atual devido a scripts e ações do usuário. Uma regra pode estar carregada, porém sobrescrita na cascata, inativa por media query ou incapaz de selecionar o elemento. O painel Styles/Computed ajuda a diferenciar ausência de recurso de problemas de aplicação do CSS. Modificações em DevTools são temporárias e não equivalem a editar o código-fonte."
+      },
+      {
+        "title": "8. Cache e testes justos",
+        "body": "Caches reduzem transferência e podem mascarar mudanças entre versões. Testes com cache habilitado e desabilitado respondem perguntas diferentes; registre a condição do experimento. Não use “desativar cache” como correção definitiva. Service Workers e armazenamento de aplicação podem interferir, mas devem ser investigados com cuidado, especialmente em um projeto com dados de usuários. Faça alterações controladas em ambiente de desenvolvimento, não em produção sem autorização."
+      },
+      {
+        "title": "9. Privacidade e segurança durante a investigação",
+        "body": "Cabeçalhos Authorization, cookies de sessão, tokens, parâmetros contendo segredos, respostas privadas e arquivos HAR podem expor credenciais. Antes de compartilhar evidências, remova esses dados ou substitua-os por valores fictícios. Não publique capturas completas de painéis de rede sem revisão. Evite desativar validação TLS ou permissões do navegador para fazer uma página funcionar. A coleta de evidência precisa ser proporcional ao problema."
+      },
+      {
+        "title": "10. Relatório curto e reproduzível",
+        "body": "Organize um relatório em: ambiente e passos; resultado esperado; resultado observado; evidências sanitizadas; hipóteses; testes executados; conclusão e incertezas. Exemplo: “GET /app.css retornou 404 em teste local; a rota HTML respondeu 200. Verificarei caminho do build antes de ajustar CSS.” Não afirmar “resolvido” sem repetir os passos depois da correção. Guardar uma versão anterior e registrar alterações facilita regressões e auditoria."
+      }
+    ],
+    "code": "ROTEIRO DE DIAGNÓSTICO (pseudocódigo)\n1. Reproduza e descreva o sintoma.\n2. Abra Network e Console; registre filtros e cache.\n3. Separe evidência de hipótese.\n4. Escreva duas causas plausíveis.\n5. Preveja resultado diferente para cada causa.\n6. Execute um teste controlado no LAB.\n7. Registre conclusão, limites e nova tentativa.\n8. Remova tokens/cookies antes de compartilhar."
+  },
+  "M01-2-1": {
+    "title": "Alfabetização documental para engenharia Web",
+    "sections": [
+      {
+        "title": "1. Por que ler documentação original",
+        "body": "Uma explicação de terceiros ajuda a começar, mas pode omitir exceções, usar versão antiga ou simplificar regras. Documentação original permite verificar o escopo de uma afirmação. Quando uma tarefa exige conformidade, segurança ou interoperabilidade, não basta dizer “vi em um tutorial”. Procure qual documento rege o comportamento e qual seção aborda o problema. Leitura técnica requer resumir com suas palavras e registrar as condições de validade, não apenas copiar exemplos."
+      },
+      {
+        "title": "2. Tipos de fontes e autoridade",
+        "body": "Um padrão normativo define exigências para implementadores ou autores em seu escopo; documentação de produto descreve um ambiente específico; guias didáticos ensinam por exemplos; discussões mostram experiências, não consensos garantidos. A autoridade depende da pergunta: comportamento definido para HTML remete à especificação relevante; diagnóstico de um navegador pode exigir sua documentação de ferramentas. Duas fontes podem parecer discordar porque tratam de versões ou situações diferentes."
+      },
+      {
+        "title": "3. HTML e o padrão WHATWG",
+        "body": "O HTML Living Standard descreve sintaxe, parsing, modelos de conteúdo, elementos e comportamentos do ecossistema HTML. É um padrão vivo: em vez de presumir que uma apostila de anos anteriores reproduz todos os detalhes atuais, localize a seção específica. Para estudar a estrutura de um documento, observe a diferença entre exemplo mínimo de aprendizagem, documento conforme e comportamento de recuperação de erros do parser. O navegador tentar apresentar uma página inválida não torna o HTML necessariamente correto."
+      },
+      {
+        "title": "4. HTTP e documentos RFC",
+        "body": "RFCs podem definir protocolos, extensões e práticas; nem todo RFC possui o mesmo status. Para HTTP, a família moderna de documentos, como RFC 9110, descreve semântica de métodos, cabeçalhos e status. Leia definições e ressalvas: GET costuma recuperar uma representação, mas seu uso também envolve semântica, cache e segurança. Evite deduzir a implementação concreta apenas da regra geral. Observe quando uma exigência é normativa e quando é um exemplo."
+      },
+      {
+        "title": "5. URL e precisão dos termos",
+        "body": "Uma URL não é simplesmente “o endereço IP do site”. Ela possui sintaxe e processos de interpretação descritos por especificação própria. Esquema, host, porta, caminho, consulta e fragmento exercem papéis diferentes. Ao consultar um documento, confira se um termo está sendo usado em sentido coloquial ou técnico. Para explicar por que #secao não precisa chegar ao servidor como parte do pedido HTTP, é necessário compreender como o fragmento é tratado pelo cliente."
+      },
+      {
+        "title": "6. MDN: aprender, consultar e validar",
+        "body": "A MDN organiza referências de elementos HTML, propriedades CSS, APIs e HTTP, além de guias de aprendizagem. É valiosa para exemplos e notas de compatibilidade, mas não substitui necessariamente o texto normativo da especificação. Compare o que a página afirma com o contexto da aplicação e com a implementação nos navegadores que você pretende suportar. Registre a seção consultada; citar apenas a página inicial de um portal é pouco preciso."
+      },
+      {
+        "title": "7. Distinguir versão, suporte e conformidade",
+        "body": "Uma funcionalidade pode estar definida numa especificação e não estar igualmente disponível em todos os ambientes. Uma documentação pode se referir a navegador, plataforma ou versão específicos. Ao fazer uma recomendação, responda: qual comportamento está definido? Onde foi testado? Que nível de suporte é exigido? Há restrição de segurança ou acessibilidade? Isso evita a frase “funciona em todo lugar” sem evidência."
+      },
+      {
+        "title": "8. Como pesquisar sem se perder",
+        "body": "Comece por uma pergunta pequena, como “o que significa o status 304?” Busque o termo exato, leia a definição, acompanhe os links próximos e anote a ressalva principal. Compare a fonte primária com um exemplo da MDN. Se a documentação usar conceitos que você não conhece, construa um glossário e retorne ao pré-requisito. Não copie blocos inteiros para as anotações; produza síntese própria e links para as seções relevantes."
+      },
+      {
+        "title": "9. Avaliar afirmações controversas ou antigas",
+        "body": "Suponha que alguém afirme “HTML é uma linguagem de programação” ou “todo HTTP é trafegado por TCP”. Antes de concordar, esclareça o sentido dos termos e a época do texto. HTML é linguagem de marcação; HTTP/3 usa QUIC sobre UDP. Uma comparação disciplinada cita uma fonte apropriada, identifica exatamente a afirmação e constrói um contraexemplo. Corrigir uma frase não autoriza exagerar em sentido contrário: nem todo tráfego da Web usa HTTP/3."
+      },
+      {
+        "title": "10. Fichamento técnico e comunicação profissional",
+        "body": "Para cada fonte, produza um fichamento: pergunta investigada; título e endereço; autoria/organização; versão ou data de consulta; definição principal; condições e exceções; pequeno exemplo; como verificar. Inclua links diretos e não afirme ter testado algo que só leu. Escreva um parágrafo explicando o conceito a um iniciante e outro descrevendo as limitações para um colega desenvolvedor. A prática fortalece precisão técnica e expressão escrita."
+      }
+    ],
+    "code": "MODELO DE FICHAMENTO\nPergunta: O que quero comprovar?\nFonte primária: documento e seção\nFonte didática: página e seção\nData de consulta: AAAA-MM-DD\nAfirmação: frase sustentada pelo texto\nCondição/ressalva: quando deixa de valer?\nExperimento: como observar em ambiente de teste?\nConclusão: o que sei / o que ainda não sei"
+  },
+  "M01-2-2": {
+    "title": "Exercícios graduais: observando requisições e respostas Web",
+    "sections": [
+      {
+        "title": "1. Pergunta antes da ferramenta",
+        "body": "Comece com uma pergunta estreita: “a folha CSS foi solicitada?” é verificável, enquanto “por que meu site não presta?” mistura muitas causas. Defina página, navegador, ação, horário aproximado e o resultado esperado. A ferramenta coleta dados, mas a pergunta orienta quais campos importam. Anote as condições: navegação inicial ou clique, com cache ativo ou não, usuário autenticado ou visitante. Esse registro torna o experimento reproduzível."
+      },
+      {
+        "title": "2. O que uma linha do Network representa",
+        "body": "Uma linha costuma corresponder a uma solicitação de recurso ou a uma operação registrada pelo navegador. Documento HTML, CSS, script, imagem, fonte e chamada fetch são categorias distintas. A solicitação não é sinônimo de página inteira. Uma interface pode requisitar dezenas de recursos para construir uma tela. Filtre por tipo, mas confira se um filtro ativo não está escondendo evidências. O número de linhas sozinho não mede qualidade ou lentidão."
+      },
+      {
+        "title": "3. Método, URL e esquema",
+        "body": "O método GET normalmente solicita a representação de um recurso; POST costuma enviar uma representação para processamento. A URL identifica o alvo da solicitação e pode carregar consultas. Um fragmento depois de # geralmente não é transmitido na requisição HTTP. Ao registrar uma URL, remova parâmetros sensíveis; o nome de um endpoint não informa, por si só, o conteúdo ou a legitimidade de uma operação."
+      },
+      {
+        "title": "4. Status HTTP e ausência de status",
+        "body": "Um 200 descreve uma resposta bem-sucedida sob a semântica HTTP, mas não significa interface correta. Um 404 indica que a representação solicitada não foi encontrada naquele contexto; um 500 indica falha no atendimento do servidor. Se a resolução de nomes falhou ou o transporte foi interrompido, pode não haver resposta HTTP. Não invente um código para um erro mostrado apenas pelo navegador."
+      },
+      {
+        "title": "5. Cabeçalhos e tipos de conteúdo",
+        "body": "Content-Type ajuda a interpretar a natureza do corpo, como text/html ou application/json. Cache-Control contribui para regras de cache, mas seu significado depende das diretivas presentes. CORS envolve políticas aplicadas pelo navegador e não é equivalente a “servidor desconectado”. Cabeçalhos de autorização e cookies são credenciais e não devem aparecer em capturas de aula. Examine somente o necessário para a hipótese em análise."
+      },
+      {
+        "title": "6. Tempos e waterfall",
+        "body": "O waterfall é uma representação do início e duração de atividades de rede. Timing pode mostrar espera, conexão e recebimento conforme navegador e protocolo. Uma duração grande não prova “servidor lento”: pode incluir fila, conexão, download, condições de rede e cache. Compare recursos similares, use mais de uma execução e declare o ambiente. Corrigir um desempenho exige localizar o gargalo, não escolher o maior número sem investigação."
+      },
+      {
+        "title": "7. Cache e repetição",
+        "body": "Recarregar a mesma página pode produzir tráfego diferente por causa de caches, validação condicional, conexão reutilizada ou Service Worker. “Disable cache” nas ferramentas costuma afetar o comportamento enquanto DevTools está aberto; não apaga necessariamente todos os mecanismos que podem intervir. Faça duas observações e compare; explique quais condições mudaram. Nunca trate dois carregamentos distintos como experimentos idênticos sem verificar."
+      },
+      {
+        "title": "8. Iniciador e dependências",
+        "body": "O campo Initiator pode mostrar script, parser ou outra origem de solicitação. Ele ajuda a investigar por que um recurso foi requisitado, mas não prova sozinho que um arquivo “causou” o erro. Requisições podem ser paralelas ou encadeadas. Se um CSS falhou, a causa pode ser caminho incorreto, configuração do servidor, resposta bloqueada ou política do navegador. Use evidência adicional no Console e no conteúdo da resposta."
+      },
+      {
+        "title": "9. Escala de exercícios",
+        "body": "Nível 1: identifique método e status. Nível 2: compare dois recursos. Nível 3: explique por que 200 não garante interface correta. Nível 4: planeje um teste que diferencie cache de falha intermitente. Nível 5: produza um relatório replicável incluindo evidências, limites e hipóteses alternativas. Cada nível exige mais autonomia; decorar códigos HTTP é só o começo do raciocínio técnico."
+      },
+      {
+        "title": "10. Relatório e privacidade",
+        "body": "Use um relatório enxuto: contexto, resultado esperado, observação, hipótese, teste, conclusão provisória e lacunas. Distingua dado registrado de interpretação. Uma boa conclusão pode ser “não há evidência suficiente”. Revise prints antes de compartilhá-los: Authorization, Cookie, Set-Cookie, IDs de sessão e queries podem expor informação privada. Prefira recriar um exemplo com dados fictícios e descrever os campos relevantes em texto."
+      }
+    ],
+    "code": "EXEMPLO — relatório sem dados privados\nPágina: /laboratorio (local)\nEsperado: imagem exibida\nObservado: GET /imagem.png → 404\nHipótese 1: caminho incorreto\nHipótese 2: recurso não publicado\nTeste 1: conferir URL gerada\nTeste 2: verificar arquivos servidos\nConclusão: provisória até executar testes."
+  },
+  "M01-2-3": {
+    "title": "Diagnóstico de erros Web: procedimentos e limites",
+    "sections": [
+      {
+        "title": "1. Sintoma, causa e hipótese",
+        "body": "“A página não abre” é sintoma relatado, não diagnóstico. Comece anotando a ação do usuário, URL sanitizada, resultado esperado, mensagem exibida e se o problema é consistente. “A aplicação está quebrada” é uma hipótese ampla; “GET /dados respondeu 500” é uma observação muito mais específica. Uma hipótese útil sugere um teste que possa refutá-la. Declare suas limitações quando não houver logs ou acesso ao servidor."
+      },
+      {
+        "title": "2. Falha de nome e DNS",
+        "body": "Uma falha de resolução de nome pode impedir que o cliente encontre informações necessárias para alcançar o serviço. Em muitos casos, não há status HTTP, porque não houve resposta da aplicação. Verifique grafia do host, presença de rede e o erro exibido, sem afirmar que “o DNS caiu globalmente”. Problemas podem afetar apenas um dispositivo, rede, cache ou domínio. Diagnóstico exige delimitar o escopo da falha."
+      },
+      {
+        "title": "3. Falha de transporte",
+        "body": "Timeout, conexão recusada e conexão interrompida são sintomas diferentes e não equivalem a códigos HTTP. O cliente pode não conseguir estabelecer comunicação ou perdê-la antes de receber uma resposta. Verifique se a URL corresponde ao serviço esperado e se o recurso é acessível por outras condições autorizadas. Evite concluir que a porta está fechada ou que houve ataque sem teste corroborador. Não faça varreduras em sistemas alheios."
+      },
+      {
+        "title": "4. TLS e certificados",
+        "body": "Um alerta de certificado indica falha na validação da identidade/conexão segura, como certificado inadequado, vencido ou outra condição. Isso não é uma resposta HTTP 403. Em produção, não ignore avisos nem instrua usuários a contorná-los: o problema pode expor comunicações. Em ambiente local, analise o contexto de desenvolvimento e configurações autorizadas, com orientação adequada. HTTPS não prova a confiabilidade do conteúdo do site."
+      },
+      {
+        "title": "5. 401, 403 e controles de acesso",
+        "body": "401 costuma indicar que a requisição não possui credenciais válidas para o recurso e, conforme a especificação, acompanha desafio de autenticação adequado. 403 indica que o servidor entendeu a requisição e se recusa a atendê-la. Um fluxo de autenticação moderno pode apresentar detalhes adicionais em páginas ou APIs; não trate esses códigos como mensagens universais de login. Não exponha cabeçalhos de autorização para investigar."
+      },
+      {
+        "title": "6. 404, 410 e caminhos",
+        "body": "404 indica ausência de representação disponível para o recurso no contexto atual ou ausência de divulgação; 410 comunica indisponibilidade provavelmente permanente. Um caminho quebrado pode refletir roteamento, publicação ou origem diferente da imaginada. Verifique o endereço exato solicitado e o ambiente correto. A presença de um 404 para a imagem não significa que o documento HTML principal retornou 404."
+      },
+      {
+        "title": "7. 500 e erros da aplicação",
+        "body": "500 é um resultado genérico de falha ao processar a requisição no servidor. Não revela sozinho se a origem é consulta ao banco, código, serviço dependente ou configuração. Em projeto próprio, combine request ID, horário e logs sanitizados do servidor. Evite expor stack traces, senhas e dados internos em respostas públicas. Não atribua culpa ao front-end sem evidência, mesmo que o sintoma apareça na interface."
+      },
+      {
+        "title": "8. Console, Network e DOM",
+        "body": "O Network responde o que foi solicitado e que resposta ou erro apareceu; o Console mostra erros e mensagens de execução; a inspeção de elementos ajuda a verificar estrutura e estilos renderizados. Uma página sem texto pode ter recebido HTML correto, mas JavaScript pode ter falhado; a investigação cruza fontes. Três fontes de evidência podem contradizer uma hipótese inicial, e isso é progresso no diagnóstico."
+      },
+      {
+        "title": "9. Reprodução controlada",
+        "body": "Registre passos mínimos para reproduzir, navegador, sistema, ambiente, comportamento esperado e observado. Mude uma variável por vez: rede, cache, estado de login, URL ou versão. Compare após cada mudança e documente o resultado. Se o problema desaparecer, não declare solução definitiva sem identificar o fator relevante. Intermitência pede amostras repetidas e registro do contexto, não especulação."
+      },
+      {
+        "title": "10. Comunicação de incidente",
+        "body": "Relatório profissional deve incluir impacto, evidência, hipóteses, testes efetuados, ações reversíveis e condição de encerramento. Não publique detalhes sensíveis. Evite linguagem absoluta, como “o servidor sempre falha”, quando só houve uma ocorrência. Para quem aprende, o mais valioso é justificar por que um teste diferencia duas explicações. O raciocínio de diagnóstico se transfere para APIs, deploys e incidentes reais."
+      }
+    ],
+    "code": "EXEMPLO — matriz de diagnóstico\nSintoma: CSS não aparece\nObservação: /estilos.css → 404\nHipótese A: caminho errado\nHipótese B: arquivo não publicado\nTeste A: conferir href e resolução\nTeste B: confirmar artefato de build\nLimite: ainda não há acesso aos logs."
+  },
+  "M01-3-0": {
+    "title": "Projeto integrador: investigar o carregamento de uma aplicação Web",
+    "sections": [
+      {
+        "title": "1. Pergunta de projeto e critérios",
+        "body": "Defina uma pergunta mensurável: “quais recursos são solicitados e quais falham quando abro esta página?” é melhor do que “investigar tudo”. Liste critérios de conclusão: observação registrada, hipótese plausível, teste seguro e relato replicável. Estabeleça limites de tempo e escopo. Não manipule ambiente de produção, contas alheias ou sistemas que você não controla. O projeto deve ser executável em laboratório pessoal ou página pública inspecionada passivamente."
+      },
+      {
+        "title": "2. Escolha de ambiente",
+        "body": "Prefira um projeto local ou página demonstrativa para a qual você tenha permissão. Registre navegador, versão aproximada, URL sanitizada e condição de rede. Uma página estática simples já permite analisar documento, CSS e imagem; APIs são opcionais. Evite usar dados de contas reais. Se trabalhar com um site público, limite-se a observação normal pelo navegador e remova dados privados de qualquer documentação."
+      },
+      {
+        "title": "3. Arquitetura em termos simples",
+        "body": "Desenhe um mapa de responsabilidades: usuário inicia navegação, navegador decide solicitações, rede transporta mensagens, servidor ou cache fornece respostas, navegador interpreta e apresenta conteúdo. Isso é modelo conceitual, não log literal. Marque onde DNS, TLS ou reutilização de conexão podem ou não aparecer. Explicar as exceções demonstra compreensão mais profunda do que decorar uma sequência rígida."
+      },
+      {
+        "title": "4. Roteiro de coleta",
+        "body": "Abra Network antes da navegação e escolha filtros simples: documento, stylesheet e imagem. Preserve log apenas quando navegar entre páginas e isso for útil. Recarregue uma vez e registre método, endereço sem segredo, status/erro e iniciador. Examine Response Headers apenas quando necessários. Faça uma segunda rodada controlada se cache ou intermitência for relevante. O objetivo é obter amostras comparáveis e não colecionar dados sem contexto."
+      },
+      {
+        "title": "5. Três recursos, três perguntas",
+        "body": "Documento HTML: o servidor ou cache forneceu representação? CSS: a folha foi solicitada, respondida e aplicada? Imagem/API: o recurso foi solicitado, qual status e qual efeito na interface? Requisição HTTP com 200 é só parte da história; verificar DOM e Console pode ser necessário. Para cada recurso formule uma pergunta e uma observação. Esse procedimento cria relações entre teoria de redes e resultados percebidos pelo usuário."
+      },
+      {
+        "title": "6. Hipóteses concorrentes",
+        "body": "Se CSS não aparece, hipóteses incluem caminho errado, falha de publicação e seletor incorreto, que podem exigir testes distintos. Se uma API retorna 200 mas interface está vazia, considere corpo sem dados ou falha de renderização. Não use o teste para confirmar apenas sua hipótese favorita; procure um resultado que a contrarie. A investigação ganha rigor quando existe hipótese alternativa realista."
+      },
+      {
+        "title": "7. Plano de testes reversíveis",
+        "body": "Proponha uma sequência com efeitos mínimos: conferir URL, examinar resposta do recurso, reproduzir localmente, revisar console. Modifique uma variável por vez e mantenha forma de desfazer. Não é necessário explorar servidores, burlar controles ou tentar credenciais. A pergunta deve ser esclarecida com observação e ajustes autorizados. Quando o problema depende de acesso ao backend, registre essa limitação sem inventar conclusões."
+      },
+      {
+        "title": "8. Interpretar o conjunto das evidências",
+        "body": "Uma URL incorreta observada e um 404 específico podem apoiar hipótese de caminho quebrado. Um 200 de documento com erro JavaScript pode apoiar hipótese de falha após transferência. Porém, sem logs, código-fonte ou testes adicionais, várias causas podem permanecer abertas. Escreva três colunas: observado, inferido e desconhecido. Não use “comprovado” para algo apenas plausível."
+      },
+      {
+        "title": "9. Relatório e apresentação",
+        "body": "Organize a entrega em contexto, objetivo, ambiente, modelo, coleta, observações, hipóteses, testes, conclusão provisória, riscos e próximos passos. Inclua tabelas curtas e diagramas textuais se ajudarem. Revise prints e remova qualquer cookie, token e informação pessoal. Uma boa documentação deve permitir a outro estudante repetir o procedimento e chegar a resultados comparáveis, mesmo que a causa final permaneça indeterminada."
+      },
+      {
+        "title": "10. Rubrica de domínio",
+        "body": "Critérios: precisão de conceitos (0–2), qualidade das evidências (0–2), hipóteses e testes (0–2), limites e privacidade (0–2), clareza do relatório (0–2). Uma soma é apenas orientação de autoavaliação, não aprovação oficial do Atlas. Ao revisar, explique por que os critérios foram atendidos ou não e refaça a etapa fraca. O domínio precisa ser demonstrado numa nova situação, sem copiar um diagnóstico pronto."
+      }
+    ],
+    "code": "EXEMPLO — roteiro de relatório\nOBJETIVO: observar carregamento local\nRECURSOS: HTML, CSS, imagem\nDADOS: método, URL sanitizada, status/erro\nHIPÓTESES: caminho errado / falha de script\nTESTES: conferir URLs e Console\nLIMITES: sem acesso ao servidor\nCONCLUSÃO: somente o que as evidências permitem."
+  },
+  "M01-3-1": {
+    "title": "Implementação orientada: uma página Web observável",
+    "sections": [
+      {
+        "title": "1. Escopo mínimo e objetivo",
+        "body": "Escolha uma demonstração pequena: um documento HTML, uma folha CSS e um SVG criado por você. O objetivo é entender recursos e requisições, não desenvolver um produto comercial. Escreva um critério verificável: o navegador deve receber o documento e aplicar o CSS. Descreva o ambiente antes de começar, incluindo sistema, navegador e pasta isolada. Isso limita variáveis e evita que erros de frameworks confundam a investigação inicial."
+      },
+      {
+        "title": "2. Estrutura do diretório",
+        "body": "Na pasta de trabalho crie index.html, estilos.css e figura.svg. Caminhos relativos precisam corresponder aos nomes reais, respeitando diferenças de maiúsculas e minúsculas em alguns sistemas de arquivos. O atributo href de link aponta para a folha CSS; src de img aponta para a imagem. Uma referência errada pode produzir um 404 mesmo quando o documento inicial recebe 200. Nunca interprete uma falha de recurso como prova de que todo o servidor parou."
+      },
+      {
+        "title": "3. Papel de HTML e CSS",
+        "body": "HTML descreve o significado e a estrutura do conteúdo; CSS descreve apresentação. H1 é um título de nível 1 e p é um parágrafo; link rel=\"stylesheet\" referencia estilo externo. A existência de uma folha CSS permite testar carregamento independente. Uma página pode continuar utilizável sem CSS, mas a hierarquia visual e legibilidade podem mudar. A semântica não substitui boas escolhas de design, e a aparência não substitui semântica."
+      },
+      {
+        "title": "4. Imagem como recurso separado",
+        "body": "Um arquivo SVG pode ser referenciado com img, que também exige texto alternativo apropriado à função da imagem. O navegador pode solicitar o recurso separadamente. Se uma imagem for decorativa, alt vazio pode ser correto; se carregar significado, descreva esse significado sem repetir o texto ao redor. Se o arquivo não existir, a interface pode continuar renderizando outros elementos. Essa independência facilita investigar falhas isoladas."
+      },
+      {
+        "title": "5. Servir arquivos via HTTP local",
+        "body": "Um comando como python3 -m http.server 8000 --bind 127.0.0.1 inicia um servidor simples vinculado apenas ao loopback, supondo porta disponível e Python instalado. Ele serve o diretório atual: por isso execute-o somente dentro da pasta de demonstração, nunca no diretório que contenha segredos. Essa ferramenta é conveniente para aprendizagem, mas a documentação do Python avisa que não é adequada para produção. Ctrl+C interrompe o processo."
+      },
+      {
+        "title": "6. file:// e http:// não são equivalentes",
+        "body": "Abrir index.html diretamente pode exibir conteúdo, mas o esquema file:// não produz uma troca HTTP típica para o próprio documento. Restrições de origem, caminhos e políticas do navegador podem diferir. Ao medir status de resposta ou cabeçalhos HTTP, faça o experimento no endereço http://127.0.0.1:8000/. Explique na documentação por que mudou o esquema e o que isso permitiu observar."
+      },
+      {
+        "title": "7. Network e observação verificável",
+        "body": "Abra DevTools > Network, recarregue e identifique o documento principal e a folha CSS. Registre método, recurso, status e tipo, se disponíveis. Na primeira carga alguns itens podem vir de cache; declare essa condição. Uma linha com status 200 indica sucesso da resposta HTTP daquele recurso, não necessariamente aplicação correta dos estilos. Abra o conteúdo e compare com a aparência para ampliar a evidência."
+      },
+      {
+        "title": "8. Experimento com falha controlada",
+        "body": "Renomeie temporariamente estilos.css para outro nome e recarregue mantendo a referência antiga no HTML. Observe se a solicitação ao caminho original recebe 404 e se o estilo deixa de ser aplicado. Restaure o nome ao terminar. Se o resultado for diferente por causa de cache ou outras configurações, registre o fato em vez de fabricar uma saída esperada. O valor do exercício está em formular a hipótese e conferir o dado real."
+      },
+      {
+        "title": "9. Acessibilidade e verificação",
+        "body": "Use lang=\"pt-BR\", title e uma hierarquia de títulos coerente. Mantenha contraste e tipografia legível. Teste zoom e navegação por teclado no que houver interação. O DevTools ajuda a inspecionar a rede, mas não garante acessibilidade; para isso observe a estrutura semântica e use ferramentas apropriadas. Distinguir camadas de qualidade prepara o estudante para disciplinas posteriores de HTML e CSS."
+      },
+      {
+        "title": "10. Entrega e reflexão",
+        "body": "Entregue os três arquivos de demonstração sem credenciais, uma tabela de recursos observados e uma explicação dos resultados. Separe o que você constatou do que apenas supôs. Inclua uma falha introduzida de maneira controlada, o teste usado, o resultado e a reversão. Não coloque screenshots com tokens em documentação. Um projeto bem sucedido pode ser simples, desde que outra pessoa consiga reproduzir a investigação."
+      }
+    ],
+    "code": "ESTRUTURA PROPOSTA (arquivos autorais, sem execução automática):\nindex.html → <link rel=\"stylesheet\" href=\"estilos.css\">; <img src=\"figura.svg\" alt=\"Diagrama simples\">\nestilos.css → body { font-family: system-ui, sans-serif; }\nfigura.svg → SVG simples criado localmente\nSERVIDOR (apenas pasta isolada): python3 -m http.server 8000 --bind 127.0.0.1\nPARAR: Ctrl+C\nNÃO usar em produção nem servir arquivos com segredos."
+  },
+  "M01-3-2": {
+    "title": "Testes e documentação: validar uma demonstração Web",
+    "sections": [
+      {
+        "title": "1. Por que testar",
+        "body": "Uma demonstração visual convincente ainda pode ter arquivos ausentes, links quebrados ou dificuldades de uso por teclado. Teste é uma atividade orientada a critérios: você declara o comportamento desejado, aplica um procedimento e observa o que ocorreu. Escrever o resultado esperado depois da execução pode induzir viés. Em projeto educacional, não é necessário criar centenas de casos; poucos testes claros ensinam método e tornam o trabalho auditável."
+      },
+      {
+        "title": "2. Requisito verificável",
+        "body": "Substitua requisitos genéricos por afirmações observáveis. “O CSS deve carregar no endereço esperado” pode ser investigado no Network. “A página é boa” não permite aprovação técnica sem decomposição. Para cada requisito defina entrada, ação e resultado esperado. Um único teste deve avaliar uma coisa principal; isso facilita distinguir falhas de infraestrutura, conteúdo e apresentação."
+      },
+      {
+        "title": "3. Matriz de testes",
+        "body": "Use colunas ID, objetivo, pré-condição, ação, esperado, observado, evidência e estado. Estados possíveis incluem passou, falhou, bloqueado ou não executado. Nunca preencha “passou” sem executar. Diferencie evidência direta, como código de resposta registrado, de explicação provável, como caminho errado. Quando o teste falhar por indisponibilidade do ambiente, registre bloqueado em vez de atribuir nota negativa ao software."
+      },
+      {
+        "title": "4. Testes funcionais e de recursos",
+        "body": "Verifique se o documento mostra o título adequado, se o link leva ao destino correto e se a folha de estilos ou imagem é solicitada. Uma resposta 200 de um documento não garante que o link dentro dele funcione. Inspecione DOM quando for preciso verificar a estrutura real. Separar testes funcionais por recurso cria um mapa de qual parte da página produziu qual evidência."
+      },
+      {
+        "title": "5. Acessibilidade básica",
+        "body": "Teste se o conteúdo permanece legível com zoom e se os elementos interativos são alcançáveis e operáveis pelo teclado. Verifique títulos em ordem lógica, descrições alternativas úteis e associação de rótulos a campos, se existirem. As verificações rápidas do W3C são ponto de partida, não certificado. Avaliação completa exige considerar diferentes tecnologias assistivas e contextos reais. Uma página sem controles interativos não deve receber teste de tabulação artificial."
+      },
+      {
+        "title": "6. Rede, cache e repetição",
+        "body": "DevTools pode mostrar respostas de cache, tempos variáveis e diferentes iniciadores de recursos. Registre condições de execução, como navegador, servidor local, cache ativado ou desativado e ação que disparou a requisição. Se comparar resultados, tente manter constantes as demais variáveis. Não conclua que houve regressão de desempenho a partir de uma única medição de duração; repita e analise as fases da solicitação."
+      },
+      {
+        "title": "7. Relatórios de erro",
+        "body": "Um relato útil inclui título, versão/ambiente, passos numerados para reproduzir, esperado, observado, evidências relevantes, impacto e hipótese opcional claramente marcada. “Não funciona” é insuficiente. Relatório não é lugar de adivinhar uma causa com certeza. Ao anexar capturas de tráfego, remova Cookie, Authorization, tokens, e consultas contendo dados pessoais."
+      },
+      {
+        "title": "8. Documentação de execução",
+        "body": "Descreva como iniciar o laboratório, quais arquivos devem estar presentes, que endereço abrir, como parar o servidor e quais limitações existem. Exemplo: python3 -m http.server para uso local e apenas em pasta isolada. Documente instruções que uma pessoa iniciante consiga repetir. Não inclua senhas, .env, IDs privados ou diretórios internos de trabalho. Uma documentação reproduzível aumenta a confiança no resultado."
+      },
+      {
+        "title": "9. Verificação após correção",
+        "body": "Depois de consertar um href incorreto, repita o teste original para confirmar a mudança. Também execute ao menos um teste relacionado, pois um ajuste pode afetar outro recurso. Diferencie teste de confirmação de regressão. Se a mudança não puder ser revertida facilmente, faça cópia antes da edição. Uma falha que desapareceu uma vez pode ser intermitente; registre o número de execuções e as condições."
+      },
+      {
+        "title": "10. Rubrica e revisão",
+        "body": "Avalie o processo com critérios transparentes: clareza dos requisitos, reprodutibilidade, qualidade das evidências, respeito aos limites e documentação. Um conjunto de casos preenchidos não indica, sozinho, domínio do estudante. Solicite explicação independente de por que um resultado satisfaz um critério e um exemplo novo que demonstre transferência. Reveja falhas em intervalos espaçados para consolidar o conhecimento."
+      }
+    ],
+    "code": "MATRIZ DE TESTE — modelo para preencher após executar\nID | Ação | Esperado | Observado | Evidência | Estado\nT1 | Abrir / | HTML solicitado | (preencher) | Network | (preencher)\nT2 | Recarregar / | CSS disponível | (preencher) | Network | (preencher)\nT3 | Acionar link | Destino correto | (preencher) | URL/DOM | (preencher)\nAtenção: modelo NÃO indica testes já executados."
+  },
+  "M01-3-3": {
+    "title": "Comparação de alternativas: decisões arquiteturais na Web",
+    "sections": [
+      {
+        "title": "1. Decisão começa pelo problema",
+        "body": "Não comece escolhendo frameworks. Escreva quem usa a página, quais dados são públicos ou privados, com que frequência mudam e quais expectativas existem para manutenção e disponibilidade. Requisitos observáveis ajudam a comparar soluções; preferências pessoais podem entrar como restrição explícita, mas não substituem evidência. Uma escolha é justificável quando responde ao cenário e reconhece os custos que introduz."
+      },
+      {
+        "title": "2. Conteúdo estático e dinâmico",
+        "body": "Um site estático pode distribuir arquivos previamente gerados; uma aplicação dinâmica pode construir respostas de acordo com dados e contexto. A distinção não depende apenas de ter JavaScript: páginas estáticas também podem usar scripts no navegador. Uma API remota pode fornecer dados dinâmicos para uma interface estática. Portanto, descreva onde cada informação é produzida e em que momento, em vez de usar rótulos vagos."
+      },
+      {
+        "title": "3. Responsabilidades de navegador e servidor",
+        "body": "O navegador apresenta a interface e executa scripts cliente; o servidor pode autenticar, autorizar e consultar dados privados. Nunca confie apenas em ocultar um botão para proteger uma operação: autorização deve ser verificada no lado apropriado do serviço. Uma página pública estática não precisa necessariamente de backend próprio. Adicionar servidor traz capacidade, mas também manutenção, custo e superfície operacional."
+      },
+      {
+        "title": "4. Cache e atualização",
+        "body": "Cache pode reduzir transferências e latência, mas requer política coerente com o tipo de conteúdo e privacidade. Dados públicos e pouco alterados são candidatos diferentes de respostas personalizadas sensíveis. Cache-Control, revalidação e camadas intermediárias alteram a análise. Evite concluir que “mais cache é sempre melhor”: conteúdo obsoleto ou exposição indevida de respostas privadas pode ter consequências reais."
+      },
+      {
+        "title": "5. CDN e hospedagem",
+        "body": "Uma CDN pode aproximar conteúdo de usuários e melhorar distribuição sob certas condições. Hospedagem é o ambiente que serve ou executa recursos; domínio e DNS facilitam localizar serviços, mas não substituem hospedagem. Uma CDN não resolve automaticamente problemas de autorização, conteúdo incorreto ou política de cache. Avalie custo, invalidação, observabilidade e dependência de fornecedor quando decidir adotá-la."
+      },
+      {
+        "title": "6. Renderização e interação",
+        "body": "HTML pode ser produzido previamente, no servidor por solicitação, ou parcialmente construído no navegador. Cada estratégia oferece trade-offs para latência, personalização, manutenção e complexidade de dados. Não confunda estratégia de renderização com garantia de acessibilidade: a semântica e o comportamento final continuam precisando de verificação. Em curso introdutório, identifique responsabilidades antes de aprofundar frameworks."
+      },
+      {
+        "title": "7. Confiabilidade, custo e manutenção",
+        "body": "Uma solução com mais serviços pode melhorar certos requisitos, mas cria mais configurações, dependências e pontos de falha. Uma solução simples pode ser adequada enquanto o volume e os requisitos forem moderados. Compare custo total de operação, disponibilidade necessária, rotina de backup, depuração e capacidade da equipe. Não invente métricas de preço ou desempenho; quando faltarem dados, declare que são hipóteses a validar."
+      },
+      {
+        "title": "8. Matriz de decisão ponderada",
+        "body": "Crie colunas para critérios, importância e evidência. Exemplo: privacidade tem importância alta para painel autenticado; publicação barata e rápida pode ser importante para documentação pública. Uma pontuação numérica pode ajudar a organizar discussão, mas não transforma preferências em verdade científica. Explique a razão dos pesos, identifique critérios eliminatórios de segurança e teste como a escolha muda com outros pesos."
+      },
+      {
+        "title": "9. Dois cenários, duas escolhas",
+        "body": "Cenário A: guia público, pouco atualizado, sem dados de usuário. Publicação estática e cache podem ser adequados. Cenário B: portal de estudos com notas pessoais e progresso por usuário. A interface pode ser estática ou híbrida, mas operações com dados privados exigem controles robustos de identidade e autorização nos serviços que os armazenam. Compare a necessidade de backend sem alegar que toda a aplicação deva ter renderização dinâmica."
+      },
+      {
+        "title": "10. Justificativa e revisão futura",
+        "body": "Conclua em formato: cenário, requisitos, alternativas consideradas, escolha, riscos, evidências ausentes e gatilho de revisão. Exemplo de gatilho: surgimento de personalização individual ou necessidade de atualização imediata do conteúdo. Reconhecer incerteza aumenta a qualidade da decisão. Exercite transferência: mude uma condição do cenário e veja se o raciocínio ainda se sustenta. Tecnologia é ferramenta; o critério permanece o problema."
+      }
+    ],
+    "code": "MATRIZ DE DECISÃO — EXEMPLO A PREENCHER\nCritério | Importância | Estática | Backend/híbrida | Evidência\nPrivacidade dos dados | alta/baixa por cenário | ? | ? | ?\nCusto operacional | conforme contexto | ? | ? | ?\nAtualização de dados | conforme contexto | ? | ? | ?\nNÃO atribua pontuações sem justificar e registrar limites."
+  },
+  "M01-4-0": {
+    "title": "Prova teórica inédita: Internet, Web e HTTP",
+    "sections": [
+      {
+        "title": "1. Natureza desta prova",
+        "body": "Esta prova examina compreensão e transferência, não velocidade. A leitura é autônoma e as respostas devem ser autorais. Registre quando uma explicação depender de hipótese; uma conclusão sem evidência não se torna correta pela confiança do autor."
+      },
+      {
+        "title": "2. Delimitação dos assuntos",
+        "body": "Reveja os módulos anteriores: Internet versus Web, cliente-servidor, URL e origem, resolução DNS, conexões, HTTPS, semântica HTTP, recursos e DevTools. Nenhum item exige configuração de produção, credenciais ou exploração de terceiros."
+      },
+      {
+        "title": "3. Internet e Web como conceitos distintos",
+        "body": "A Internet conecta redes e transporta tráfego de múltiplas aplicações. A Web é um sistema de recursos e interações que utiliza essa infraestrutura. Um e-mail pode ser transportado por redes da Internet sem constituir, por isso, uma página Web."
+      },
+      {
+        "title": "4. Nome, endereço e recurso",
+        "body": "O domínio participa da identificação por nome; DNS pode fornecer dados para localizar serviços, mas não entrega necessariamente o conteúdo da página. Uma URL também pode indicar esquema, porta, caminho, consulta e fragmento. Evite chamar todos esses componentes de endereço IP."
+      },
+      {
+        "title": "5. Relação cliente-servidor",
+        "body": "O navegador atua como cliente em muitas interações HTTP. Um servidor pode entregar HTML e outros recursos; serviços intermediários como CDN e proxy podem participar. O modelo é uma abstração útil, mas não descreve sozinho todas as camadas e aplicações."
+      },
+      {
+        "title": "6. HTTP e categorias de status",
+        "body": "Método e status devem ser analisados juntos. 2xx indica êxito dentro da semântica da operação; 3xx trata de redirecionamento; 4xx indica um problema associado à requisição do cliente; 5xx indica falha do lado do servidor ou de sua função de gateway. Não inferir causa-raiz só pelo número."
+      },
+      {
+        "title": "7. HTTPS e limites de segurança",
+        "body": "HTTPS utiliza TLS para proteger a comunicação com o ponto final autenticado conforme a configuração. Isso não garante veracidade do conteúdo, ausência de vulnerabilidades na aplicação nem privacidade total; dados podem ser expostos pela própria aplicação."
+      },
+      {
+        "title": "8. Diagnóstico baseado em evidência",
+        "body": "Antes de atribuir uma falha à rede, identifique o recurso, a etapa e os sinais observáveis: URL, status, tipo, horários, cabeçalhos relevantes e mensagens no navegador. DNS, TLS, HTTP, cache e código cliente oferecem pistas distintas."
+      },
+      {
+        "title": "9. Como elaborar justificativas",
+        "body": "Responda em três movimentos: afirmação, evidência ou princípio, e limite da conclusão. Exemplo: “um 404 sugere recurso não encontrado no destino alcançado; como houve resposta HTTP, não é prova de falha total de conexão”."
+      },
+      {
+        "title": "10. Correção e reflexão",
+        "body": "Releia suas respostas e marque: conceito correto, argumento completo, exemplo válido, incerteza explicitada. Compare com referências técnicas e peça correção argumentada. O cadastro de questões não equivale a uma avaliação corrigida automaticamente."
+      }
+    ]
+  },
+  "M01-4-1": {
+    "title": "Explicação técnica escrita e oral: argumentar com evidências",
+    "sections": [
+      {
+        "title": "1. Por que comunicação é habilidade técnica",
+        "body": "A análise só é útil se colegas conseguem reproduzir decisões. Uma descrição que omite ambiente e passos desperdiça trabalho. Comunicação não substitui a precisão do diagnóstico: ela torna hipóteses e limites auditáveis."
+      },
+      {
+        "title": "2. Estrutura de uma explicação",
+        "body": "Apresente pergunta central, definição dos termos, sequência causal, exemplo concreto, evidência, conclusão delimitada. Essa estrutura não é fórmula rígida; serve para testar se há saltos de raciocínio."
+      },
+      {
+        "title": "3. Afirmações e fontes",
+        "body": "Para afirmações normativas sobre HTTP, cite a especificação ou documentação adequada. Para comportamentos de um site, cite observações de seu próprio teste. Não troque uma regra de protocolo por uma generalização sobre todas as implementações."
+      },
+      {
+        "title": "4. Hipótese não é observação",
+        "body": "“Recebi 404” é observação do instrumento; “o arquivo não foi publicado” é hipótese. Ambas são úteis, porém requerem níveis diferentes de certeza. Uma hipótese pode ser testada procurando o arquivo no caminho correspondente."
+      },
+      {
+        "title": "5. Linguagem para iniciantes",
+        "body": "Explique IP como endereço usado para comunicação em rede, não como identidade permanente de uma pessoa. DNS é uma parte da descoberta de serviços, não a própria Internet. Metáforas ajudam apenas se seus limites são reconhecidos."
+      },
+      {
+        "title": "6. Linguagem para desenvolvedores",
+        "body": "Inclua método, URL sem parâmetros sensíveis, status, recurso, ambiente e passos mínimos de reprodução. Diferencie erro de rede (sem resposta HTTP) de resposta HTTP que indica falha. Mencione variabilidade de cache e redirecionamentos."
+      },
+      {
+        "title": "7. Explicação oral curta",
+        "body": "Em dois minutos, apresente uma tese e três passos principais; evite decorar respostas. Se questionado, indique o que pode observar e o que não tem como concluir. A capacidade de admitir incerteza aumenta rigor e confiança."
+      },
+      {
+        "title": "8. Revisão por contraexemplo",
+        "body": "Para testar “toda requisição 404 indica DNS errado”, procure um cenário com DNS e conexão funcionando, mas recurso inexistente. Um contraexemplo válido derruba a generalização sem exigir acesso a um servidor real."
+      },
+      {
+        "title": "9. Relatório reproduzível",
+        "body": "Use contexto, sintoma, passos, evidências, hipótese, teste, conclusão, impacto e ação recomendada. Para exercício local, não inclua nomes de usuários, credenciais ou capturas com sessões ativas."
+      },
+      {
+        "title": "10. Rubrica de domínio",
+        "body": "Avalie precisão dos conceitos, consistência causal, exemplos pertinentes, distinção fato/hipótese, linguagem clara e reconhecimento de limites. Reescreva uma resposta que falhou em qualquer critério. Nenhuma rubrica local gera certificação."
+      }
+    ]
+  },
+  "M01-4-2": {
+    "title": "Transferência de aprendizagem: resolver um problema Web inédito",
+    "sections": [
+      {
+        "title": "1. O que é transferência",
+        "body": "A resposta não é repetir o exemplo anterior trocando palavras. É reconhecer quais relações causais continuam válidas quando o contexto muda: protocolos, recursos, autorização, renderização e serviços envolvidos."
+      },
+      {
+        "title": "2. Definir o problema com precisão",
+        "body": "Um relato “não funciona no celular” é amplo. Especifique qual ação falha, em qual etapa, com que frequência e qual resultado era esperado. Sem essa delimitação, o diagnóstico consome tempo em partes que podem estar saudáveis."
+      },
+      {
+        "title": "3. Decompor sintomas",
+        "body": "Separe carregamento do documento, imagens, estilos, autenticação e envio do formulário. Alguns problemas compartilham infraestrutura, outros são específicos de recurso. Evite presumir causa única antes de testar."
+      },
+      {
+        "title": "4. Modelo de evidência",
+        "body": "Para cada hipótese, anote o sinal que a apoiaria e o que a enfraqueceria. Exemplo: 404 de imagem apoia hipótese de recurso ausente no caminho solicitado; não distingue sozinho arquivo não publicado de rota errada ou configuração do servidor."
+      },
+      {
+        "title": "5. Fluxo de requisição e resposta",
+        "body": "Considere URL, possível resolução de nome, transporte/TLS, requisição HTTP, intermediários, autorização, resposta e processamento cliente. Essa sequência é um modelo que pode variar com cache, conexões reutilizadas, serviço de borda e aplicação SPA."
+      },
+      {
+        "title": "6. Método e autenticação",
+        "body": "Se uma requisição POST recebe 403, investigar autorização, políticas e lógica de aplicação. Nunca tente contornar autorização para “provar” o diagnóstico. Um resultado 403 informa recusa de atendimento, mas não identifica automaticamente a regra causadora."
+      },
+      {
+        "title": "7. Comparar hipóteses concorrentes",
+        "body": "Compare duas causas possíveis para imagem ausente: caminho incorreto e política de acesso. Testes diferentes podem separar as causas; observar o status e os cabeçalhos ajuda, mas logs do sistema podem ser necessários."
+      },
+      {
+        "title": "8. Prioridade e reversibilidade",
+        "body": "Comece por leitura de logs autorizados, Network, inspeção de URL e comparação de configuração. Alterações em produção, credenciais ou firewall não são passos iniciais adequados para um exercício didático."
+      },
+      {
+        "title": "9. Documento de decisão",
+        "body": "Faça tabela com hipótese, evidência, teste, risco, resultado e próximo passo. Explique o que seria necessário saber para decidir. Um profissional distingue sua recomendação das medidas não executadas."
+      },
+      {
+        "title": "10. Revisão de transferibilidade",
+        "body": "Troque o cenário para cache desatualizado ou falha em API. Quais princípios continuam? O diagnóstico deve permanecer baseado em evidência; as verificações concretas mudam. Só considere domínio após conseguir defender decisões em novos casos."
+      }
+    ]
+  },
+  "M01-4-3": {
+    "title": "Revisão espaçada: consolidar fundamentos após 7 e 30 dias",
+    "sections": [
+      {
+        "title": "1. Por que revisar de forma espaçada",
+        "body": "Retomar conteúdo após intervalos exige recuperar conceitos, não só reconhecê-los na leitura. O método fortalece memória e permite diagnosticar o que ainda precisa ser reaprendido. Ajuste o ritmo às suas possibilidades e ao nível de dificuldade."
+      },
+      {
+        "title": "2. Regra de contagem de datas",
+        "body": "O dia zero é a tentativa inicial que você de fato realizou. Sete e trinta dias são intervalos de referência, não um algoritmo de aprovação. Se faltar um dia, faça a revisão quando possível e anote a data real."
+      },
+      {
+        "title": "3. Recuperação ativa",
+        "body": "Feche os textos e explique Internet, Web, DNS, TLS, HTTP, URL e navegador com suas próprias palavras. Só depois consulte materiais para comparar. Ler a resposta antes reduz o valor do teste como medida de recuperação."
+      },
+      {
+        "title": "4. Revisão de modelos",
+        "body": "Desenhe uma cadeia simplificada de acesso a URL HTTPS. Marque o que pode variar: cache DNS, conexão existente, CDN, redirecionamento, protocolo de transporte e carregamento de recursos secundários."
+      },
+      {
+        "title": "5. Revisão de erros conceituais",
+        "body": "Reavalie afirmações como “404 significa sem Internet”, “HTTPS garante site honesto”, “DNS transporta o HTML”, “toda falha é do servidor”. Corrija cada uma com uma explicação causal e um contraexemplo."
+      },
+      {
+        "title": "6. Revisão prática de Network",
+        "body": "Em página própria ou ambiente autorizado, abra DevTools e observe recursos. Compare status, tipo, método, tempo e iniciador quando disponíveis. Não copie tokens ou dados pessoais. Documente diferenças de ambiente e cache."
+      },
+      {
+        "title": "7. Revisão de justificativas",
+        "body": "Para cada resposta difícil, formule afirmação, evidência, princípio e limite. Se não conseguir justificar, registre a lacuna sem mascará-la com jargão. Uma revisão honesta permite que a próxima sessão seja mais focada."
+      },
+      {
+        "title": "8. Revisão por cenário novo",
+        "body": "Crie um problema não estudado: por exemplo, documento 200, fonte que não carrega e redirecionamento da API. Analise sintomas separadamente e proponha testes seguros. A transferência indica compreensão mais profunda que memorização."
+      },
+      {
+        "title": "9. Plano de recuperação",
+        "body": "Se conceitos básicos falharem, retorne às aulas correspondentes e faça um experimento simples. Após corrigir o erro, responda outra questão de forma independente. Não avance apenas para cumprir calendário."
+      },
+      {
+        "title": "10. Evidência de domínio e próximos passos",
+        "body": "Compare tentativas inicial, +7 e +30, destacando precisão, clareza e aplicação. A recomendação de avanço depende de qualidade de explicações e feedback, não de porcentagem automática. Guarde resultados no caderno ou ferramenta de anotações de forma segura."
       }
     ]
   }

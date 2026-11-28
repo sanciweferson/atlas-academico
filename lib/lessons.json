@@ -1,471 +1,1009 @@
 {
- "C00-0-0": {
-  "definition": "Pensamento computacional é uma forma de formular problemas e construir procedimentos precisos para resolvê-los. Não se limita a escrever código.",
-  "deep": "Decomposição divide um problema em partes verificáveis; abstração seleciona propriedades relevantes; reconhecimento de padrões permite reutilizar estratégias; algoritmos especificam passos e condições de término. Uma solução também precisa declarar entradas, saídas e pressupostos.",
-  "example": "Ao preparar uma lista de compras, separe itens por categoria, identifique repetições e estabeleça uma ordem de verificação. O algoritmo deve tratar o caso de lista vazia.",
-  "code": "entrada: lista de itens\npara cada item da lista:\n    se ainda não foi comprado:\n        adicionar ao carrinho\nsaída: lista de itens comprados",
-  "questions": [
-   "Defina algoritmo com suas próprias palavras e diferencie-o de um programa.",
-   "Descreva entradas, saídas e exceções de um processo cotidiano.",
-   "Escreva um algoritmo que funcione inclusive quando a entrada estiver vazia."
-  ],
-  "reading": "Livro: Computer Science: An Overview, capítulos introdutórios; materiais de pensamento computacional de universidades."
- },
- "M02-0-0": {
-  "definition": "HTML é uma linguagem de marcação usada para representar a estrutura e o significado do conteúdo de documentos da Web.",
-  "deep": "Um documento HTML é interpretado por um parser que constrói uma árvore DOM. Elementos e atributos comunicam estrutura e semântica; a apresentação visual é responsabilidade predominante do CSS e o comportamento dinâmico pode ser programado com JavaScript. HTML não é uma linguagem de programação de propósito geral.",
-  "example": "Uma notícia deve usar elementos que descrevam título, parágrafos, autoria e seções, e não apenas caixas genéricas com aparência de notícia.",
-  "code": "<!doctype html>\n<html lang=\"pt-BR\">\n<head><meta charset=\"utf-8\"><title>Notícia</title></head>\n<body><main><article><h1>Título da notícia</h1><p>Texto.</p></article></main></body>\n</html>",
-  "questions": [
-   "Explique a diferença entre marcação, estilo e comportamento.",
-   "Identifique o papel de doctype, html, head, title e body.",
-   "Construa uma página simples e justifique as escolhas semânticas."
-  ],
-  "reading": "WHATWG HTML Living Standard: Introduction e The document element; MDN: Introduction to HTML."
- },
- "M02-0-1": {
-  "definition": "O DOM (Document Object Model) é uma representação em árvore de um documento que permite ao navegador e aos scripts inspecionar e manipular seus nós.",
-  "deep": "O parser de HTML processa a marcação e constrói nós e relações de parentesco na árvore do documento. O DOM não é o próprio texto HTML: scripts podem modificar nós após o carregamento, alterando o estado da árvore. A renderização também considera estilos CSS e regras de layout.",
-  "example": "Ao ler um elemento main contendo um h1, o navegador cria nós relacionados em uma árvore; document.querySelector pode encontrar esse h1 em um ambiente com DOM.",
-  "code": "<main><h1>Notícia</h1></main>\n\n// Em um navegador:\nconst titulo = document.querySelector(\"h1\");\nconsole.log(titulo.textContent);",
-  "questions": [
-   "Explique a diferença entre texto HTML e árvore DOM.",
-   "Desenhe a árvore de nós do exemplo.",
-   "Explique o que ocorre quando um script altera textContent."
-  ],
-  "reading": "WHATWG HTML Living Standard: Parsing HTML documents; MDN: Introduction to the DOM."
- },
- "M03-0-0": {
-  "definition": "CSS é uma linguagem de folhas de estilo que descreve a apresentação de documentos estruturados, especialmente HTML.",
-  "deep": "Uma regra associa seletores a declarações. O navegador identifica os elementos correspondentes e calcula valores considerando cascata, herança e outras regras do modelo CSS. CSS não é simplesmente uma lista de cores: define layout, tipografia, adaptação de interface e aspectos de animação.",
-  "example": "Um parágrafo pode manter seu significado em HTML enquanto recebe estilos diferentes em tela pequena e grande.",
-  "code": "p {\n  color: #243b53;\n  line-height: 1.6;\n}",
-  "questions": [
-   "Explique o papel do seletor, da propriedade e do valor.",
-   "Escreva duas regras para elementos diferentes.",
-   "Descreva por que CSS não substitui HTML semântico."
-  ],
-  "reading": "MDN: CSS first steps; CSS Snapshot (W3C)."
- },
- "M03-0-1": {
-  "definition": "Uma regra CSS consiste em um seletor e um bloco de declarações; cada declaração combina propriedade e valor.",
-  "deep": "O navegador analisa tokens e gramática CSS; declarações inválidas podem ser ignoradas sem invalidar toda a folha. Comentários usam /* ... */. Algumas propriedades são abreviações (shorthands) que afetam várias propriedades de uma vez.",
-  "example": "Uma declaração com propriedade inexistente não deve impedir que outra declaração válida seja aplicada.",
-  "code": "h1 {\n  color: navy;\n  margin-block: 1rem;\n  propriedade-inexistente: 3;\n}",
-  "questions": [
-   "Separe seletor, bloco e declarações no exemplo.",
-   "Explique o efeito de uma propriedade inválida.",
-   "Crie uma regra usando uma propriedade abreviada."
-  ],
-  "reading": "MDN: CSS syntax; CSS Syntax Module Level 3."
- },
- "M03-4-0": {
-  "definition": "Tipografia em CSS controla como o texto é apresentado: família, tamanho, peso, altura de linha, espaçamento e outros parâmetros.",
-  "deep": "A escolha da família de fontes depende da disponibilidade local ou do carregamento de fontes externas. O navegador pode utilizar uma família de fallback. Legibilidade envolve comprimento de linha, contraste, espaçamento e escalabilidade. Unidades relativas, como rem, favorecem adaptação às preferências do usuário.",
-  "example": "Um título e um parágrafo podem compartilhar a família tipográfica, mas usar pesos e tamanhos distintos para estabelecer hierarquia.",
-  "code": "body { font-family: system-ui, sans-serif; line-height: 1.6; }\nh1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; }",
-  "questions": [
-   "Diferencie font-family, font-size, font-weight e line-height.",
-   "Explique por que uma pilha de fallback é útil.",
-   "Crie uma escala tipográfica que não dependa apenas de pixels fixos."
-  ],
-  "reading": "MDN: CSS fonts; CSS Fonts Module Level 4; WCAG: Resize text."
- },
- "M03-5-0": {
-  "definition": "O modelo de caixas descreve como o navegador organiza conteúdo, preenchimento, borda e margem de elementos.",
-  "deep": "Por padrão, width se refere à caixa de conteúdo (content-box), enquanto border-box faz width incluir padding e borda. Margens ficam fora da borda. O comportamento de margens verticais no fluxo normal pode envolver colapso; isso não se aplica de forma idêntica a itens flex e grid.",
-  "example": "Uma caixa com width 200px, padding horizontal 20px e borda horizontal 2px ocupa 244px de largura externa no modelo content-box, desconsiderando margens.",
-  "code": ".caixa {\n  box-sizing: content-box;\n  width: 200px;\n  padding: 10px 20px;\n  border: 2px solid;\n  margin: 12px;\n}",
-  "questions": [
-   "Calcule a largura da borda externa no exemplo e justifique.",
-   "Compare content-box e border-box.",
-   "Explique por que margin não faz parte da largura declarada de border-box."
-  ],
-  "reading": "MDN: Introduction to the CSS box model; CSS Box Model Module."
- },
- "M03-7-0": {
-  "definition": "Flexbox é um modelo de layout unidimensional que distribui itens ao longo de um eixo principal e um eixo transversal.",
-  "deep": "A direção do eixo principal depende de flex-direction. justify-content atua no eixo principal; align-items controla o alinhamento no eixo transversal. O tamanho final dos itens depende de flex-basis, flex-grow, flex-shrink e restrições de tamanho mínimo/máximo.",
-  "example": "Uma barra de navegação horizontal pode distribuir o logotipo à esquerda e links à direita sem posicionamento absoluto.",
-  "code": ".nav { display: flex; align-items: center; gap: 1rem; }\n.nav__links { margin-inline-start: auto; display: flex; gap: 1rem; }",
-  "questions": [
-   "Defina eixo principal e transversal para flex-direction: column.",
-   "Diferencie justify-content e align-items.",
-   "Crie uma navegação que se reorganize em telas estreitas."
-  ],
-  "reading": "MDN: Basic concepts of flexbox; CSS Flexible Box Layout Module."
- },
- "M03-8-0": {
-  "definition": "CSS Grid é um sistema de layout bidimensional organizado por linhas, colunas, trilhas e áreas.",
-  "deep": "Diferentemente do Flexbox, Grid pode coordenar linhas e colunas ao mesmo tempo. A unidade fr distribui uma fração do espaço disponível em determinadas condições; minmax() define limites para trilhas; repeat() evita repetição. A colocação automática preenche a grade segundo regras de fluxo.",
-  "example": "Uma grade de cartões pode se ajustar à largura disponível sem definir um breakpoint para cada quantidade de colunas.",
-  "code": ".cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));\n  gap: 1rem;\n}",
-  "questions": [
-   "Explique a diferença entre trilha e célula.",
-   "Compare um layout apropriado para Flexbox e outro para Grid.",
-   "Altere o exemplo para ter duas colunas fixas e discuta as limitações."
-  ],
-  "reading": "MDN: Basic concepts of grid layout; CSS Grid Layout Module."
- },
- "M03-9-0": {
-  "definition": "Design responsivo busca fazer uma interface funcionar em diferentes tamanhos, dispositivos, preferências e condições de uso.",
-  "deep": "Media queries avaliam características do ambiente, como largura da viewport; container queries podem reagir às dimensões de um contêiner. Uma estratégia mobile-first começa com regras básicas para telas menores e adiciona ajustes quando necessário. Responsividade também envolve conteúdo, navegação e acessibilidade.",
-  "example": "Uma barra lateral pode virar um painel recolhível em telas estreitas, enquanto o conteúdo mantém leitura confortável.",
-  "code": ".layout { display: block; }\n@media (min-width: 48rem) {\n  .layout { display: grid; grid-template-columns: 16rem 1fr; }\n}",
-  "questions": [
-   "Explique a diferença entre media query e container query.",
-   "Descreva um problema de responsividade que não seja resolvido só com largura.",
-   "Projete dois estados de layout e justifique o breakpoint."
-  ],
-  "reading": "MDN: Responsive design; CSS Media Queries Module."
- },
- "M04-0-0": {
-  "definition": "JavaScript é uma linguagem de programação padronizada pela especificação ECMAScript, utilizada em navegadores e outros ambientes de execução.",
-  "deep": "A linguagem define valores, operações, objetos, funções e regras de avaliação. APIs como document e fetch não pertencem ao núcleo ECMAScript: são disponibilizadas por ambientes específicos. A execução depende de uma engine e do host; confundir linguagem e ambiente produz erros de entendimento.",
-  "example": "O mesmo código de cálculo pode rodar no navegador e no Node.js, mas o objeto document normalmente só existe em ambientes com DOM.",
-  "code": "const dobro = numero => numero * 2;\nconsole.log(dobro(5)); // 10",
-  "questions": [
-   "Diferencie ECMAScript, engine e ambiente de execução.",
-   "Dê dois exemplos de APIs que não pertencem ao núcleo da linguagem.",
-   "Escreva uma função pura simples e explique o resultado."
-  ],
-  "reading": "ECMA-262: Introduction; MDN: JavaScript Guide."
- },
- "M04-1-0": {
-  "definition": "Valores são entidades manipuladas pelo programa; tipos descrevem categorias de valores e as operações permitidas.",
-  "deep": "JavaScript possui tipos primitivos como string, number, boolean, bigint, symbol, undefined e null, além de objetos. typeof é útil, mas tem peculiaridades históricas, como typeof null produzir \"object\". Variáveis associam identificadores a valores e podem ser declaradas com let, const ou var.",
-  "example": "const impede a reatribuição da variável, mas não congela automaticamente o conteúdo de um objeto.",
-  "code": "const pessoa = { nome: \"Ana\" };\npessoa.nome = \"Bia\"; // permitido\n// pessoa = {}; // erro de reatribuição",
-  "questions": [
-   "Liste os tipos primitivos e explique a peculiaridade de null.",
-   "Compare let e const.",
-   "Justifique por que um objeto declarado com const ainda pode ser alterado."
-  ],
-  "reading": "ECMA-262: ECMAScript Language Types; MDN: Grammar and types."
- },
- "C00-0-1": {
-  "definition": "Computação não é sinônimo de computador eletrônico.",
-  "deep": "Computação não é sinônimo de computador eletrônico. Um procedimento computacional transforma representações de entradas em saídas segundo regras. Diferencie problema, instância, algoritmo, programa e execução.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "Problema: ordenar números. Instância: [8, 2, 5]. Algoritmo: comparar pares e trocar posições até a sequência ficar ordenada. Programa: implementação dessas regras em uma linguagem.",
-  "questions": [
-   "Dê dois exemplos de problemas com instâncias diferentes.",
-   "Defina condição de parada de um algoritmo de busca.",
-   "Explique por que um algoritmo pode estar correto e sua implementação conter defeitos."
-  ],
-  "reading": "Computer Science: An Overview; materiais introdutórios de algoritmos.",
-  "pitfall": "Confundir uma descrição vaga, como “organize os dados”, com um algoritmo executável."
- },
- "C00-0-2": {
-  "definition": "Decomposição reduz a complexidade ao criar subproblemas com interfaces claras.",
-  "deep": "Decomposição reduz a complexidade ao criar subproblemas com interfaces claras. Abstração ignora detalhes irrelevantes para um objetivo, mas não pode apagar requisitos. Invariantes são propriedades que permanecem verdadeiras ao longo da execução.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "Processar pedidos: validar entrada → calcular itens → aplicar desconto → emitir resumo. Cada etapa tem pré-condições e pós-condições.",
-  "questions": [
-   "Decomponha o cálculo de uma conta de restaurante em cinco subproblemas.",
-   "Escreva entrada e saída de cada subproblema.",
-   "Apresente um caso em que uma abstração inadequada causa erro."
-  ],
-  "reading": "Computer Science: An Overview; materiais introdutórios de algoritmos.",
-  "pitfall": "Confundir decompor com simplesmente escrever uma lista sem definir dependências e contratos."
- },
- "C00-1-0": {
-  "definition": "Um modelo formal explicita estado, operações válidas e critérios de término.",
-  "deep": "Um modelo formal explicita estado, operações válidas e critérios de término. Uma máquina abstrata pode ser descrita por estados e transições; pseudocódigo é uma notação menos formal, porém útil para especificar algoritmos.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "estado = saldo inicial; para cada lançamento válido, saldo ← saldo + valor; saída = saldo final",
-  "questions": [
-   "Descreva o estado de um caixa antes e depois de uma venda.",
-   "Defina uma pré-condição para saque.",
-   "Encontre uma entrada que invalide um algoritmo sem validação."
-  ],
-  "reading": "Computer Science: An Overview; materiais introdutórios de algoritmos.",
-  "pitfall": "Achar que um exemplo bem-sucedido demonstra correção para todas as entradas."
- },
- "M02-0-2": {
-  "definition": "Um documento HTML possui doctype, elemento raiz html e regiões head e body.",
-  "deep": "Um documento HTML possui doctype, elemento raiz html e regiões head e body. Head contém metadados; body contém o conteúdo representado no documento. A linguagem declarada auxilia tecnologias assistivas e processamento linguístico.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "<!doctype html>\n<html lang=\"pt-BR\">\n<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Curso</title></head>\n<body><h1>Primeira página</h1></body>\n</html>",
-  "questions": [
-   "Explique a finalidade do doctype moderno.",
-   "Identifique três informações que pertencem ao head.",
-   "Monte um documento mínimo com idioma e título corretos."
-  ],
-  "reading": "HTML Living Standard (WHATWG); MDN Web Docs.",
-  "pitfall": "Colocar conteúdo principal no head ou esquecer a codificação de caracteres."
- },
- "M02-1-0": {
-  "definition": "A hierarquia de títulos h1–h6 comunica estrutura temática.",
-  "deep": "A hierarquia de títulos h1–h6 comunica estrutura temática. O nível escolhido deve refletir a organização do conteúdo, não o tamanho visual desejado. CSS controla aparência sem substituir semântica.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "<main><h1>Guia de estudo</h1><section><h2>HTML</h2><h3>Estrutura</h3></section></main>",
-  "questions": [
-   "Esboce a hierarquia de títulos de uma apostila com dois capítulos.",
-   "Explique por que p não substitui um título.",
-   "Corrija uma página que pula níveis sem motivo estrutural."
-  ],
-  "reading": "HTML Living Standard (WHATWG); MDN Web Docs.",
-  "pitfall": "Escolher h4 porque “fica menor” quando o conteúdo exige h2."
- },
- "M02-2-0": {
-  "definition": "O elemento a cria um hiperlink.",
-  "deep": "O elemento a cria um hiperlink. href identifica o destino; URLs podem ser absolutas ou relativas. O contexto de resolução de URLs depende do documento base. Links devem ter texto que descreva sua finalidade.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "<a href=\"/aulas/html.html\">Abrir aula de HTML</a>\n<a href=\"https://html.spec.whatwg.org/\">Especificação HTML</a>",
-  "questions": [
-   "Diferencie /css/guia.html de css/guia.html.",
-   "Crie um link interno para #referencias.",
-   "Explique por que o texto do link deve ser significativo."
-  ],
-  "reading": "HTML Living Standard (WHATWG); MDN Web Docs.",
-  "pitfall": "Usar “clique aqui” sem contexto ou confundir URL relativa à raiz com relativa ao arquivo."
- },
- "M02-3-0": {
-  "definition": "Imagens informativas requerem alternativas textuais que transmitam sua função no contexto.",
-  "deep": "Imagens informativas requerem alternativas textuais que transmitam sua função no contexto. Imagens decorativas geralmente usam alt vazio. O texto alternativo não é uma descrição mecânica de pixels; é substituto funcional do conteúdo.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "<img src=\"grafico.png\" alt=\"Vendas cresceram de janeiro a março\">\n<img src=\"ornamento.svg\" alt=\"\">",
-  "questions": [
-   "Escreva alt adequado para um gráfico que mostra queda de receita.",
-   "Justifique quando usar alt vazio.",
-   "Explique a diferença entre legenda visível e texto alternativo."
-  ],
-  "reading": "HTML Living Standard (WHATWG); MDN Web Docs.",
-  "pitfall": "Escrever alt=\"imagem\" ou repetir informação sem acrescentar significado."
- },
- "M02-5-1": {
-  "definition": "Rótulos de formulários vinculam significado ao controle.",
-  "deep": "Rótulos de formulários vinculam significado ao controle. A associação explícita usa for no label e id no input. name determina o nome do campo na submissão; id identifica o elemento no documento.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "<form><label for=\"email\">E-mail</label><input id=\"email\" name=\"email\" type=\"email\" required><button>Enviar</button></form>",
-  "questions": [
-   "Explique o papel de id e name.",
-   "Crie um campo obrigatório de telefone com rótulo.",
-   "Descreva o que acontece com um campo sem name na submissão padrão."
-  ],
-  "reading": "HTML Living Standard (WHATWG); MDN Web Docs.",
-  "pitfall": "Confundir placeholder com label persistente ou confundir id com name."
- },
- "M03-1-0": {
-  "definition": "Seletores de tipo escolhem elementos pelo nome; classes selecionam por atributo class; IDs selecionam um valor de id.",
-  "deep": "Seletores de tipo escolhem elementos pelo nome; classes selecionam por atributo class; IDs selecionam um valor de id. A especificidade é uma dimensão da cascata, não uma garantia absoluta de vitória.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "p { color: gray; }\n.alerta { color: crimson; }\n#mensagem { color: darkblue; }",
-  "questions": [
-   "Compare p, .alerta e #mensagem em especificidade.",
-   "Crie um seletor para botões com classe primario.",
-   "Explique quando uma regra de menor especificidade pode prevalecer."
-  ],
-  "reading": "CSS Specifications (W3C); MDN Web Docs.",
-  "pitfall": "Tratar um ID como forma recomendada de estilizar tudo ou confundir especificidade com ordem de execução."
- },
- "M03-2-1": {
-  "definition": "A especificidade compara componentes de seletores; porém a cascata também considera origem, importância, camadas e ordem.",
-  "deep": "A especificidade compara componentes de seletores; porém a cascata também considera origem, importância, camadas e ordem. A comparação não equivale a somar números decimais. :where() possui especificidade zero.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "/* Compare apenas quando origem/camada/importância não decidirem */\n.card p { color: navy; }\np { color: gray; }",
-  "questions": [
-   "Compare .card p e p.",
-   "Explique por que !important não é “mais um ID”.",
-   "Investigue o papel de :where() em bibliotecas CSS."
-  ],
-  "reading": "CSS Specifications (W3C); MDN Web Docs.",
-  "pitfall": "Achar que !important é uma forma de aumentar a especificidade numérica."
- },
- "M03-3-2": {
-  "definition": "Unidades relativas dependem de um referencial.",
-  "deep": "Unidades relativas dependem de um referencial. rem costuma usar o tamanho de fonte do elemento raiz; em pode depender do tamanho de fonte do próprio elemento ou do pai, conforme a propriedade. Percentuais também dependem da propriedade e do contexto.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "html { font-size: 16px; }\n.card { padding: 1rem; }\n.card h2 { font-size: 1.5rem; }",
-  "questions": [
-   "Calcule 1.5rem com fonte raiz de 20px.",
-   "Explique por que 2em pode produzir valores diferentes em propriedades distintas.",
-   "Escolha unidades para espaçamento e texto, justificando."
-  ],
-  "reading": "CSS Specifications (W3C); MDN Web Docs.",
-  "pitfall": "Afirmar que em e rem sempre são equivalentes ou que 100% sempre corresponde à largura da tela."
- },
- "M03-4-3": {
-  "definition": "line-height controla a altura da caixa de linha e influencia legibilidade.",
-  "deep": "line-height controla a altura da caixa de linha e influencia legibilidade. Um valor numérico sem unidade é herdado como fator; um valor em unidade absoluta pode gerar efeitos inesperados quando descendentes mudam de tamanho. letter-spacing modifica espaçamento entre caracteres.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "body { font-size: 1rem; line-height: 1.6; }\nh1 { line-height: 1.15; letter-spacing: -.02em; }",
-  "questions": [
-   "Compare line-height: 1.5 e line-height: 24px em textos de tamanhos distintos.",
-   "Explique por que valores sem unidade são frequentemente úteis.",
-   "Projete uma escala de títulos legível."
-  ],
-  "reading": "CSS Specifications (W3C); MDN Web Docs.",
-  "pitfall": "Confundir line-height com margin entre parágrafos."
- },
- "M03-5-1": {
-  "definition": "box-sizing altera a interpretação das dimensões especificadas.",
-  "deep": "box-sizing altera a interpretação das dimensões especificadas. border-box simplifica componentes responsivos, mas não elimina restrições de min/max nem impede overflow causado por conteúdo intrínseco.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "*, *::before, *::after { box-sizing: border-box; }\n.card { width: 300px; padding: 24px; border: 2px solid; }",
-  "questions": [
-   "Calcule a largura da área de conteúdo do exemplo.",
-   "Dê um contraexemplo de overflow mesmo com border-box.",
-   "Explique a diferença entre width e max-width."
-  ],
-  "reading": "CSS Specifications (W3C); MDN Web Docs.",
-  "pitfall": "Pensar que border-box sempre impede estouro horizontal."
- },
- "M03-5-3": {
-  "definition": "overflow descreve como o conteúdo que excede a caixa é tratado.",
-  "deep": "overflow descreve como o conteúdo que excede a caixa é tratado. visible, hidden, clip, auto e scroll têm semânticas diferentes; a criação de contêineres de rolagem influencia posicionamento e experiência do usuário.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": ".painel { max-height: 14rem; overflow: auto; }",
-  "questions": [
-   "Compare auto e scroll.",
-   "Explique como overflow pode afetar um elemento sticky.",
-   "Descreva como testar conteúdo ampliado por zoom."
-  ],
-  "reading": "CSS Specifications (W3C); MDN Web Docs.",
-  "pitfall": "Usar overflow: hidden para ocultar problemas de layout sem investigar sua causa."
- },
- "M03-6-2": {
-  "definition": "position: relative desloca visualmente sem remover o espaço no fluxo; absolute posiciona relativamente ao bloco de referência apropriado e sai do fluxo normal.",
-  "deep": "position: relative desloca visualmente sem remover o espaço no fluxo; absolute posiciona relativamente ao bloco de referência apropriado e sai do fluxo normal. fixed e sticky obedecem regras diferentes de referência e rolagem.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": ".cartao { position: relative; }\n.selo { position: absolute; top: 0; right: 0; }",
-  "questions": [
-   "Explique o bloco de referência de .selo.",
-   "Compare relative e absolute quanto ao fluxo.",
-   "Proponha caso apropriado para sticky."
-  ],
-  "reading": "CSS Specifications (W3C); MDN Web Docs.",
-  "pitfall": "Achar que absolute é sempre relativo à janela."
- },
- "M03-7-2": {
-  "definition": "flex-basis estabelece tamanho base; flex-grow distribui espaço livre positivo segundo fatores; flex-shrink participa da redução quando falta espaço, considerando tamanhos base e restrições.",
-  "deep": "flex-basis estabelece tamanho base; flex-grow distribui espaço livre positivo segundo fatores; flex-shrink participa da redução quando falta espaço, considerando tamanhos base e restrições. min-width:auto pode impedir redução esperada.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": ".linha { display: flex; width: 500px; }\n.a { flex: 1 1 200px; }\n.b { flex: 1 1 100px; }",
-  "questions": [
-   "Explique grow, shrink e basis separadamente.",
-   "Investigue por que um texto longo pode impedir o encolhimento.",
-   "Compare flex: 1 1 0 e flex: 1 1 auto."
-  ],
-  "reading": "CSS Specifications (W3C); MDN Web Docs.",
-  "pitfall": "Achar que flex:1 significa simplesmente “largura de 100%”."
- },
- "M03-8-1": {
-  "definition": "Grid é bidimensional: define trilhas de linhas e colunas.",
-  "deep": "Grid é bidimensional: define trilhas de linhas e colunas. fr representa fração do espaço flexível disponível após outras restrições; minmax() impõe limites a trilhas. repeat() reduz repetição sintática.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": ".grade { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; }",
-  "questions": [
-   "Explique o propósito de minmax(0,1fr).",
-   "Crie um grid com coluna lateral fixa e conteúdo flexível.",
-   "Compare Grid e Flexbox em um painel de cartões."
-  ],
-  "reading": "CSS Specifications (W3C); MDN Web Docs.",
-  "pitfall": "Interpretar fr como porcentagem fixa independente de conteúdo e restrições."
- },
- "M03-9-1": {
-  "definition": "Media queries condicionam estilos a características do ambiente, como largura de viewport.",
-  "deep": "Media queries condicionam estilos a características do ambiente, como largura de viewport. Estratégia mobile-first começa com regras de base e acrescenta mudanças quando o conteúdo exige, evitando depender apenas de dispositivos específicos.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": ".cards { display:grid; grid-template-columns: 1fr; }\n@media (min-width: 48rem) { .cards { grid-template-columns: repeat(2,1fr); } }",
-  "questions": [
-   "Explique o que acontece abaixo de 48rem.",
-   "Justifique um breakpoint a partir de um layout que deixa de caber.",
-   "Descreva um teste com zoom de 200%."
-  ],
-  "reading": "CSS Specifications (W3C); MDN Web Docs.",
-  "pitfall": "Escolher breakpoints apenas pelos nomes de aparelhos sem observar a ruptura do conteúdo."
- },
- "M03-9-2": {
-  "definition": "Container queries podem adaptar um componente ao tamanho do contêiner, em vez de depender somente da viewport.",
-  "deep": "Container queries podem adaptar um componente ao tamanho do contêiner, em vez de depender somente da viewport. Para consultas de tamanho, um ancestral precisa estabelecer um contêiner de consulta apropriado.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": ".painel { container-type: inline-size; }\n@container (min-width: 35rem) { .resumo { display:grid; grid-template-columns: 1fr 1fr; } }",
-  "questions": [
-   "Compare media e container queries.",
-   "Explique onde colocar container-type.",
-   "Projete um cartão reutilizável em sidebar e área principal."
-  ],
-  "reading": "CSS Specifications (W3C); MDN Web Docs.",
-  "pitfall": "Achar que @container funciona sem um contêiner elegível no ancestral."
- },
- "M03-10-0": {
-  "definition": ":hover reflete apontamento; :focus reflete foco; :focus-visible tenta indicar quando a apresentação visual do foco é apropriada.",
-  "deep": ":hover reflete apontamento; :focus reflete foco; :focus-visible tenta indicar quando a apresentação visual do foco é apropriada. Interfaces devem ser utilizáveis por teclado e não depender exclusivamente de hover.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "button:hover { background: #dde; }\nbutton:focus-visible { outline: 3px solid #245de5; outline-offset: 2px; }",
-  "questions": [
-   "Explique por que hover não substitui foco.",
-   "Projete estilo de foco perceptível.",
-   "Teste uma navegação sem mouse."
-  ],
-  "reading": "CSS Specifications (W3C); MDN Web Docs.",
-  "pitfall": "Remover outline sem oferecer indicador de foco equivalente."
- },
- "M04-1-1": {
-  "definition": "let e const criam bindings de escopo de bloco; const impede reatribuir o binding, não torna objetos profundamente imutáveis.",
-  "deep": "let e const criam bindings de escopo de bloco; const impede reatribuir o binding, não torna objetos profundamente imutáveis. var tem escopo de função ou global conforme contexto e comportamento distinto de inicialização.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "const pessoa = {nome:\"Ana\"};\npessoa.nome = \"Bia\"; // permitido\n// pessoa = {} seria reatribuição proibida",
-  "questions": [
-   "Explique binding versus objeto.",
-   "Mostre um caso de escopo de bloco com let.",
-   "Diferencie mutação e reatribuição."
-  ],
-  "reading": "ECMAScript Specification (ECMA-262); MDN Web Docs.",
-  "pitfall": "Afirmar que const congela objetos ou que var e let diferem apenas na grafia."
- },
- "M04-2-1": {
-  "definition": "=== compara sem coerção de tipos entre operandos de tipos distintos; == aplica regras específicas de conversão.",
-  "deep": "=== compara sem coerção de tipos entre operandos de tipos distintos; == aplica regras específicas de conversão. Para objetos, a comparação por igualdade envolve identidade de referência, não equivalência estrutural.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "console.log(0 === false); // false\nconsole.log(0 == false); // true\nconsole.log({} === {}); // false",
-  "questions": [
-   "Preveja e justifique três comparações com null e undefined.",
-   "Explique por que dois objetos literais distintos não são ===.",
-   "Diferencie conversão explícita e coerção."
-  ],
-  "reading": "ECMAScript Specification (ECMA-262); MDN Web Docs.",
-  "pitfall": "Dizer que === sempre compara o conteúdo profundo de objetos."
- },
- "M04-3-2": {
-  "definition": "Um laço exige condição de progresso e término.",
-  "deep": "Um laço exige condição de progresso e término. Um invariante é uma propriedade preservada entre iterações e pode sustentar um argumento de correção. Testar apenas entradas pequenas não constitui prova geral.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "let soma = 0;\nfor (let i = 0; i < 4; i++) { soma += i; }\n// invariante: soma acumula 0 + ... + (i-1)",
-  "questions": [
-   "Rastreie i e soma em cada iteração.",
-   "Escreva condição de término.",
-   "Formule um invariante para encontrar o máximo de um array."
-  ],
-  "reading": "ECMAScript Specification (ECMA-262); MDN Web Docs.",
-  "pitfall": "Explorar apenas o valor final sem conseguir explicar o estado intermediário."
- },
- "M04-4-1": {
-  "definition": "Parâmetros nomeiam bindings locais definidos pela função; argumentos são valores fornecidos em uma chamada.",
-  "deep": "Parâmetros nomeiam bindings locais definidos pela função; argumentos são valores fornecidos em uma chamada. return encerra a execução da função e determina seu valor de retorno. Funções podem ser puras ou produzir efeitos observáveis.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "function area(largura, altura) { return largura * altura; }\nconst resultado = area(3, 4);",
-  "questions": [
-   "Diferencie parâmetros e argumentos no exemplo.",
-   "Crie uma função que devolva o maior de dois números.",
-   "Explique por que registrar um valor no console não é retorná-lo."
-  ],
-  "reading": "ECMAScript Specification (ECMA-262); MDN Web Docs.",
-  "pitfall": "Confundir console.log com return ou supor que toda função precisa alterar estado externo."
- },
- "M04-7-2": {
-  "definition": "Depurar é formular hipóteses, reproduzir defeitos, observar estado e testar correções.",
-  "deep": "Depurar é formular hipóteses, reproduzir defeitos, observar estado e testar correções. Breakpoints, inspeção de variáveis e rastreamento de pilha ajudam a localizar causas, não apenas sintomas.",
-  "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
-  "code": "function dividir(a,b){ if(b===0) throw new RangeError(\"divisor zero\"); return a/b; }",
-  "questions": [
-   "Proponha três casos de teste para dividir.",
-   "Descreva uma sequência de depuração com breakpoint.",
-   "Explique diferença entre erro de sintaxe e erro lógico."
-  ],
-  "reading": "ECMAScript Specification (ECMA-262); MDN Web Docs.",
-  "pitfall": "Corrigir um bug sem conseguir construir um caso que o reproduza."
- }
+  "C00-0-0": {
+    "definition": "Pensamento computacional é um conjunto de maneiras de formular, representar, decompor e examinar problemas de modo que suas soluções possam ser descritas e avaliadas. Não é sinônimo de programar.",
+    "deep": "Uma boa solução nasce de uma pergunta precisa: qual resultado queremos obter, para quem, com quais dados e sob quais restrições? É comum falar em quatro estratégias — decomposição, padrões, abstração e algoritmos —, mas elas interagem e não formam uma receita rígida. A qualidade de uma solução depende de especificação, testes, comunicação e revisão.",
+    "example": "Uma biblioteca quer registrar empréstimos. Antes de escolher um aplicativo, identifique a entrada (livro, leitor, data), as regras (prazo, quantidade permitida), a saída (registro confirmado ou motivo da recusa) e os casos especiais (livro indisponível, cadastro inexistente). Isso é pensamento computacional sem escrever uma linha de código.",
+    "pitfall": "Confundir pensamento computacional com a obrigação de usar computadores: o método também pode ser praticado com cartões, papel e procedimentos cotidianos.",
+    "exercise": "Atividade sem computador: descreva como organizar uma fila de atendimento por senha. Identifique quem recebe a senha, como o próximo é escolhido e o que acontece quando ninguém aguarda. Peça a outra pessoa que execute sua descrição literalmente; revise pontos ambíguos.",
+    "code": "",
+    "questions": [
+      "Defina problema, algoritmo e programa com um exemplo próprio.",
+      "Indique entradas, saídas e uma exceção numa rotina cotidiana.",
+      "Explique como testar uma solução para uma lista vazia."
+    ],
+    "reading": "Fontes de fundamentação: ISTE — Computational Thinking (https://iste.org/computational-thinking); CS Unplugged — Computational Thinking (https://www.csunplugged.org/en/computational-thinking/)."
+  },
+  "M02-0-0": {
+    "definition": "HTML é uma linguagem de marcação usada para representar a estrutura e o significado do conteúdo de documentos da Web.",
+    "deep": "Um documento HTML é interpretado por um parser que constrói uma árvore DOM. Elementos e atributos comunicam estrutura e semântica; a apresentação visual é responsabilidade predominante do CSS e o comportamento dinâmico pode ser programado com JavaScript. HTML não é uma linguagem de programação de propósito geral.",
+    "example": "Uma notícia deve usar elementos que descrevam título, parágrafos, autoria e seções, e não apenas caixas genéricas com aparência de notícia.",
+    "code": "<!doctype html>\n<html lang=\"pt-BR\">\n<head><meta charset=\"utf-8\"><title>Notícia</title></head>\n<body><main><article><h1>Título da notícia</h1><p>Texto.</p></article></main></body>\n</html>",
+    "questions": [
+      "Explique a diferença entre marcação, estilo e comportamento.",
+      "Identifique o papel de doctype, html, head, title e body.",
+      "Construa uma página simples e justifique as escolhas semânticas."
+    ],
+    "reading": "WHATWG HTML Living Standard: Introduction e The document element; MDN: Introduction to HTML."
+  },
+  "M02-0-1": {
+    "definition": "O DOM (Document Object Model) é uma representação em árvore de um documento que permite ao navegador e aos scripts inspecionar e manipular seus nós.",
+    "deep": "O parser de HTML processa a marcação e constrói nós e relações de parentesco na árvore do documento. O DOM não é o próprio texto HTML: scripts podem modificar nós após o carregamento, alterando o estado da árvore. A renderização também considera estilos CSS e regras de layout.",
+    "example": "Ao ler um elemento main contendo um h1, o navegador cria nós relacionados em uma árvore; document.querySelector pode encontrar esse h1 em um ambiente com DOM.",
+    "code": "<main><h1>Notícia</h1></main>\n\n// Em um navegador:\nconst titulo = document.querySelector(\"h1\");\nconsole.log(titulo.textContent);",
+    "questions": [
+      "Explique a diferença entre texto HTML e árvore DOM.",
+      "Desenhe a árvore de nós do exemplo.",
+      "Explique o que ocorre quando um script altera textContent."
+    ],
+    "reading": "WHATWG HTML Living Standard: Parsing HTML documents; MDN: Introduction to the DOM."
+  },
+  "M03-0-0": {
+    "definition": "CSS é uma linguagem de folhas de estilo que descreve a apresentação de documentos estruturados, especialmente HTML.",
+    "deep": "Uma regra associa seletores a declarações. O navegador identifica os elementos correspondentes e calcula valores considerando cascata, herança e outras regras do modelo CSS. CSS não é simplesmente uma lista de cores: define layout, tipografia, adaptação de interface e aspectos de animação.",
+    "example": "Um parágrafo pode manter seu significado em HTML enquanto recebe estilos diferentes em tela pequena e grande.",
+    "code": "p {\n  color: #243b53;\n  line-height: 1.6;\n}",
+    "questions": [
+      "Explique o papel do seletor, da propriedade e do valor.",
+      "Escreva duas regras para elementos diferentes.",
+      "Descreva por que CSS não substitui HTML semântico."
+    ],
+    "reading": "MDN: CSS first steps; CSS Snapshot (W3C)."
+  },
+  "M03-0-1": {
+    "definition": "Uma regra CSS consiste em um seletor e um bloco de declarações; cada declaração combina propriedade e valor.",
+    "deep": "O navegador analisa tokens e gramática CSS; declarações inválidas podem ser ignoradas sem invalidar toda a folha. Comentários usam /* ... */. Algumas propriedades são abreviações (shorthands) que afetam várias propriedades de uma vez.",
+    "example": "Uma declaração com propriedade inexistente não deve impedir que outra declaração válida seja aplicada.",
+    "code": "h1 {\n  color: navy;\n  margin-block: 1rem;\n  propriedade-inexistente: 3;\n}",
+    "questions": [
+      "Separe seletor, bloco e declarações no exemplo.",
+      "Explique o efeito de uma propriedade inválida.",
+      "Crie uma regra usando uma propriedade abreviada."
+    ],
+    "reading": "MDN: CSS syntax; CSS Syntax Module Level 3."
+  },
+  "M03-4-0": {
+    "definition": "Tipografia em CSS controla como o texto é apresentado: família, tamanho, peso, altura de linha, espaçamento e outros parâmetros.",
+    "deep": "A escolha da família de fontes depende da disponibilidade local ou do carregamento de fontes externas. O navegador pode utilizar uma família de fallback. Legibilidade envolve comprimento de linha, contraste, espaçamento e escalabilidade. Unidades relativas, como rem, favorecem adaptação às preferências do usuário.",
+    "example": "Um título e um parágrafo podem compartilhar a família tipográfica, mas usar pesos e tamanhos distintos para estabelecer hierarquia.",
+    "code": "body { font-family: system-ui, sans-serif; line-height: 1.6; }\nh1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; }",
+    "questions": [
+      "Diferencie font-family, font-size, font-weight e line-height.",
+      "Explique por que uma pilha de fallback é útil.",
+      "Crie uma escala tipográfica que não dependa apenas de pixels fixos."
+    ],
+    "reading": "MDN: CSS fonts; CSS Fonts Module Level 4; WCAG: Resize text."
+  },
+  "M03-5-0": {
+    "definition": "O modelo de caixas descreve como o navegador organiza conteúdo, preenchimento, borda e margem de elementos.",
+    "deep": "Por padrão, width se refere à caixa de conteúdo (content-box), enquanto border-box faz width incluir padding e borda. Margens ficam fora da borda. O comportamento de margens verticais no fluxo normal pode envolver colapso; isso não se aplica de forma idêntica a itens flex e grid.",
+    "example": "Uma caixa com width 200px, padding horizontal 20px e borda horizontal 2px ocupa 244px de largura externa no modelo content-box, desconsiderando margens.",
+    "code": ".caixa {\n  box-sizing: content-box;\n  width: 200px;\n  padding: 10px 20px;\n  border: 2px solid;\n  margin: 12px;\n}",
+    "questions": [
+      "Calcule a largura da borda externa no exemplo e justifique.",
+      "Compare content-box e border-box.",
+      "Explique por que margin não faz parte da largura declarada de border-box."
+    ],
+    "reading": "MDN: Introduction to the CSS box model; CSS Box Model Module."
+  },
+  "M03-7-0": {
+    "definition": "Flexbox é um modelo de layout unidimensional que distribui itens ao longo de um eixo principal e um eixo transversal.",
+    "deep": "A direção do eixo principal depende de flex-direction. justify-content atua no eixo principal; align-items controla o alinhamento no eixo transversal. O tamanho final dos itens depende de flex-basis, flex-grow, flex-shrink e restrições de tamanho mínimo/máximo.",
+    "example": "Uma barra de navegação horizontal pode distribuir o logotipo à esquerda e links à direita sem posicionamento absoluto.",
+    "code": ".nav { display: flex; align-items: center; gap: 1rem; }\n.nav__links { margin-inline-start: auto; display: flex; gap: 1rem; }",
+    "questions": [
+      "Defina eixo principal e transversal para flex-direction: column.",
+      "Diferencie justify-content e align-items.",
+      "Crie uma navegação que se reorganize em telas estreitas."
+    ],
+    "reading": "MDN: Basic concepts of flexbox; CSS Flexible Box Layout Module."
+  },
+  "M03-8-0": {
+    "definition": "CSS Grid é um sistema de layout bidimensional organizado por linhas, colunas, trilhas e áreas.",
+    "deep": "Diferentemente do Flexbox, Grid pode coordenar linhas e colunas ao mesmo tempo. A unidade fr distribui uma fração do espaço disponível em determinadas condições; minmax() define limites para trilhas; repeat() evita repetição. A colocação automática preenche a grade segundo regras de fluxo.",
+    "example": "Uma grade de cartões pode se ajustar à largura disponível sem definir um breakpoint para cada quantidade de colunas.",
+    "code": ".cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));\n  gap: 1rem;\n}",
+    "questions": [
+      "Explique a diferença entre trilha e célula.",
+      "Compare um layout apropriado para Flexbox e outro para Grid.",
+      "Altere o exemplo para ter duas colunas fixas e discuta as limitações."
+    ],
+    "reading": "MDN: Basic concepts of grid layout; CSS Grid Layout Module."
+  },
+  "M03-9-0": {
+    "definition": "Design responsivo busca fazer uma interface funcionar em diferentes tamanhos, dispositivos, preferências e condições de uso.",
+    "deep": "Media queries avaliam características do ambiente, como largura da viewport; container queries podem reagir às dimensões de um contêiner. Uma estratégia mobile-first começa com regras básicas para telas menores e adiciona ajustes quando necessário. Responsividade também envolve conteúdo, navegação e acessibilidade.",
+    "example": "Uma barra lateral pode virar um painel recolhível em telas estreitas, enquanto o conteúdo mantém leitura confortável.",
+    "code": ".layout { display: block; }\n@media (min-width: 48rem) {\n  .layout { display: grid; grid-template-columns: 16rem 1fr; }\n}",
+    "questions": [
+      "Explique a diferença entre media query e container query.",
+      "Descreva um problema de responsividade que não seja resolvido só com largura.",
+      "Projete dois estados de layout e justifique o breakpoint."
+    ],
+    "reading": "MDN: Responsive design; CSS Media Queries Module."
+  },
+  "M04-0-0": {
+    "definition": "JavaScript é uma linguagem de programação padronizada pela especificação ECMAScript, utilizada em navegadores e outros ambientes de execução.",
+    "deep": "A linguagem define valores, operações, objetos, funções e regras de avaliação. APIs como document e fetch não pertencem ao núcleo ECMAScript: são disponibilizadas por ambientes específicos. A execução depende de uma engine e do host; confundir linguagem e ambiente produz erros de entendimento.",
+    "example": "O mesmo código de cálculo pode rodar no navegador e no Node.js, mas o objeto document normalmente só existe em ambientes com DOM.",
+    "code": "const dobro = numero => numero * 2;\nconsole.log(dobro(5)); // 10",
+    "questions": [
+      "Diferencie ECMAScript, engine e ambiente de execução.",
+      "Dê dois exemplos de APIs que não pertencem ao núcleo da linguagem.",
+      "Escreva uma função pura simples e explique o resultado."
+    ],
+    "reading": "ECMA-262: Introduction; MDN: JavaScript Guide."
+  },
+  "M04-1-0": {
+    "definition": "Valores são entidades manipuladas pelo programa; tipos descrevem categorias de valores e as operações permitidas.",
+    "deep": "JavaScript possui tipos primitivos como string, number, boolean, bigint, symbol, undefined e null, além de objetos. typeof é útil, mas tem peculiaridades históricas, como typeof null produzir \"object\". Variáveis associam identificadores a valores e podem ser declaradas com let, const ou var.",
+    "example": "const impede a reatribuição da variável, mas não congela automaticamente o conteúdo de um objeto.",
+    "code": "const pessoa = { nome: \"Ana\" };\npessoa.nome = \"Bia\"; // permitido\n// pessoa = {}; // erro de reatribuição",
+    "questions": [
+      "Liste os tipos primitivos e explique a peculiaridade de null.",
+      "Compare let e const.",
+      "Justifique por que um objeto declarado com const ainda pode ser alterado."
+    ],
+    "reading": "ECMA-262: ECMAScript Language Types; MDN: Grammar and types."
+  },
+  "C00-0-1": {
+    "definition": "A ideia de descrever procedimentos sistemáticos é muito anterior aos computadores eletrônicos. A computação moderna reuniu práticas antigas de cálculo, formalização matemática e novas máquinas para executar instruções.",
+    "deep": "História não deve ser contada como uma única invenção. Métodos para calcular existiam em muitas culturas. O termo algoritmo se relaciona ao nome de al-Khwārizmī, matemático do século IX; no século XIX, Babbage e Lovelace exploraram máquinas programáveis; no século XX, pesquisas de lógica e computabilidade ajudaram a esclarecer o que significa executar um procedimento mecânico. Pensamento computacional é hoje utilizado em educação, ciência e serviços, mas requer avaliação contextual e ética.",
+    "example": "Uma enfermeira organiza uma fila de triagem segundo regras clínicas e prioridades. Há entradas, categorias, decisões e rastreabilidade. Mas a responsabilidade humana permanece essencial: regras incompletas e dados incorretos podem causar danos, por isso esse não é um problema que se “automatiza” sem avaliação.",
+    "pitfall": "Não confunda a origem da palavra algoritmo com a invenção de todos os algoritmos; nem atribua toda a história da computação a uma única pessoa.",
+    "exercise": "Construa uma linha do tempo com quatro marcos: procedimentos manuais, al-Khwārizmī, a Máquina Analítica e os modelos de computabilidade do século XX. Para cada um, registre o que foi produzido e o que não se deve inferir desse marco.",
+    "code": "",
+    "questions": [
+      "Explique por que algoritmos são anteriores a computadores eletrônicos.",
+      "Diferencie uma proposta de máquina de um programa em execução.",
+      "Discuta uma aplicação moderna e um risco de automatização."
+    ],
+    "reading": "Fontes: Stanford Encyclopedia of Philosophy — The Modern History of Computing (https://plato.stanford.edu/entries/computing-history/); The Philosophy of Computer Science (https://plato.stanford.edu/entries/computer-science/)."
+  },
+  "C00-0-2": {
+    "definition": "Projetar uma solução exige transformar requisitos em etapas, regras e verificações. Sequência, seleção, repetição e contratos de entrada/saída são ferramentas básicas dessa modelagem.",
+    "deep": "Comece por um caso concreto; represente as decisões; teste com exemplos e contraexemplos. Pseudocódigo pode expressar o procedimento sem depender da sintaxe de uma linguagem. Condições de parada, estados e invariantes ajudam a argumentar que o método funciona. O propósito é compreender o comportamento da solução, não decorar comandos.",
+    "example": "Para calcular o total de uma compra, receba uma lista de preços válidos, some cada item e aplique a regra de desconto explicitada. Se a lista estiver vazia, o total antes de taxas é zero; se existir preço negativo indevido, sinalize entrada inválida. Um desconto percentual deve ter base de cálculo claramente definida.",
+    "pitfall": "Uma lista de passos sem contrato, tratamento de erros ou ordem adequada pode parecer organizada, mas ainda não é uma solução confiável.",
+    "exercise": "Faça uma tabela com quatro cenários para um empréstimo: cadastro válido/item disponível, cadastro inválido, item indisponível e solicitação duplicada. Para cada cenário escreva a regra, o caminho seguido e a saída. Depois apresente um caso que ainda não foi coberto.",
+    "code": "",
+    "questions": [
+      "Modele uma seleção com duas condições claras.",
+      "Rastreie o subtotal de [3,1,4] e de [].",
+      "Explique o que torna uma condição de parada adequada."
+    ],
+    "reading": "Fontes: CS Unplugged — Computational Thinking (https://www.csunplugged.org/en/computational-thinking/); ISTE — Computational Thinking (https://iste.org/computational-thinking/)."
+  },
+  "C00-1-0": {
+    "definition": "Um modelo explicita os elementos relevantes de um problema e as regras de transformação entre situações.",
+    "deep": "Em pensamento computacional, modelar significa selecionar estados, entradas, operações, restrições e resultados observáveis. Um modelo não é uma cópia integral da realidade: é uma representação orientada por uma pergunta. Podemos expressar modelos em tabelas, diagramas de estados ou pseudocódigo, com diferentes graus de formalidade.",
+    "example": "Uma biblioteca modela um empréstimo com estados DISPONÍVEL e EMPRESTADO. A operação emprestar só pode ocorrer no primeiro estado; devolver só no segundo. Um pedido de empréstimo de item já emprestado não deve alterar o estado.",
+    "pitfall": "Confundir uma representação conveniente com a própria realidade ou esquecer o que ocorre com entradas inválidas.",
+    "exercise": "Atividade de aplicação: Modele três estados possíveis de uma encomenda, com transições permitidas e proibidas. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "estado <- DISPONIVEL\nse pedido = \"emprestar\" e estado = DISPONIVEL:\n    estado <- EMPRESTADO\nsenao:\n    informar \"operacao nao permitida\"",
+    "questions": [
+      "Identificar e explicar: modelos formais e pressupostos.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "M02-0-2": {
+    "definition": "Um documento HTML possui doctype, elemento raiz html e regiões head e body.",
+    "deep": "Um documento HTML possui doctype, elemento raiz html e regiões head e body. Head contém metadados; body contém o conteúdo representado no documento. A linguagem declarada auxilia tecnologias assistivas e processamento linguístico.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "<!doctype html>\n<html lang=\"pt-BR\">\n<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Curso</title></head>\n<body><h1>Primeira página</h1></body>\n</html>",
+    "questions": [
+      "Explique a finalidade do doctype moderno.",
+      "Identifique três informações que pertencem ao head.",
+      "Monte um documento mínimo com idioma e título corretos."
+    ],
+    "reading": "HTML Living Standard (WHATWG); MDN Web Docs.",
+    "pitfall": "Colocar conteúdo principal no head ou esquecer a codificação de caracteres."
+  },
+  "M02-1-0": {
+    "definition": "A hierarquia de títulos h1–h6 comunica estrutura temática.",
+    "deep": "A hierarquia de títulos h1–h6 comunica estrutura temática. O nível escolhido deve refletir a organização do conteúdo, não o tamanho visual desejado. CSS controla aparência sem substituir semântica.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "<main><h1>Guia de estudo</h1><section><h2>HTML</h2><h3>Estrutura</h3></section></main>",
+    "questions": [
+      "Esboce a hierarquia de títulos de uma apostila com dois capítulos.",
+      "Explique por que p não substitui um título.",
+      "Corrija uma página que pula níveis sem motivo estrutural."
+    ],
+    "reading": "HTML Living Standard (WHATWG); MDN Web Docs.",
+    "pitfall": "Escolher h4 porque “fica menor” quando o conteúdo exige h2."
+  },
+  "M02-2-0": {
+    "definition": "O elemento a cria um hiperlink.",
+    "deep": "O elemento a cria um hiperlink. href identifica o destino; URLs podem ser absolutas ou relativas. O contexto de resolução de URLs depende do documento base. Links devem ter texto que descreva sua finalidade.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "<a href=\"/aulas/html.html\">Abrir aula de HTML</a>\n<a href=\"https://html.spec.whatwg.org/\">Especificação HTML</a>",
+    "questions": [
+      "Diferencie /css/guia.html de css/guia.html.",
+      "Crie um link interno para #referencias.",
+      "Explique por que o texto do link deve ser significativo."
+    ],
+    "reading": "HTML Living Standard (WHATWG); MDN Web Docs.",
+    "pitfall": "Usar “clique aqui” sem contexto ou confundir URL relativa à raiz com relativa ao arquivo."
+  },
+  "M02-3-0": {
+    "definition": "Imagens informativas requerem alternativas textuais que transmitam sua função no contexto.",
+    "deep": "Imagens informativas requerem alternativas textuais que transmitam sua função no contexto. Imagens decorativas geralmente usam alt vazio. O texto alternativo não é uma descrição mecânica de pixels; é substituto funcional do conteúdo.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "<img src=\"grafico.png\" alt=\"Vendas cresceram de janeiro a março\">\n<img src=\"ornamento.svg\" alt=\"\">",
+    "questions": [
+      "Escreva alt adequado para um gráfico que mostra queda de receita.",
+      "Justifique quando usar alt vazio.",
+      "Explique a diferença entre legenda visível e texto alternativo."
+    ],
+    "reading": "HTML Living Standard (WHATWG); MDN Web Docs.",
+    "pitfall": "Escrever alt=\"imagem\" ou repetir informação sem acrescentar significado."
+  },
+  "M02-5-1": {
+    "definition": "Rótulos de formulários vinculam significado ao controle.",
+    "deep": "Rótulos de formulários vinculam significado ao controle. A associação explícita usa for no label e id no input. name determina o nome do campo na submissão; id identifica o elemento no documento.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "<form><label for=\"email\">E-mail</label><input id=\"email\" name=\"email\" type=\"email\" required><button>Enviar</button></form>",
+    "questions": [
+      "Explique o papel de id e name.",
+      "Crie um campo obrigatório de telefone com rótulo.",
+      "Descreva o que acontece com um campo sem name na submissão padrão."
+    ],
+    "reading": "HTML Living Standard (WHATWG); MDN Web Docs.",
+    "pitfall": "Confundir placeholder com label persistente ou confundir id com name."
+  },
+  "M03-1-0": {
+    "definition": "Seletores de tipo escolhem elementos pelo nome; classes selecionam por atributo class; IDs selecionam um valor de id.",
+    "deep": "Seletores de tipo escolhem elementos pelo nome; classes selecionam por atributo class; IDs selecionam um valor de id. A especificidade é uma dimensão da cascata, não uma garantia absoluta de vitória.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "p { color: gray; }\n.alerta { color: crimson; }\n#mensagem { color: darkblue; }",
+    "questions": [
+      "Compare p, .alerta e #mensagem em especificidade.",
+      "Crie um seletor para botões com classe primario.",
+      "Explique quando uma regra de menor especificidade pode prevalecer."
+    ],
+    "reading": "CSS Specifications (W3C); MDN Web Docs.",
+    "pitfall": "Tratar um ID como forma recomendada de estilizar tudo ou confundir especificidade com ordem de execução."
+  },
+  "M03-2-1": {
+    "definition": "A especificidade compara componentes de seletores; porém a cascata também considera origem, importância, camadas e ordem.",
+    "deep": "A especificidade compara componentes de seletores; porém a cascata também considera origem, importância, camadas e ordem. A comparação não equivale a somar números decimais. :where() possui especificidade zero.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "/* Compare apenas quando origem/camada/importância não decidirem */\n.card p { color: navy; }\np { color: gray; }",
+    "questions": [
+      "Compare .card p e p.",
+      "Explique por que !important não é “mais um ID”.",
+      "Investigue o papel de :where() em bibliotecas CSS."
+    ],
+    "reading": "CSS Specifications (W3C); MDN Web Docs.",
+    "pitfall": "Achar que !important é uma forma de aumentar a especificidade numérica."
+  },
+  "M03-3-2": {
+    "definition": "Unidades relativas dependem de um referencial.",
+    "deep": "Unidades relativas dependem de um referencial. rem costuma usar o tamanho de fonte do elemento raiz; em pode depender do tamanho de fonte do próprio elemento ou do pai, conforme a propriedade. Percentuais também dependem da propriedade e do contexto.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "html { font-size: 16px; }\n.card { padding: 1rem; }\n.card h2 { font-size: 1.5rem; }",
+    "questions": [
+      "Calcule 1.5rem com fonte raiz de 20px.",
+      "Explique por que 2em pode produzir valores diferentes em propriedades distintas.",
+      "Escolha unidades para espaçamento e texto, justificando."
+    ],
+    "reading": "CSS Specifications (W3C); MDN Web Docs.",
+    "pitfall": "Afirmar que em e rem sempre são equivalentes ou que 100% sempre corresponde à largura da tela."
+  },
+  "M03-4-3": {
+    "definition": "line-height controla a altura da caixa de linha e influencia legibilidade.",
+    "deep": "line-height controla a altura da caixa de linha e influencia legibilidade. Um valor numérico sem unidade é herdado como fator; um valor em unidade absoluta pode gerar efeitos inesperados quando descendentes mudam de tamanho. letter-spacing modifica espaçamento entre caracteres.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "body { font-size: 1rem; line-height: 1.6; }\nh1 { line-height: 1.15; letter-spacing: -.02em; }",
+    "questions": [
+      "Compare line-height: 1.5 e line-height: 24px em textos de tamanhos distintos.",
+      "Explique por que valores sem unidade são frequentemente úteis.",
+      "Projete uma escala de títulos legível."
+    ],
+    "reading": "CSS Specifications (W3C); MDN Web Docs.",
+    "pitfall": "Confundir line-height com margin entre parágrafos."
+  },
+  "M03-5-1": {
+    "definition": "box-sizing altera a interpretação das dimensões especificadas.",
+    "deep": "box-sizing altera a interpretação das dimensões especificadas. border-box simplifica componentes responsivos, mas não elimina restrições de min/max nem impede overflow causado por conteúdo intrínseco.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "*, *::before, *::after { box-sizing: border-box; }\n.card { width: 300px; padding: 24px; border: 2px solid; }",
+    "questions": [
+      "Calcule a largura da área de conteúdo do exemplo.",
+      "Dê um contraexemplo de overflow mesmo com border-box.",
+      "Explique a diferença entre width e max-width."
+    ],
+    "reading": "CSS Specifications (W3C); MDN Web Docs.",
+    "pitfall": "Pensar que border-box sempre impede estouro horizontal."
+  },
+  "M03-5-3": {
+    "definition": "overflow descreve como o conteúdo que excede a caixa é tratado.",
+    "deep": "overflow descreve como o conteúdo que excede a caixa é tratado. visible, hidden, clip, auto e scroll têm semânticas diferentes; a criação de contêineres de rolagem influencia posicionamento e experiência do usuário.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": ".painel { max-height: 14rem; overflow: auto; }",
+    "questions": [
+      "Compare auto e scroll.",
+      "Explique como overflow pode afetar um elemento sticky.",
+      "Descreva como testar conteúdo ampliado por zoom."
+    ],
+    "reading": "CSS Specifications (W3C); MDN Web Docs.",
+    "pitfall": "Usar overflow: hidden para ocultar problemas de layout sem investigar sua causa."
+  },
+  "M03-6-2": {
+    "definition": "position: relative desloca visualmente sem remover o espaço no fluxo; absolute posiciona relativamente ao bloco de referência apropriado e sai do fluxo normal.",
+    "deep": "position: relative desloca visualmente sem remover o espaço no fluxo; absolute posiciona relativamente ao bloco de referência apropriado e sai do fluxo normal. fixed e sticky obedecem regras diferentes de referência e rolagem.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": ".cartao { position: relative; }\n.selo { position: absolute; top: 0; right: 0; }",
+    "questions": [
+      "Explique o bloco de referência de .selo.",
+      "Compare relative e absolute quanto ao fluxo.",
+      "Proponha caso apropriado para sticky."
+    ],
+    "reading": "CSS Specifications (W3C); MDN Web Docs.",
+    "pitfall": "Achar que absolute é sempre relativo à janela."
+  },
+  "M03-7-2": {
+    "definition": "flex-basis estabelece tamanho base; flex-grow distribui espaço livre positivo segundo fatores; flex-shrink participa da redução quando falta espaço, considerando tamanhos base e restrições.",
+    "deep": "flex-basis estabelece tamanho base; flex-grow distribui espaço livre positivo segundo fatores; flex-shrink participa da redução quando falta espaço, considerando tamanhos base e restrições. min-width:auto pode impedir redução esperada.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": ".linha { display: flex; width: 500px; }\n.a { flex: 1 1 200px; }\n.b { flex: 1 1 100px; }",
+    "questions": [
+      "Explique grow, shrink e basis separadamente.",
+      "Investigue por que um texto longo pode impedir o encolhimento.",
+      "Compare flex: 1 1 0 e flex: 1 1 auto."
+    ],
+    "reading": "CSS Specifications (W3C); MDN Web Docs.",
+    "pitfall": "Achar que flex:1 significa simplesmente “largura de 100%”."
+  },
+  "M03-8-1": {
+    "definition": "Grid é bidimensional: define trilhas de linhas e colunas.",
+    "deep": "Grid é bidimensional: define trilhas de linhas e colunas. fr representa fração do espaço flexível disponível após outras restrições; minmax() impõe limites a trilhas. repeat() reduz repetição sintática.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": ".grade { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; }",
+    "questions": [
+      "Explique o propósito de minmax(0,1fr).",
+      "Crie um grid com coluna lateral fixa e conteúdo flexível.",
+      "Compare Grid e Flexbox em um painel de cartões."
+    ],
+    "reading": "CSS Specifications (W3C); MDN Web Docs.",
+    "pitfall": "Interpretar fr como porcentagem fixa independente de conteúdo e restrições."
+  },
+  "M03-9-1": {
+    "definition": "Media queries condicionam estilos a características do ambiente, como largura de viewport.",
+    "deep": "Media queries condicionam estilos a características do ambiente, como largura de viewport. Estratégia mobile-first começa com regras de base e acrescenta mudanças quando o conteúdo exige, evitando depender apenas de dispositivos específicos.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": ".cards { display:grid; grid-template-columns: 1fr; }\n@media (min-width: 48rem) { .cards { grid-template-columns: repeat(2,1fr); } }",
+    "questions": [
+      "Explique o que acontece abaixo de 48rem.",
+      "Justifique um breakpoint a partir de um layout que deixa de caber.",
+      "Descreva um teste com zoom de 200%."
+    ],
+    "reading": "CSS Specifications (W3C); MDN Web Docs.",
+    "pitfall": "Escolher breakpoints apenas pelos nomes de aparelhos sem observar a ruptura do conteúdo."
+  },
+  "M03-9-2": {
+    "definition": "Container queries podem adaptar um componente ao tamanho do contêiner, em vez de depender somente da viewport.",
+    "deep": "Container queries podem adaptar um componente ao tamanho do contêiner, em vez de depender somente da viewport. Para consultas de tamanho, um ancestral precisa estabelecer um contêiner de consulta apropriado.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": ".painel { container-type: inline-size; }\n@container (min-width: 35rem) { .resumo { display:grid; grid-template-columns: 1fr 1fr; } }",
+    "questions": [
+      "Compare media e container queries.",
+      "Explique onde colocar container-type.",
+      "Projete um cartão reutilizável em sidebar e área principal."
+    ],
+    "reading": "CSS Specifications (W3C); MDN Web Docs.",
+    "pitfall": "Achar que @container funciona sem um contêiner elegível no ancestral."
+  },
+  "M03-10-0": {
+    "definition": ":hover reflete apontamento; :focus reflete foco; :focus-visible tenta indicar quando a apresentação visual do foco é apropriada.",
+    "deep": ":hover reflete apontamento; :focus reflete foco; :focus-visible tenta indicar quando a apresentação visual do foco é apropriada. Interfaces devem ser utilizáveis por teclado e não depender exclusivamente de hover.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "button:hover { background: #dde; }\nbutton:focus-visible { outline: 3px solid #245de5; outline-offset: 2px; }",
+    "questions": [
+      "Explique por que hover não substitui foco.",
+      "Projete estilo de foco perceptível.",
+      "Teste uma navegação sem mouse."
+    ],
+    "reading": "CSS Specifications (W3C); MDN Web Docs.",
+    "pitfall": "Remover outline sem oferecer indicador de foco equivalente."
+  },
+  "M04-1-1": {
+    "definition": "let e const criam bindings de escopo de bloco; const impede reatribuir o binding, não torna objetos profundamente imutáveis.",
+    "deep": "let e const criam bindings de escopo de bloco; const impede reatribuir o binding, não torna objetos profundamente imutáveis. var tem escopo de função ou global conforme contexto e comportamento distinto de inicialização.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "const pessoa = {nome:\"Ana\"};\npessoa.nome = \"Bia\"; // permitido\n// pessoa = {} seria reatribuição proibida",
+    "questions": [
+      "Explique binding versus objeto.",
+      "Mostre um caso de escopo de bloco com let.",
+      "Diferencie mutação e reatribuição."
+    ],
+    "reading": "ECMAScript Specification (ECMA-262); MDN Web Docs.",
+    "pitfall": "Afirmar que const congela objetos ou que var e let diferem apenas na grafia."
+  },
+  "M04-2-1": {
+    "definition": "=== compara sem coerção de tipos entre operandos de tipos distintos; == aplica regras específicas de conversão.",
+    "deep": "=== compara sem coerção de tipos entre operandos de tipos distintos; == aplica regras específicas de conversão. Para objetos, a comparação por igualdade envolve identidade de referência, não equivalência estrutural.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "console.log(0 === false); // false\nconsole.log(0 == false); // true\nconsole.log({} === {}); // false",
+    "questions": [
+      "Preveja e justifique três comparações com null e undefined.",
+      "Explique por que dois objetos literais distintos não são ===.",
+      "Diferencie conversão explícita e coerção."
+    ],
+    "reading": "ECMAScript Specification (ECMA-262); MDN Web Docs.",
+    "pitfall": "Dizer que === sempre compara o conteúdo profundo de objetos."
+  },
+  "M04-3-2": {
+    "definition": "Um laço exige condição de progresso e término.",
+    "deep": "Um laço exige condição de progresso e término. Um invariante é uma propriedade preservada entre iterações e pode sustentar um argumento de correção. Testar apenas entradas pequenas não constitui prova geral.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "let soma = 0;\nfor (let i = 0; i < 4; i++) { soma += i; }\n// invariante: soma acumula 0 + ... + (i-1)",
+    "questions": [
+      "Rastreie i e soma em cada iteração.",
+      "Escreva condição de término.",
+      "Formule um invariante para encontrar o máximo de um array."
+    ],
+    "reading": "ECMAScript Specification (ECMA-262); MDN Web Docs.",
+    "pitfall": "Explorar apenas o valor final sem conseguir explicar o estado intermediário."
+  },
+  "M04-4-1": {
+    "definition": "Parâmetros nomeiam bindings locais definidos pela função; argumentos são valores fornecidos em uma chamada.",
+    "deep": "Parâmetros nomeiam bindings locais definidos pela função; argumentos são valores fornecidos em uma chamada. return encerra a execução da função e determina seu valor de retorno. Funções podem ser puras ou produzir efeitos observáveis.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "function area(largura, altura) { return largura * altura; }\nconst resultado = area(3, 4);",
+    "questions": [
+      "Diferencie parâmetros e argumentos no exemplo.",
+      "Crie uma função que devolva o maior de dois números.",
+      "Explique por que registrar um valor no console não é retorná-lo."
+    ],
+    "reading": "ECMAScript Specification (ECMA-262); MDN Web Docs.",
+    "pitfall": "Confundir console.log com return ou supor que toda função precisa alterar estado externo."
+  },
+  "M04-7-2": {
+    "definition": "Depurar é formular hipóteses, reproduzir defeitos, observar estado e testar correções.",
+    "deep": "Depurar é formular hipóteses, reproduzir defeitos, observar estado e testar correções. Breakpoints, inspeção de variáveis e rastreamento de pilha ajudam a localizar causas, não apenas sintomas.",
+    "example": "Modelo de análise: examine pressupostos, entradas, estados e consequências antes de executar o exemplo.",
+    "code": "function dividir(a,b){ if(b===0) throw new RangeError(\"divisor zero\"); return a/b; }",
+    "questions": [
+      "Proponha três casos de teste para dividir.",
+      "Descreva uma sequência de depuração com breakpoint.",
+      "Explique diferença entre erro de sintaxe e erro lógico."
+    ],
+    "reading": "ECMAScript Specification (ECMA-262); MDN Web Docs.",
+    "pitfall": "Corrigir um bug sem conseguir construir um caso que o reproduza."
+  },
+  "M65-0-0": {
+    "definition": "React Native é uma tecnologia para construir interfaces de aplicativos móveis com JavaScript ou TypeScript e o modelo de componentes do React. Diferentemente de uma página Web, os componentes são renderizados usando recursos da plataforma móvel.",
+    "deep": "React é a biblioteca de programação declarativa da interface; React Native fornece componentes e APIs apropriados ao ambiente móvel. View e Text não equivalem diretamente às tags div e p do navegador. É necessário entender navegação, ciclo de vida, dimensões de tela, acessibilidade, permissões e distribuição em Android e iOS. A existência de código compartilhado não elimina as diferenças entre plataformas.",
+    "example": "Um aplicativo de lista de tarefas pode manter o estado com useState, apresentar tarefas usando View e Text e registrar um toque usando Pressable. A aparência usa StyleSheet ou estilos compatíveis; não depende de DOM ou CSS tradicional.",
+    "pitfall": "Acreditar que todo código de React Web pode ser copiado sem adaptações. APIs como document, window e elementos HTML não têm o mesmo papel no ambiente React Native.",
+    "exercise": "Explique, com suas palavras, duas diferenças entre um site React e um aplicativo React Native. Proponha um aplicativo simples e indique três telas que ele teria."
+  },
+  "M65-0-1": {
+    "definition": "Expo é um conjunto de ferramentas e serviços para desenvolver aplicativos com React Native. Ele facilita a criação, a execução e a construção de versões para dispositivos móveis.",
+    "deep": "Expo organiza fluxos de desenvolvimento e permite incorporar bibliotecas e recursos de plataforma. Expo Go facilita experiências iniciais, enquanto development builds permitem testar configurações e módulos nativos próprios. Escolher entre o fluxo Expo e configurações nativas mais diretas exige avaliar dependências, requisitos de plataforma, manutenção e distribuição.",
+    "example": "Para testar rapidamente uma tela inicial com componentes nativos comuns, pode-se iniciar um projeto Expo e abri-lo no dispositivo. Se o projeto depender de um módulo nativo que não está disponível no Expo Go, uma development build pode ser necessária.",
+    "pitfall": "Tratar Expo Go como substituto universal de testes em builds de produção. As capacidades e o comportamento de desenvolvimento podem diferir.",
+    "exercise": "Compare dois cenários: um protótipo educacional e um aplicativo com módulo nativo específico. Explique qual ambiente de teste escolheria e por quê."
+  },
+  "M65-0-2": {
+    "definition": "O ambiente de desenvolvimento mobile reúne editor, Node.js, ferramentas do projeto e um meio de testar o aplicativo em dispositivo físico ou emulador.",
+    "deep": "O fluxo completo envolve instalar dependências, iniciar o servidor de desenvolvimento, abrir a aplicação, examinar avisos e testar interações. As ferramentas variam por sistema operacional, pelas versões do React Native e pelos recursos nativos necessários. Build para iOS geralmente depende de infraestrutura Apple ou serviço de compilação compatível.",
+    "example": "Antes de escrever uma tela de cadastro, execute uma aplicação mínima, confirme que ela aparece no dispositivo, teste um botão e verifique se o console exibe erros. Só então acrescente recursos.",
+    "pitfall": "Começar instalando extensões e pacotes aleatórios sem verificar compatibilidade com as versões do projeto. Isso dificulta diagnosticar falhas.",
+    "exercise": "Desenhe a sequência de diagnóstico para um aplicativo que funciona no editor, mas não abre no telefone: conexão, servidor, logs, dependências e diferenças de ambiente."
+  },
+  "M65-0-3": {
+    "definition": "Um projeto Expo com TypeScript distribui configuração, rotas, componentes, recursos visuais e lógica de aplicação em arquivos e pastas para facilitar sua evolução.",
+    "deep": "O TypeScript ajuda a identificar incompatibilidades de tipos durante o desenvolvimento. A estrutura específica depende do template escolhido e do uso de roteamento baseado em arquivos. É importante separar apresentação, estado, comunicação externa e validação de dados, sem criar abstrações desnecessárias em um projeto pequeno.",
+    "example": "Um aplicativo de estudos pode conter uma tela inicial, uma tela de lista de aulas, um componente reutilizável de cartão e um módulo de serviço para obter dados. A interface de uma aula descreve id, título e estado da conclusão.",
+    "pitfall": "Confundir a organização sugerida pelo template com uma regra fixa. Uma estrutura só é útil se for consistente, documentada e compreendida.",
+    "exercise": "Proponha pastas e responsabilidades para um aplicativo com duas telas e três componentes reutilizáveis. Justifique como evitaria dependências circulares."
+  },
+  "C00-0-3": {
+    "definition": "Pensamento computacional melhora a clareza de soluções, mas não elimina incerteza, julgamento humano nem os limites de dados, tempo e recursos.",
+    "deep": "Erros frequentes incluem especificação vaga, generalização apressada, abstração que descarta informações críticas, confusão entre correção e eficiência, testes insuficientes e suposição de que automatizar equivale a melhorar. Uma análise madura formula contraexemplos e revisa requisitos à luz das pessoas afetadas.",
+    "example": "Um sistema escolar decide a quem enviar avisos. Se usar apenas “alunos com Internet em casa”, excluirá famílias sem acesso; se usar contatos desatualizados, os avisos podem falhar. Antes de automatizar, a escola precisa confirmar os objetivos, escolher canais inclusivos e prever revisão humana.",
+    "pitfall": "Uma solução que funciona para dois exemplos não está provada correta para todos os casos. Feedback pedagógico é diferente de verificação formal.",
+    "exercise": "Audite a regra “atender sempre por ordem de chegada”. Escreva dois cenários em que ela funciona e dois em que necessita de exceções justificadas. Proponha uma versão com prioridade explícita e explique quem decide as regras.",
+    "code": "",
+    "questions": [
+      "Diferencie correção de eficiência com exemplo.",
+      "Construa um contraexemplo para abstração que ignore acessibilidade.",
+      "Explique como testar um laço que pode não terminar."
+    ],
+    "reading": "Fontes: Stanford Encyclopedia of Philosophy — Computability and Complexity (https://plato.stanford.edu/entries/computability/); ISTE — Computational Thinking (https://iste.org/computational-thinking/)."
+  },
+  "C00-1-1": {
+    "definition": "Raciocinar sobre uma solução é justificar por que seus passos atendem às regras do problema.",
+    "deep": "Uma justificativa técnica liga premissas, inferências e conclusão. É diferente de relatar que o programa funcionou uma vez. Para avaliar um algoritmo, examine as condições iniciais, o que cada passo preserva e as condições finais.",
+    "example": "Um aluno afirma que um procedimento para encontrar o maior valor está correto porque encontrou 9 em [2,9,4]. Outro observa que o maior valor precisa ser inicializado com o primeiro elemento para aceitar listas só de negativos.",
+    "pitfall": "Confundir confirmação por alguns exemplos com demonstração de correção geral.",
+    "exercise": "Atividade de aplicação: Justifique, com palavras suas, por que iniciar máximo com zero pode falhar. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "se lista estiver vazia: informar \"sem maior valor\"\nmaior <- lista[0]\npara cada valor restante:\n    se valor > maior: maior <- valor\nretornar maior",
+    "questions": [
+      "Identificar e explicar: raciocínio e justificativas.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-1-2": {
+    "definition": "Casos e contraexemplos permitem testar a extensão de uma afirmação sobre algoritmos.",
+    "deep": "Um caso exemplifica um comportamento; um contraexemplo refuta uma afirmação universal. Testes de fronteira, entradas vazias e dados inesperados são especialmente úteis para identificar premissas escondidas. Um contraexemplo só é válido quando respeita o domínio afirmado.",
+    "example": "Um algoritmo ordena dois valores com uma única comparação e alguém afirma que também ordena qualquer lista. Uma lista de três valores em ordem inversa serve para questionar a extrapolação.",
+    "pitfall": "Escolher como contraexemplo uma entrada proibida pelo próprio enunciado, sem distinguir falha de uso inválido.",
+    "exercise": "Atividade de aplicação: Crie um contraexemplo mínimo para o algoritmo que inicia máximo em zero. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "entradas <- [[], [5], [-3,-1], [2,2], [9,1,4]]\npara cada entrada:\n    verificar precondicao\n    executar\n    comparar saida com resultado esperado",
+    "questions": [
+      "Identificar e explicar: análise de casos e contraexemplos.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-1-3": {
+    "definition": "Pré-requisitos são conhecimentos e condições necessários para aplicar corretamente um modelo ou método.",
+    "deep": "Um mesmo algoritmo pode depender de operações matemáticas, compreensão de estruturas de dados e regras de negócio. Mapear pré-requisitos evita usar ferramentas sem saber interpretar seus resultados. Dependência conceitual não é o mesmo que pré-condição de execução.",
+    "example": "Uma equipe usa busca binária em uma lista de protocolos organizada pela data de chegada, embora a pesquisa seja por número do protocolo. O problema não está no laço, mas na hipótese de ordenação inadequada.",
+    "pitfall": "Confundir familiaridade com a sintaxe de uma técnica com domínio dos pressupostos que a tornam correta.",
+    "exercise": "Atividade de aplicação: Desenhe uma cadeia de quatro conhecimentos necessários para compreender um laço. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "se dados nao estiverem ordenados pela chave de busca:\n    selecionar outra estrategia\nsenao:\n    executar busca_binaria",
+    "questions": [
+      "Identificar e explicar: relação com pré-requisitos.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-2-0": {
+    "definition": "Uma técnica de resolução é um procedimento escolhido em função da estrutura e das restrições de um problema.",
+    "deep": "Técnicas incluem decomposição, refinamento passo a passo, simulação manual, tabelas de decisão e elaboração de testes. Não existe uma técnica melhor para todos os problemas: a escolha depende de dados, riscos, recursos e capacidade de verificar a solução.",
+    "example": "Uma cantina precisa decidir se libera pedidos: cadastro ativo, produto disponível e pagamento confirmado. Uma tabela de decisão torna explícito quando liberar ou recusar.",
+    "pitfall": "Transformar uma técnica útil em receita rígida sem examinar a natureza do problema.",
+    "exercise": "Atividade de aplicação: Refine a tarefa \"organizar matrícula\" em cinco passos verificáveis. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "se cadastro_ativo e disponivel e pagamento_confirmado:\n    liberar_pedido\nsenao:\n    registrar_motivo_da_recusa",
+    "questions": [
+      "Identificar e explicar: técnicas e procedimentos.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-2-1": {
+    "definition": "Documentação e fontes primárias permitem verificar a definição, a finalidade e as restrições de uma técnica.",
+    "deep": "Uma fonte primária é produzida pelo responsável pela especificação, pela ferramenta ou por quem apresenta o resultado original. Ler documentação não é copiar uma solução; é identificar termos, versão, condições de uso, exemplos e limites, confrontando-os com o problema concreto.",
+    "example": "A equipe encontra um tutorial prometendo que uma operação aceita números negativos. A especificação da operação define apenas inteiros não negativos. A solução deve respeitar o contrato documentado, não a promessa informal.",
+    "pitfall": "Confundir popularidade de um tutorial ou resposta pronta com evidência suficiente de comportamento especificado.",
+    "exercise": "Atividade de aplicação: Crie um roteiro de leitura de documentação com seis perguntas. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "pergunta <- \"quais entradas sao aceitas?\"\nconsultar secao oficial de parametros\nregistrar versao e restricoes\ncriar teste minimo permitido e teste invalido",
+    "questions": [
+      "Identificar e explicar: leitura de documentação e fontes primárias.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-2-2": {
+    "definition": "Exercícios graduais desenvolvem domínio ao aumentar progressivamente a exigência conceitual e a autonomia.",
+    "deep": "Uma sequência bem construída começa com identificação e aplicação direta, avança para explicação de decisões e chega a variações, contraexemplos e transferência. A dificuldade precisa vir do raciocínio, não de enunciados obscuros.",
+    "example": "Após aprender a identificar a entrada de uma receita, o estudante analisa um procedimento para agendar atendimentos, detecta uma regra ausente e cria um teste. O conceito é o mesmo, mas a demanda aumentou.",
+    "pitfall": "Contabilizar apenas acertos sem examinar justificativas, erros recorrentes ou transferência.",
+    "exercise": "Atividade de aplicação: Crie uma progressão de cinco níveis para o conceito de entrada e saída. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "para cada atividade na trilha:\n    tentar sem consultar resposta\n    justificar os passos\n    revisar erro identificado\n    tentar nova variacao",
+    "questions": [
+      "Identificar e explicar: exercícios graduais.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-2-3": {
+    "definition": "Diagnosticar erros é localizar a divergência entre resultado esperado, regras do procedimento e execução observada.",
+    "deep": "Erros podem nascer de especificação incompleta, hipótese falsa, operação incorreta, entrada não tratada ou implementação defeituosa. A depuração eficaz reproduz o problema, reduz o caso, observa estados e verifica a causa, em vez de apenas trocar instruções ao acaso.",
+    "example": "Um procedimento soma itens de um carrinho, mas esquece o último. A investigação encontra um laço que para antes do índice final. A correção é confirmada com listas de zero, um e vários itens.",
+    "pitfall": "Corrigir sintomas de forma aleatória sem reproduzir o erro ou testar regressões.",
+    "exercise": "Atividade de aplicação: Rastreie um laço que deveria contar até cinco, mas para em quatro. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "esperado <- 6\nobservado <- somar([1,2,3])\nse esperado != observado:\n    rastrear indice e acumulador\n    corrigir limite do laco\n    repetir testes",
+    "questions": [
+      "Identificar e explicar: diagnóstico de erros.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-3-0": {
+    "definition": "Um problema integrador reúne conceitos anteriores numa situação com objetivo, restrições e validação definidos.",
+    "deep": "Um projeto de pensamento computacional começa por delimitar o problema, observar usuários, mapear entradas e saídas, escolher representação, definir critérios e testar casos. A integração não exige software sofisticado: uma solução em papel pode ser suficiente para demonstrar o raciocínio.",
+    "example": "Projeto: criar um sistema manual de senhas para uma pequena unidade de atendimento. O procedimento recebe chegadas, registra prioridades justificadas, chama pessoas e lida com desistências.",
+    "pitfall": "Iniciar a implementação sem esclarecer as regras de prioridade, duplicidade e encerramento.",
+    "exercise": "Atividade de aplicação: Defina objetivo, atores, entradas, saídas e três limites do projeto de senhas. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "fila <- []\nao_chegar(pessoa): inserir_na_fila(pessoa)\nao_chamar(): se fila vazia, informar; senao, retirar_proximo",
+    "questions": [
+      "Identificar e explicar: problema integrador.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-3-1": {
+    "definition": "Implementar ou demonstrar uma solução é tornar seu procedimento executável ou simulável de forma observável.",
+    "deep": "A implementação pode ser pseudocódigo detalhado, planilha, cartões ou programa. O importante é que outra pessoa consiga executar os passos e comparar o resultado com a especificação. Uma demonstração não substitui validação geral.",
+    "example": "Para apresentar uma fila, o estudante usa cartões numerados e uma ficha de estado. Após cada chamada, risca a senha utilizada e registra a próxima. A sequência demonstra o procedimento sem computador.",
+    "pitfall": "Confundir demonstração bem-sucedida de um único cenário com comprovação de todos os requisitos.",
+    "exercise": "Atividade de aplicação: Implemente em pseudocódigo operações de inserir e chamar na fila. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "fila <- [101,102,103]\nchamar():\n    se tamanho(fila) = 0: informar \"fila vazia\"\n    senao: retornar remover_primeiro(fila)",
+    "questions": [
+      "Identificar e explicar: implementação ou demonstração conforme a disciplina.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-3-2": {
+    "definition": "Testes e documentação fornecem evidência rastreável de que uma solução atende aos requisitos conhecidos.",
+    "deep": "Um teste precisa de entrada, procedimento e resultado esperado. A documentação associa requisito, implementação e observação; inclui decisões, limitações e instruções para reproduzir. Testar não elimina a necessidade de justificar o modelo.",
+    "example": "Uma tabela de testes da fila inclui: inserir duas senhas; chamar uma; chamar quando vazia; tentar cancelar uma senha inexistente. Cada linha indica resultado esperado e observado.",
+    "pitfall": "Escrever \"testado e aprovado\" sem mostrar quais casos e regras foram verificados.",
+    "exercise": "Atividade de aplicação: Escreva quatro casos de teste para a fila com esperado e observado simulados. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "caso <- \"chamar com fila vazia\"\nesperado <- \"informar fila vazia\"\nobservado <- chamar([])\nregistrar(caso, esperado, observado, esperado=observado)",
+    "questions": [
+      "Identificar e explicar: testes e documentação.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-3-3": {
+    "definition": "Comparar alternativas exige critérios comuns, evidências e reconhecimento de compensações.",
+    "deep": "Soluções diferentes podem atender ao mesmo requisito com custos, riscos e clareza distintos. Compare-as usando uma tabela de critérios e cenários equivalentes. Evite declarar uma ferramenta superior sem explicar contexto e pressupostos.",
+    "example": "Uma unidade com dez atendimentos diários escolhe cartões pela simplicidade. Outra com mil atendimentos precisa de sistema digital. A regra fundamental de não repetir senhas continua válida nas duas.",
+    "pitfall": "Comparar alternativas apenas por novidade, aparência ou preferência pessoal, sem critérios de uso.",
+    "exercise": "Atividade de aplicação: Construa uma matriz de comparação entre cartões, planilha e aplicativo. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "criterios <- [precisao, custo, acessibilidade, manutencao]\npara cada alternativa:\n    avaliar mesmos cenarios e criterios\nescolher e registrar justificativa",
+    "questions": [
+      "Identificar e explicar: comparação de alternativas.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-4-0": {
+    "definition": "Uma prova teórica inédita investiga compreensão sem depender da repetição literal de exercícios vistos.",
+    "deep": "Preparar-se para uma avaliação envolve sintetizar conceitos, definir condições e justificar decisões em casos novos. Esta aula oferece prática formativa: não aplica uma prova oficial, não atribui nota nem declara domínio automaticamente.",
+    "example": "Em vez de repetir a fila do projeto, o aluno analisa a distribuição de senhas em um laboratório: há dois guichês e atendimentos prioritários. Deve justificar as regras antes de propor um algoritmo.",
+    "pitfall": "Interpretar o número de exercícios respondidos como aprovação oficial na disciplina.",
+    "exercise": "Atividade de aplicação: Explique a diferença entre exemplo correto e prova de correção. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "ler enunciado\nidentificar hipoteses e restricoes\nformular resposta\njustificar com caso concreto\nrevisar limites",
+    "questions": [
+      "Identificar e explicar: prova teórica inédita.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-4-1": {
+    "definition": "Explicar um algoritmo oralmente ou por escrito exige organizar hipóteses, passos e justificativas em linguagem compreensível.",
+    "deep": "Explicações técnicas devem esclarecer para quem se fala, definir os termos necessários, apresentar um exemplo, justificar cada decisão relevante e reconhecer exceções. Uma apresentação clara não substitui a verificação do conteúdo.",
+    "example": "Um estudante apresenta a regra de uma fila em dois minutos: explica a entrada de senhas, a chamada do primeiro, a saída e a fila vazia. Um colega tenta executar os passos e aponta uma ambiguidade.",
+    "pitfall": "Confundir fala confiante com explicação correta e suficientemente especificada.",
+    "exercise": "Atividade de aplicação: Escreva uma explicação da fila para alguém que nunca programou. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "roteiro <- [problema, entradas, regras, exemplo, limite, testes]\npara cada topico do roteiro:\n    explicar com palavras proprias",
+    "questions": [
+      "Identificar e explicar: explicação oral ou escrita.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-4-2": {
+    "definition": "Transferência é aplicar princípios compreendidos a uma situação nova, identificando diferenças relevantes.",
+    "deep": "Reutilizar um algoritmo não é copiar sua forma superficial. É identificar estrutura comum, adaptar entradas e restrições, justificar o que permanece válido e testar os novos casos.",
+    "example": "Uma solução de senhas é adaptada para uma fila de impressão. Diferentemente do atendimento presencial, um documento pode falhar ao imprimir e precisar voltar ao estado pendente.",
+    "pitfall": "Presumir que duas situações com nomes semelhantes possuem os mesmos contratos e exceções.",
+    "exercise": "Atividade de aplicação: Adapte o procedimento de senhas para uma fila de impressão. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "fila <- trabalhos_pendentes\npara cada trabalho:\n    tentar_imprimir\n    se falha: registrar e definir politica_de_retentativa",
+    "questions": [
+      "Identificar e explicar: transferência para novo problema.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "C00-4-3": {
+    "definition": "Revisão espaçada consiste em recuperar e reaplicar conhecimentos após intervalos, em vez de apenas reler respostas.",
+    "deep": "Uma revisão após sete e trinta dias pode revelar o que foi consolidado e o que precisa ser retomado. O objetivo é verificar recuperação independente, qualidade das justificativas e transferência. Esta aula apresenta um protocolo de estudo; não agenda lembretes nem altera aprovação oficial.",
+    "example": "No dia 7, o estudante explica estado e pré-condições num problema de reservas. No dia 30, adapta o mesmo raciocínio a uma fila de manutenção, registra falhas e cria nova tentativa.",
+    "pitfall": "Confundir reler o gabarito com recuperar o conhecimento de memória e demonstrar autonomia.",
+    "exercise": "Atividade de aplicação: Crie um protocolo pessoal de revisão no dia 7 e no dia 30. Registre entradas, regras e um teste que possa confirmar sua solução.",
+    "code": "no_dia_7: responder_sem_consulta; conferir; registrar_lacunas\nno_dia_30: resolver_caso_novo; justificar; revisar_erros",
+    "questions": [
+      "Identificar e explicar: revisão após 7 e 30 dias.",
+      "Aplicar o conceito a um problema concreto sem consultar a resposta.",
+      "Justificar a solução e apontar uma limitação ou contraexemplo."
+    ],
+    "reading": "Referências para estudo posterior: materiais de introdução a algoritmos, especificação de problemas e documentação técnica. As fontes específicas desta aula ainda requerem revisão editorial."
+  },
+  "M01-0-0": {
+    "definition": "A Internet é uma infraestrutura mundial que interliga redes de computadores por protocolos de comunicação. A World Wide Web (Web) é um dos serviços construídos sobre essa infraestrutura: um sistema de recursos identificados por URLs e acessados principalmente por HTTP e HTTPS. Internet e Web não são sinônimos.",
+    "deep": "Quando você abre uma página, participa de uma comunicação entre sistemas. Seu navegador é um cliente: solicita um recurso a um servidor, recebe uma resposta e interpreta os dados. A Internet fornece conectividade entre redes; a Web organiza o acesso a documentos e aplicações por endereços e protocolos. Nem todo serviço que usa a Internet é uma página Web: correio eletrônico, jogos em rede e chamadas de voz podem usar outros protocolos e sistemas. Também não se deve confundir navegador (aplicativo), mecanismo de busca (serviço de pesquisa), site (conjunto de recursos relacionados) e servidor (sistema que responde às requisições).",
+    "example": "Imagine digitar https://exemplo.com/guia no navegador. O endereço identifica um recurso. Para acessá-lo, o dispositivo precisa encontrar como alcançar o servidor, estabelecer a comunicação e enviar uma requisição HTTP sobre uma conexão protegida por TLS, no caso de HTTPS. O servidor responde; então o navegador processa o conteúdo recebido e constrói a apresentação da página. As etapas podem variar por cache, redirecionamentos, protocolos e configurações do navegador.",
+    "code": "GET /guia HTTP/1.1\nHost: exemplo.com\nAccept: text/html",
+    "pitfall": "Não confunda Internet com Web, domínio com URL completa, navegador com mecanismo de busca, ou endereço IP com nome de domínio. Não presuma que toda visita executa exatamente a mesma sequência: o navegador pode usar cache, conexões existentes e protocolos diferentes.",
+    "exercise": "Abra o DevTools do navegador e inspecione a aba Rede (Network) em uma página pública. Identifique, sem publicar informações pessoais: uma URL, um método HTTP, um código de status e o tipo do recurso. Descreva em seu caderno o que cada item significa.",
+    "questions": [
+      "Explique, com suas palavras, a diferença entre Internet e Web.",
+      "Dê dois exemplos de serviços que utilizam a Internet e não dependem de ser páginas Web.",
+      "Diferencie navegador, mecanismo de busca e servidor.",
+      "Descreva o que significa a expressão cliente-servidor sem confundir seus papéis."
+    ],
+    "reading": "MDN Web Docs: How does the Internet work?; How the Web works; What is a URL?; HTTP overview. Documentação de referência a ser conferida antes de publicação definitiva."
+  },
+  "M01-0-1": {
+    "definition": "A Internet e a World Wide Web surgiram em momentos e contextos diferentes. A Internet cresceu a partir de pesquisas sobre interconexão de redes; a Web foi proposta por Tim Berners-Lee, no CERN, em 1989, para facilitar o compartilhamento de informações por hipertexto sobre redes já existentes.",
+    "deep": "A trajetória não é obra de uma única pessoa nem um lançamento instantâneo. Redes de pesquisa, comutação de pacotes, protocolos interoperáveis, adoção de TCP/IP, universidades, organismos de padronização, provedores, navegadores e projetos abertos ajudaram a tornar os serviços acessíveis. A ARPANET iniciou operações no fim da década de 1960 e adotou TCP/IP em 1º de janeiro de 1983. A Web nasceu décadas depois e popularizou navegação por documentos com links. Memorizar datas é menos importante que entender qual problema cada inovação resolveu.",
+    "example": "Uma universidade na década de 1980 podia usar correio eletrônico e transferência de arquivos em redes conectadas, mesmo sem abrir páginas Web como fazemos hoje. No início dos anos 1990, a Web permitiu acessar documentos interligados usando URLs, HTTP, HTML, clientes e servidores. Hoje um serviço público pode combinar páginas HTML, APIs, vídeos e autenticação: é resultado de várias camadas de evolução, não de uma tecnologia isolada.",
+    "pitfall": "Não diga que a Internet foi inventada em 1989: esse marco se refere à proposta da Web. Evite afirmar que a ARPANET era a Internet mundial de hoje, ou que uma única pessoa “inventou a Internet”. Distinga invenção técnica, implantação experimental, padronização, abertura e popularização.",
+    "exercise": "Monte uma linha do tempo com ao menos seis marcos e, ao lado de cada um, escreva qual problema foi enfrentado: comunicação entre computadores, interoperabilidade, acesso por hipertexto, distribuição de softwares da Web ou navegação acessível. Consulte as duas referências primárias listadas. Depois explique por que Internet e Web têm histórias diferentes.",
+    "questions": [
+      "Diferenciar a história da Internet da história da Web.",
+      "Explicar a importância da interoperabilidade e dos padrões.",
+      "Situar ARPANET, TCP/IP, CERN e navegadores em uma sequência coerente.",
+      "Relacionar a evolução técnica a usos cotidianos sem confundir datas com causas."
+    ],
+    "reading": "Fontes: Internet Society — A Brief History of the Internet (https://www.internetsociety.org/internet/history-internet/brief-history-internet/); CERN — The Birth of the Web (https://home.cern/science/computing/the-birth-of-the-web). Material histórico de referência, consultar as fontes para detalhes."
+  },
+  "M01-0-2": {
+    "definition": "Uma navegação Web combina diferentes componentes: dispositivo cliente, redes, endereçamento IP, resolução de nomes, transporte, segurança da conexão, protocolo HTTP e processamento no navegador. Cada componente resolve um problema específico; compreender essas responsabilidades é a base para diagnosticar falhas e desenvolver aplicações.",
+    "deep": "Um domínio ajuda a nomear um destino, mas os dados precisam chegar a um endereço de rede. O DNS pode resolver o nome para registros adequados; o navegador escolhe ou reutiliza uma conexão e, em HTTPS, utiliza mecanismos criptográficos como TLS (a forma exata depende do protocolo de transporte). Uma solicitação HTTP identifica um recurso e comunica intenção e metadados. O servidor responde com status, cabeçalhos e eventualmente corpo. O navegador interpreta conteúdo, aplica CSS e pode executar JavaScript. Cache, proxies e múltiplos servidores tornam o caminho real mais complexo que um desenho único.",
+    "example": "Ao abrir https://exemplo.com/artigos?categoria=web, o navegador reconhece esquema, host, caminho e consulta. Pode obter informações de DNS, estabelecer a conexão necessária e enviar uma requisição HTTP. A resposta talvez inclua HTML; o próprio documento pode referenciar CSS, imagens e scripts que exigirão outras requisições. Na aba Network, cada recurso é uma evidência concreta dessas interações.",
+    "pitfall": "DNS não “baixa o site”, IP não identifica necessariamente uma máquina física única e HTTPS não garante que o conteúdo seja verdadeiro ou seguro em todos os sentidos. Um status HTTP 200 não significa que toda a interface funciona; uma requisição pode ser atendida por cache ou por serviços intermediários.",
+    "exercise": "Use o navegador em uma página pública e abra DevTools > Network. Recarregue e encontre o recurso do documento principal. Anote esquema, host, caminho, método, status, tipo de conteúdo e pelo menos dois recursos adicionais. Em seguida, desenhe o fluxo cliente → rede → servidor → resposta → renderização. Não copie cookies, tokens ou dados privados.",
+    "questions": [
+      "Identificar papéis de IP, DNS, transporte, TLS, HTTP e navegador.",
+      "Decompor uma URL e descrever uma requisição com sua resposta.",
+      "Explicar por que HTML, CSS, imagens e JavaScript podem carregar separadamente.",
+      "Usar evidências observadas no DevTools sem expor segredos."
+    ],
+    "reading": "Referências: MDN — How the Web works (https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works); MDN — Overview of HTTP (https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview); MDN — What is a URL? (https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL)."
+  },
+  "M01-0-3": {
+    "definition": "Diagnosticar a Web exige distinguir sintomas de causas. Falhas podem surgir no dispositivo, no DNS, na conectividade, no transporte, no TLS, no servidor, no HTTP, em arquivos de interface ou na execução de JavaScript. Um bom diagnóstico reúne evidências antes de concluir qual camada está falhando.",
+    "deep": "Mensagens e códigos precisam ser interpretados com precisão. Um 404 indica que um recurso não foi encontrado para determinada requisição; 500 sugere um problema no processamento do servidor; falha de resolução de nomes acontece antes da requisição HTTP típica; problemas de certificado envolvem segurança de conexão. Ao mesmo tempo, respostas 200 podem trazer conteúdo incorreto, páginas parciais podem funcionar e caches podem esconder ou reproduzir falhas. Ferramentas como a aba Network, Console e inspeção da URL ajudam a localizar a etapa problemática sem revelar segredos nem alterar configurações perigosas.",
+    "example": "Uma pessoa diz: “O Wi-Fi está com defeito porque o CSS não carregou”. Hipóteses alternativas: caminho do arquivo errado, recurso retornando 404, política de segurança impedindo a carga, servidor de assets indisponível ou conteúdo antigo em cache. O diagnóstico compara a requisição do documento, a requisição CSS, seus códigos/status e mensagens do Console antes de agir.",
+    "pitfall": "Não desative a validação de certificados para “resolver” um erro de HTTPS. Não cole tokens, cookies nem capturas do painel de rede contendo dados pessoais. Evite classificar todo código 4xx como problema de Internet ou todo 5xx como defeito do navegador. Também não confunda sucesso da requisição com correção do comportamento da aplicação.",
+    "exercise": "Investigue três cenários sem executar mudanças destrutivas: (1) uma URL de recurso pública digitada incorretamente; (2) uma página pública com arquivo CSS e imagem; (3) uma requisição que seu navegador tenha atendido por cache, se existir. Para cada caso, anote sintoma, evidência observada, duas hipóteses e próximo teste seguro. Use somente páginas públicas e o DevTools; não altere certificados, DNS do sistema nem políticas de segurança.",
+    "questions": [
+      "Separar diagnóstico de suposição e classificar falhas por camada.",
+      "Interpretar status HTTP 2xx, 3xx, 4xx e 5xx em contexto.",
+      "Diferenciar problemas de DNS, TLS, servidor e front-end.",
+      "Propor testes seguros e comunicar evidências sem expor dados privados."
+    ],
+    "reading": "Referências: MDN — HTTP response status codes (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status); MDN — HTTP overview (https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview); MDN — What is a URL? (https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL)."
+  },
+  "M01-1-0": {
+    "definition": "A comunicação Web é compreendida por modelos: o navegador atua frequentemente como cliente HTTP e um serviço remoto responde como servidor. O modelo explica responsabilidades, mas não descreve toda a complexidade de redes, caches, proxies, CDNs e aplicações distribuídas.",
+    "deep": "Uma página não viaja como um objeto mágico de um computador a outro. O aplicativo produz solicitações, o sistema operacional e a rede transportam dados, e serviços na outra ponta processam e retornam respostas. O modelo TCP/IP organiza funções em camadas conceituais: aplicação (por exemplo HTTP e DNS), transporte (TCP ou UDP, incluindo uso de QUIC sobre UDP), Internet (IP) e acesso à rede. A arquitetura real inclui múltiplos servidores, intermediários e conexões. Saber o modelo é útil quando ele permite formular hipóteses verificáveis.",
+    "example": "Um aluno abre https://exemplo.test/aula. O navegador identifica um nome de host, obtém informações para alcançar o serviço, estabelece comunicação protegida quando apropriado, envia uma requisição e recebe uma resposta que pode conter HTML. Depois solicita folhas CSS, scripts e imagens. O exemplo é conceitual: nem sempre existe uma consulta DNS nova, uma única conexão ou um servidor físico dedicado.",
+    "pitfall": "Não confunda cliente com pessoa e servidor com equipamento necessariamente único. Um navegador é software cliente; um servidor pode ser um processo, serviço ou papel de um sistema. HTTP não é IP; TLS não substitui HTTP. Nem toda requisição percorre exatamente a mesma sequência de passos.",
+    "exercise": "Desenhe um esquema contendo navegador, resolução de nomes, rede, serviço HTTP, resposta e recursos adicionais. Em cada seta, anote o que está sendo trocado e marque quais elementos são papéis lógicos em vez de máquinas físicas. Use o DevTools Network para comparar o esquema a uma navegação real, sem expor cookies ou credenciais.",
+    "questions": [
+      "Distinguir os papéis de cliente e servidor sem confundi-los com pessoas ou computadores físicos.",
+      "Explicar por que se utilizam modelos em camadas e onde eles deixam detalhes de fora.",
+      "Relacionar DNS, IP, transporte, TLS e HTTP ao seu papel na comunicação.",
+      "Descrever uma requisição e uma resposta com ressalvas sobre caches e intermediários."
+    ],
+    "reading": "MDN — Visão geral do HTTP: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Overview ; Cloudflare Learning Center — What is a CDN?: https://www.cloudflare.com/learning/cdn/what-is-a-cdn/ ; RFC 9110 — HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110"
+  },
+  "M01-1-1": {
+    "definition": "Raciocinar sobre o carregamento de uma página significa separar o que o navegador precisa descobrir, o que a rede transporta e o que o servidor efetivamente responde. A ordem depende do estado do navegador, de caches, do protocolo usado e de como a aplicação é construída.",
+    "deep": "Uma URL pode conter esquema, host, porta, caminho, consulta e fragmento. O fragmento é interpretado no cliente e não integra o alvo HTTP enviado como parte da URL de requisição. Em acessos comuns, o navegador identifica o destino, utiliza resolução de nomes quando necessária, estabelece transporte e proteção apropriados, transmite requisições e processa respostas. DNS não baixa o HTML; HTTP não resolve necessariamente nomes; e status HTTP só existem quando houve uma resposta HTTP. Aprender a justificar exige distinguir hipótese, mecanismo e evidência.",
+    "example": "URL de estudo: https://www.exemplo.test/catalogo?area=web#topo. Esquema: https; host: www.exemplo.test; caminho: /catalogo; consulta: area=web; fragmento: topo. O host pode ser resolvido por DNS, e o cliente envia uma requisição HTTP para o recurso /catalogo?area=web; o fragmento #topo serve à navegação do documento e não integra o request-target típico.",
+    "pitfall": "Não apresente sequência rígida como fato observável: resolução DNS, conexão TCP e nova negociação TLS podem não acontecer em toda navegação. Reutilização de conexões, HTTP/3, cache, pré-conexões e Service Workers alteram o fluxo. Uma resposta 404 demonstra que houve resposta HTTP, não que o DNS necessariamente falhou.",
+    "exercise": "Abra o DevTools Network em uma página pública de teste e registre três requisições sem copiar cookies. Para uma delas, identifique esquema, host, caminho, método, status e tipo de recurso, quando as ferramentas exibirem essas informações. Escreva o que você observou e o que apenas inferiu. Depois formule uma hipótese sobre cache e um teste seguro para verificá-la.",
+    "questions": [
+      "Analisar os componentes de uma URL sem confundir consulta e fragmento.",
+      "Explicar como DNS, transporte, TLS e HTTP cooperam, com exceções.",
+      "Distinguir falhas que ocorrem antes da resposta HTTP de respostas com erro HTTP.",
+      "Praticar análise de evidências no painel Network do navegador."
+    ],
+    "reading": "WHATWG URL Standard: https://url.spec.whatwg.org/ ; MDN — Visão geral do HTTP: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Overview ; RFC 9110 HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110"
+  },
+  "M01-1-2": {
+    "definition": "Um bom diagnóstico Web separa sintomas de causas e classifica as falhas por etapa: nome de host, conectividade, negociação de segurança, resposta HTTP, carregamento de recursos e execução da aplicação. Contraexemplos ajudam a testar afirmações gerais antes de concluir.",
+    "deep": "Uma página em branco pode ser consequência de várias causas. A conexão pode não ser estabelecida, a API pode responder 500, um arquivo pode retornar 404, um script pode lançar exceção ou um CSS pode esconder o conteúdo. O sintoma isolado não determina a causa. Investigação sólida utiliza evidência observável, compara hipóteses alternativas, reproduz cenários controlados e registra limitações. Status 200 significa resposta bem-sucedida no protocolo HTTP, não execução perfeita do código do cliente.",
+    "example": "Cenário A: Network registra GET /styles.css → 404, HTML → 200. Hipótese forte: CSS não foi encontrado nessa URL; investigar caminho e publicação. Cenário B: HTML e CSS → 200, Console mostra TypeError em JavaScript. Hipótese forte: problema de execução no cliente. Cenário C: tentativa HTTPS falha por certificado inválido antes de exibir conteúdo: não classificar o ocorrido como status HTTP 500.",
+    "pitfall": "Não confunda os rótulos \"erro do cliente\" (classe 4xx) e \"erro do servidor\" (classe 5xx) com certeza de culpa do programador ou do usuário. Códigos são classificações do protocolo, não perícia completa. Evite publicar capturas do Network que contenham tokens, cookies ou dados pessoais.",
+    "exercise": "Construa uma matriz com cinco sintomas: site não resolve, certificado inválido, CSS 404, API 500, script TypeError. Para cada um, escreva ao menos duas hipóteses, o primeiro painel/ferramenta a consultar, um teste seguro e um critério para abandonar a hipótese. Não compartilhe informações de login ou sessão.",
+    "questions": [
+      "Classificar falhas de resolução de nomes, transporte, TLS, HTTP e JavaScript.",
+      "Distinguir hipótese, observação, previsão e teste controlado.",
+      "Construir contraexemplos para afirmações absolutas sobre códigos HTTP.",
+      "Praticar diagnóstico com cuidado de privacidade e segurança."
+    ],
+    "reading": "MDN — Códigos de status HTTP: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Status ; RFC 9110 HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110 ; Chrome DevTools Network: https://developer.chrome.com/docs/devtools/network/"
+  },
+  "M01-1-3": {
+    "definition": "Compreender a Web exige conectar modelos em camadas a conceitos anteriores: o que é um programa, a diferença entre dado e representação, endereçamento, cliente-servidor e critérios para reconhecer uma evidência. Pré-requisitos não são uma lista decorativa: cada um ajuda a explicar uma etapa observável.",
+    "deep": "Um modelo explica apenas um recorte da realidade. A URL identifica um recurso; DNS pode auxiliar a encontrar endereços para o host; IP permite encaminhamento; protocolos de transporte organizam a comunicação entre processos; TLS protege conexões quando aplicável; HTTP define a semântica de requisição e resposta; o navegador interpreta HTML e pode solicitar novos recursos. Essas responsabilidades não ocorrem sempre em uma ordem fixa: caches, reutilização de conexões, Service Workers, HTTP/3 e intermediários alteram o fluxo. Aprender consiste em declarar o que se sabe, o que se supõe e o que seria necessário observar.",
+    "example": "Situação A: o navegador encontra um host mas recebe HTTP 404 para /aula. Situação B: o navegador informa que não conseguiu resolver o host. Em A há evidência de resposta HTTP; em B não é correto inventar um status HTTP. O mesmo usuário pode perceber ambos como “site não abriu”, mas os modelos apontam hipóteses e testes diferentes.",
+    "pitfall": "Não trate modelos de camadas como um roteiro obrigatório de eventos em cada acesso. Não confunda endereço IP com URL, nome de domínio com DNS, código HTTP com erro de rede, ou HTTPS com garantia de honestidade do conteúdo. Não conclua causas a partir de apenas um sintoma.",
+    "exercise": "Construa um mapa de dependências: navegador → URL/host → resolução de nomes (se necessária) → comunicação pela rede → requisição/resposta HTTP → interpretação do conteúdo. Para cada seta, escreva uma afirmação que poderia ser verificada e uma situação na qual o caminho fosse diferente. Depois descreva como distinguir uma falha DNS de uma resposta HTTP 404 sem expor informações pessoais.",
+    "questions": [
+      "Relacionar cada camada à pergunta que ela ajuda a responder.",
+      "Distinguir eventos observados de hipóteses sobre o carregamento.",
+      "Explicar por que uma sequência de navegação admite exceções.",
+      "Formular testes que diferenciem falha de rede e resposta HTTP."
+    ],
+    "reading": "RFC 9110 — HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110 ; MDN — Como a Web funciona: https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works ; MDN — HTTP overview: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+  },
+  "M01-2-0": {
+    "definition": "Diagnosticar uma aplicação Web é investigar sintomas com um método reproduzível. Ferramentas como DevTools, painel Network, Console e inspeção do documento fornecem evidências diferentes; usá-las corretamente requer formular hipóteses e evitar conclusões a partir de um único sinal.",
+    "deep": "Um diagnóstico começa por reproduzir um problema e delimitar seu escopo: qual URL, qual ação, qual navegador, em que momento, com qual mensagem? Depois observam-se requisições, resposta HTTP, tipo de recurso, erros de JavaScript, cache e elementos do DOM. A sequência científica é observação → hipótese → previsão → teste controlado → conclusão provisória. Respostas privadas e cabeçalhos de autenticação não devem ser copiados para relatórios públicos. Um teste pode descartar hipóteses, mas nem sempre revela a causa definitiva.",
+    "example": "Uma página aparece sem estilos. No Network, o documento retorna 200 e a folha /assets/app.css retorna 404. Hipótese: caminho incorreto ou recurso não publicado; teste: conferir a URL gerada e os arquivos do build. Se o CSS retorna 200, a hipótese precisa mudar: conteúdo errado, especificidade ou seletor inadequado são possibilidades.",
+    "pitfall": "Não confunda “status 200” com aplicação saudável, nem “erro no Console” com prova de falha da rede. Não desabilite mecanismos de segurança ou compartilhe HAR sem sanitização. Um resultado de cache pode não reproduzir uma requisição de rede externa.",
+    "exercise": "Abra uma página pública de teste e use DevTools > Network. Registre apenas método, domínio público, tipo de recurso e status de três requisições; não publique cookies, tokens, IDs de sessão ou corpos privados. Formule duas hipóteses para uma falha simulada de CSS 404 e escreva um teste que as diferencie.",
+    "questions": [
+      "Usar ferramentas de observação sem confundir painel e responsabilidade.",
+      "Ler uma requisição HTTP e seus limites.",
+      "Registrar um experimento reproduzível e ético.",
+      "Aplicar o método de diagnóstico a problemas comuns."
+    ],
+    "reading": "Chrome DevTools — Network: https://developer.chrome.com/docs/devtools/network/ ; Firefox Developer Tools — Network Monitor: https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/ ; MDN — HTTP response status codes: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+  },
+  "M01-2-1": {
+    "definition": "Documentação técnica é uma fonte de especificações, contratos e exemplos que precisa ser lida criticamente. A Web reúne padrões produzidos por organismos distintos, documentação de navegadores, guias educativos e referências comunitárias. Saber escolher a fonte certa evita confundir regra normativa com exemplo ilustrativo.",
+    "deep": "Para investigar HTML, HTTP ou URLs, identifique o conceito e a autoridade correspondente. RFCs descrevem aspectos de protocolos da Internet, enquanto especificações de HTML são mantidas no WHATWG; a MDN oferece explicações pedagógicas e compatibilidade. Um texto pode ser informativo, normativo, histórico ou específico de produto. Antes de aplicar uma recomendação, verifique data ou versão, contexto, suporte dos navegadores, dependências e notas de segurança. A habilidade central é transformar trechos de documentação em hipóteses testáveis e explicar o que a fonte realmente afirma.",
+    "example": "Uma pessoa encontra um tutorial antigo afirmando “todas as requisições HTTP usam TCP”. Em vez de repetir a frase, consulta a documentação atual de HTTP/3 e sua relação com QUIC. Conclusão: a regra era generalização incorreta; HTTP/3 utiliza QUIC sobre UDP. Outro exemplo: uma especificação de HTML define conformidade do documento, enquanto um artigo de introdução mostra um uso típico sem listar todos os requisitos.",
+    "pitfall": "Não use um blog aleatório como prova normativa. Não trate uma demonstração particular como garantia de suporte universal. Citar um link sem entender o trecho não demonstra domínio; e referências técnicas podem sofrer atualizações.",
+    "exercise": "Escolha dois conceitos entre URL, resposta HTTP e elemento HTML. Encontre uma fonte primária apropriada (RFC ou especificação WHATWG) e uma explicação didática confiável (como MDN). Registre título, URL, seção, data de consulta e uma afirmação sustentada por cada uma. Identifique um limite ou ressalva e escreva como testaria o comportamento em navegador.",
+    "questions": [
+      "Distinguir fonte normativa, referência e tutorial.",
+      "Localizar seções de especificações e interpretar ressalvas.",
+      "Comparar documentação com exemplos observados.",
+      "Citar fontes com contexto e verificar alegações técnicas."
+    ],
+    "reading": "WHATWG — HTML Living Standard: https://html.spec.whatwg.org/ ; RFC 9110 — HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110 ; MDN Web Docs: https://developer.mozilla.org/ ; WHATWG — URL Standard: https://url.spec.whatwg.org/"
+  },
+  "M01-2-2": {
+    "definition": "Exercícios graduais permitem reconstruir, com evidência, o que acontece quando o navegador solicita recursos. Nesta aula, você aprende a observar requisições sem confundir o que a ferramenta registra com o que você imagina ter acontecido.",
+    "deep": "O painel Network reúne informações de várias solicitações e pode conter requisições servidas pelo cache, respostas de APIs, recursos de terceiros e carregamentos iniciados por JavaScript. O método científico aplicado à depuração exige definir uma pergunta, coletar evidência mínima, levantar hipóteses concorrentes e repetir o experimento sob condições declaradas. Status HTTP, duração, tamanho e iniciador descrevem aspectos diferentes do evento; nenhum deles, isoladamente, prova a causa de uma falha.",
+    "example": "Exemplo hipotético: documento /inicio recebe HTTP 200, /estilos.css recebe 404 e /dados retorna 200 com JSON vazio. O documento principal pode abrir, a aparência pode ficar incorreta e a interface pode exibir uma lista vazia. O diagnóstico depende de investigar três recursos distintos, não de dizer apenas “o site caiu”.",
+    "pitfall": "Não divulgue capturas com cookies, cabeçalhos Authorization, tokens, dados pessoais ou URLs com credenciais. Não interprete a ordem visual de linhas como prova de dependência causal; requisições podem ocorrer paralelamente. Recarregar pode usar cache, conexão reutilizada ou Service Worker.",
+    "exercise": "Em uma página pública de teste ou projeto local, abra DevTools > Network, ative Preserve log somente quando necessário, recarregue e escolha uma solicitação de documento, uma de CSS ou imagem e uma de API se houver. Registre método, URL sem dados sensíveis, status/ausência de resposta, tipo e iniciador. Formule uma hipótese e diga como tentaria refutá-la. Não compartilhe arquivos HAR completos sem sanitização.",
+    "questions": [
+      "Separar requisição de recurso e navegação",
+      "Interpretar campos básicos do Network",
+      "Identificar limites de evidências de status e tempo",
+      "Construir uma hipótese testável em situações novas"
+    ],
+    "reading": "Chrome DevTools Network: https://developer.chrome.com/docs/devtools/network/reference/ ; RFC 9110 HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110.html ; MDN HTTP overview: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+  },
+  "M01-2-3": {
+    "definition": "Diagnosticar erros na Web é delimitar onde uma falha se manifesta, distinguir sintoma de causa e escolher testes que possam desconfirmar hipóteses. O navegador oferece pistas, mas nenhuma tela de erro substitui análise de evidências.",
+    "deep": "Uma falha pode ocorrer na resolução de nomes, na conexão, na validação TLS, no protocolo HTTP, na aplicação do servidor ou na execução de código cliente. Alguns sintomas parecem iguais para o usuário. Um roteiro robusto começa perguntando se houve resposta HTTP, depois identifica o recurso e os efeitos no DOM, Console e Network. Reproduzir o problema, alterar uma variável por vez e documentar resultados são competências centrais para trabalho profissional.",
+    "example": "Cenário hipotético: /login recebe 401 com desafio de autenticação, enquanto /admin recebe 403 após sessão válida. O primeiro contexto sinaliza necessidade de autenticação; o segundo pode significar recusa de acesso. Um erro de certificado é de natureza diferente: ocorre na verificação da conexão segura, não é um status 401 ou 403.",
+    "pitfall": "Nunca aconselhe desativar segurança do navegador, ignorar certificados ou compartilhar tokens para “corrigir” um erro. Um 500 não revela automaticamente o arquivo com defeito; um 404 não demonstra ausência global do servidor. Não desabilite cache ou extensões sem registrar isso como alteração experimental.",
+    "exercise": "Monte uma matriz com quatro sintomas: host não resolvido, erro de certificado, CSS 404 e API 500. Para cada um, registre camada provável, evidência necessária, hipótese alternativa e um teste seguro. Em seu projeto local, reproduza 404 por uma URL inexistente e descreva exatamente o que aparece no Network sem expor dados de autenticação.",
+    "questions": [
+      "Distinguir sintomas por camada",
+      "Separar resposta HTTP de erro de transporte",
+      "Escolher testes seguros e reproduzíveis",
+      "Documentar limitações e próximos passos"
+    ],
+    "reading": "RFC 9110: https://www.rfc-editor.org/rfc/rfc9110.html ; Chrome DevTools Network: https://developer.chrome.com/docs/devtools/network/reference/ ; MDN HTTP response status: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+  },
+  "M01-3-0": {
+    "definition": "Um projeto integrador reúne conceitos, método e comunicação técnica. Você irá estudar o carregamento de uma aplicação Web, registrar evidências e elaborar um relatório que outra pessoa possa reproduzir. O foco é demonstrar raciocínio, não acumular capturas de tela.",
+    "deep": "O trabalho conecta endereço e URL, cliente/servidor, requisições e respostas, cache, segurança, renderização e ferramentas de desenvolvedor. Defina antes o objetivo e o escopo: uma página própria ou pública autorizada, sem ações invasivas. Produza uma linha do tempo conceitual, identifique pelo menos três recursos e proponha testes para duas hipóteses distintas. O relatório deve destacar dados observados, inferências e incertezas. Não interprete um único status ou uma execução como diagnóstico completo.",
+    "example": "Projeto-exemplo: uma página local possui documento HTML, CSS e script. O HTML retorna 200; o CSS não carrega e o Console indica um seletor inválido em JavaScript. Duas falhas podem coexistir. A análise deve separar o problema de recurso do problema de execução, propor testes independentes e recomendar ações reversíveis sem inventar evidências.",
+    "pitfall": "Não faça tráfego artificial volumoso, varreduras, exploração de autenticação ou testes invasivos em sites de terceiros. Não exporte HARs completos nem credenciais. Um caso fictício precisa estar claramente rotulado como simulação; um print não substitui explicação causal.",
+    "exercise": "Escolha uma aplicação própria ou página de demonstração permitida. Documente ambiente e escopo, observe documento + CSS + imagem/API (quando disponíveis), trace a cadeia URL → requisições → respostas → renderização, formule duas hipóteses, planeje testes e entregue relatório com conclusões provisórias e próximos passos. Inclua um quadro explícito do que você ainda não consegue afirmar.",
+    "questions": [
+      "Conectar fundamentos estudados",
+      "Planejar inspeção segura com DevTools",
+      "Construir relatório técnico verificável",
+      "Defender conclusões sem exagerar evidências"
+    ],
+    "reading": "Chrome DevTools: https://developer.chrome.com/docs/devtools/network/reference/ ; RFC 9110: https://www.rfc-editor.org/rfc/rfc9110.html ; MDN How the Web works: https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+  },
+  "M01-3-1": {
+    "definition": "Implementar uma demonstração Web pequena é uma maneira de transformar conceitos de Internet, HTTP e navegador em evidências. Nesta aula você monta uma página estática local, documenta os recursos solicitados e distingue comportamento do navegador, do servidor e do código HTML.",
+    "deep": "Uma demonstração mínima, com HTML, CSS e uma imagem local, permite observar a cadeia de solicitações e diagnosticar problemas sem depender de serviço externo. O HTML descreve a estrutura, CSS controla apresentação e uma imagem é um recurso separado; a rede pode servir cada um de forma independente. Um servidor HTTP local entrega recursos com cabeçalhos e códigos de resposta. Abrir um arquivo via file:// é útil para conferir marcação, mas não reproduz necessariamente as condições de uma aplicação servida por HTTP. O projeto deve ser reproduzível, reversível e isento de credenciais.",
+    "example": "Projeto de referência: uma pasta contendo index.html, estilos.css e figura.svg. Em vez de assumir que “carregou tudo” ao ver a página, observe no painel Network quais recursos foram solicitados, o status de cada resposta e se o CSS foi aplicado. Um CSS ausente pode deixar o texto legível enquanto altera o aspecto visual.",
+    "pitfall": "Não confunda um servidor HTTP local de desenvolvimento com um serviço pronto para produção. Não publique o diretório de trabalho nem permita que terceiros acessem dados pessoais. Um resultado visual correto não prova que o documento seja semanticamente adequado, acessível ou seguro.",
+    "exercise": "Crie numa pasta isolada um index.html com título, um link para estilos.css e uma figura SVG simples. Se tiver Python disponível, sirva somente essa pasta com `python3 -m http.server 8000 --bind 127.0.0.1`; abra http://127.0.0.1:8000/ no navegador. Observe Document e Stylesheet no Network. Registre os resultados, pare o servidor com Ctrl+C e explique o que mudaria se o CSS fosse removido.",
+    "questions": [
+      "Distinguir página, recurso e servidor local",
+      "Construir um experimento pequeno e reproduzível",
+      "Observar efeitos de um recurso indisponível",
+      "Justificar resultados com evidências"
+    ],
+    "reading": "MDN: https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website ; Python http.server: https://docs.python.org/3/library/http.server.html ; MDN HTTP overview: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+  },
+  "M01-3-2": {
+    "definition": "Testar uma aplicação Web significa comparar comportamentos observados com critérios definidos antecipadamente. Documentar significa registrar ambiente, passos, resultados e limites para que outra pessoa possa conferir a conclusão.",
+    "deep": "Testes de uma página simples podem ser classificados em funcionais, técnicos, de acessibilidade e de desempenho inicial. Nenhuma dessas categorias substitui as outras: status 200 não comprova legibilidade; visual correto não comprova acessibilidade; uma execução rápida não comprova desempenho consistente. Uma matriz de testes com requisito, procedimento, esperado, observado e resultado evita frases vagas como “funcionou”. Erros devem ser reproduzíveis, registrando versões, condições de cache e arquivos pertinentes, sem compartilhar segredos.",
+    "example": "Caso hipotético: o título e o parágrafo aparecem; o CSS retorna 404; um link aponta a um caminho inexistente. Um relatório separa teste da renderização do texto, teste do recurso CSS e teste do link. Classificar a página inteira como “aprovada” esconderia dois defeitos observáveis.",
+    "pitfall": "Não use nota ou aprovação automática do estudante com base no preenchimento de uma checklist. Acessibilidade não se reduz a uma pontuação de ferramenta; requer também avaliação da experiência. Teste em ambiente autorizado e não publique logs com dados privados.",
+    "exercise": "Monte uma matriz com pelo menos seis verificações de seu laboratório local: carregamento HTML, folha CSS, imagem/alt, navegação por teclado quando aplicável, zoom e um caminho incorreto controlado. Para cada item registre esperado, observado, evidência e conclusão; execute os testes, identifique uma hipótese alternativa e escreva um relatório de uma página.",
+    "questions": [
+      "Definir critérios de aceitação antes da execução",
+      "Registrar testes reproduzíveis",
+      "Distinguir resultado observado de interpretação",
+      "Construir documentação técnica sem dados sensíveis"
+    ],
+    "reading": "MDN Learn testing: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing ; W3C WAI Easy Checks: https://www.w3.org/WAI/test-evaluate/preliminary/ ; Chrome DevTools Network: https://developer.chrome.com/docs/devtools/network/reference/"
+  },
+  "M01-3-3": {
+    "definition": "Escolher uma alternativa técnica é uma decisão baseada em requisitos e restrições, não uma competição para declarar uma tecnologia universalmente superior. Nesta aula você compara opções para servir páginas, carregar recursos e organizar responsabilidades.",
+    "deep": "Uma aplicação pode ser predominantemente estática ou depender de processamento no servidor; pode utilizar cache em várias camadas ou exigir dados atualizados; pode concentrar a lógica num único serviço ou distribuir partes. Os trade-offs incluem complexidade, custo, desempenho, manutenção, segurança e facilidade de testes. O estudante deve explicitar contexto, critérios de escolha e evidências, evitando frases absolutas. Protocolos, navegador, CDN e hospedagem cumprem papéis distintos; comparar alternativas exige manter a mesma finalidade e identificar os limites de cada opção.",
+    "example": "Cenário fictício: um site de documentação com páginas públicas, raramente alteradas e sem login pode ser servido estaticamente com cache apropriado. Um painel de dados privados precisa de autenticação e decisões de autorização no servidor. Isso não torna um modelo sempre “melhor”: necessidades diferentes favorecem arquiteturas diferentes.",
+    "pitfall": "Não assuma que CDN é sinônimo de segurança, que HTTPS garante ausência de vulnerabilidades ou que renderização no servidor dispensa JavaScript em todos os casos. Evite comparar medição de um ambiente com sensação subjetiva de velocidade em outro. Documente explicitamente hipóteses e limitações.",
+    "exercise": "Escolha dois cenários fictícios: site público de documentação e painel privado de estudos. Construa tabela de requisitos e compare publicação estática e aplicação com backend usando segurança, atualização, custo operacional, acessibilidade e facilidade de diagnóstico. Defenda uma escolha por cenário e identifique uma condição que faria você mudar a decisão.",
+    "questions": [
+      "Construir critérios objetivos de comparação",
+      "Distinguir site estático e conteúdo dinâmico",
+      "Analisar cache, hospedagem e dados privados",
+      "Defender decisões com trade-offs e limites"
+    ],
+    "reading": "MDN Static vs dynamic website: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview ; MDN Caching: https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching ; OWASP Authorization Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+  },
+  "M01-4-0": {
+    "definition": "Nesta avaliação teórica você deverá integrar fundamentos de Internet, Web, comunicação cliente-servidor, DNS, HTTP e diagnóstico. O objetivo não é memorizar siglas, mas explicar relações causais, identificar limites de evidências e justificar conclusões.",
+    "deep": "Resolva as questões sem consultar o gabarito; registre hipóteses e indique quando um dado não permite conclusão. Diferencie infraestrutura de rede, protocolos de aplicação e conteúdo Web. Um status HTTP descreve uma resposta recebida, não prova que o usuário viu uma interface correta nem que a aplicação é segura. Uma resposta discursiva precisa ser avaliada pelo argumento, não pelo tamanho do texto.",
+    "example": "Um navegador exibe texto sem estilos. Network mostra documento 200 e stylesheet 404. A hipótese prioritária é que o documento chegou, mas o recurso CSS não foi encontrado. Não é válido concluir que DNS falhou ou que a Internet caiu apenas com esse registro.",
+    "pitfall": "Não consulte os gabaritos antes de tentar. A aba Avaliação do Atlas ainda não concede nota oficial; esta prova é material de estudo, com correção orientada e critérios explícitos.",
+    "exercise": "Faça a prova das dez questões em uma sessão. Anote hora, recursos consultados (idealmente nenhum) e perguntas difíceis. Depois revise respostas pelo conteúdo, justifique cada correção e solicite análise de um professor ou IA, quando necessário.",
+    "questions": [
+      "Distinguir modelos e protocolos com precisão",
+      "Analisar evidências de requisições e falhas",
+      "Redigir justificativas técnicas próprias",
+      "Identificar questões que precisam ser revistas"
+    ],
+    "reading": "RFC 9110 — https://www.rfc-editor.org/rfc/rfc9110.html ; MDN HTTP — https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview ; Chrome DevTools Network — https://developer.chrome.com/docs/devtools/network/overview"
+  },
+  "M01-4-1": {
+    "definition": "Conhecer termos não é suficiente: um profissional precisa explicar sistemas com clareza, adequar a linguagem ao público e demonstrar por que uma conclusão decorre das evidências. Esta aula exercita comunicação técnica escrita e oral.",
+    "deep": "A explicação técnica eficaz distingue observação, hipótese e decisão. Prefira afirmações verificáveis; defina siglas na primeira ocorrência e evite metáforas que distorçam o funcionamento real. Organize sua resposta por contexto, mecanismo, evidência, limites e próximos testes. A avaliação é humana ou por critérios de autoavaliação, não uma nota automática.",
+    "example": "Relato ruim: “a Internet caiu”. Relato melhor: “às 10h, a página inicial carregou, mas /estilos.css respondeu 404 no painel Network; vou conferir se o arquivo está no caminho publicado. Ainda não tenho evidência de falha de conexão geral”.",
+    "pitfall": "Escrever mais não significa explicar melhor. Uma narrativa com causalidade inventada pode soar convincente e estar errada. Não inclua tokens, URLs privadas, cookies de sessão nem dados pessoais em relatórios compartilhados.",
+    "exercise": "Grave ou escreva uma explicação de dois minutos do caminho de uma requisição Web. Prepare também um relatório de incidente simulado com observação, hipótese, teste, resultado e limite. Reescreva o texto para um leitor iniciante e um desenvolvedor.",
+    "questions": [
+      "Construir explicações causais verificáveis",
+      "Separar fato observado de hipótese",
+      "Adequar linguagem para públicos distintos",
+      "Criticar e revisar justificativas"
+    ],
+    "reading": "RFC 9110 — https://www.rfc-editor.org/rfc/rfc9110.html ; MDN HTTP — https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview ; Chrome DevTools Network — https://developer.chrome.com/docs/devtools/network/overview"
+  },
+  "M01-4-2": {
+    "definition": "Transferir conhecimento é utilizar princípios aprendidos em uma situação não memorizada. Você investigará uma aplicação simulada com sintomas mistos, priorizará hipóteses e proporá testes sem modificar produção.",
+    "deep": "Situação inédita: um guia público abre em desktop, mas alguns usuários relatam imagens ausentes, redirecionamentos inesperados e formulário que não responde. Parte dos sinais pode ocorrer simultaneamente e por causas distintas. A tarefa é não colapsar todos os sintomas em “Internet ruim”, mas especificar evidências a coletar e decisões de baixo risco.",
+    "example": "Cenário: documento 200, imagem 404, submit gera POST que responde 403. Investigue separadamente o caminho da imagem e a política/autorização associada ao POST. Sem logs ou detalhes do servidor, 403 não prova que o usuário digitou a senha errada.",
+    "pitfall": "Não faça testes invasivos, varreduras ou alterações em sistemas de terceiros. O exercício é conceitual e, quando prático, limitado à sua própria aplicação local. Um teste deve minimizar risco e explicitar o que poderia confirmar ou refutar.",
+    "exercise": "Desenhe um mapa de hipóteses para o cenário proposto. Ordene os testes por capacidade de discriminar causas e baixo risco. Registre evidência esperada, resultado alternativo e próximo passo em cada ramo. Defenda seu plano por escrito.",
+    "questions": [
+      "Aplicar conceitos em um cenário novo",
+      "Decompor sintomas independentes",
+      "Selecionar testes seguros e informativos",
+      "Comparar alternativas com critérios claros"
+    ],
+    "reading": "RFC 9110 — https://www.rfc-editor.org/rfc/rfc9110.html ; MDN HTTP — https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview ; Chrome DevTools Network — https://developer.chrome.com/docs/devtools/network/overview"
+  },
+  "M01-4-3": {
+    "definition": "A revisão espaçada fortalece a recuperação de conceitos ao longo do tempo. Esta aula organiza revisões cumulativas de Internet, Web, HTTP, segurança, diagnóstico e comunicação técnica sem presumir que completar uma lista garante domínio.",
+    "deep": "Planeje duas revisões indicativas: uma após cerca de sete dias e outra após cerca de trinta dias, contados da conclusão da sua primeira tentativa, não da instalação do pacote. Na revisão, recupere ideias de memória antes de abrir o material. Compare desempenhos por explicações independentes, reconhecimento de erros e transferência de conhecimento.",
+    "example": "No dia inicial, você explicou 404 como “sem Internet”. Na revisão, responde: “o cliente recebeu uma resposta HTTP de recurso não encontrado; preciso verificar caminho, publicação e configuração”. A melhora é conceitual; não é medida apenas por quantidade de questões respondidas.",
+    "pitfall": "Não marque uma revisão como realizada automaticamente porque o prazo chegou; ela depende de uma nova tentativa real. O Atlas não cria lembretes nem comprova domínio por esse pacote. Evite copiar respostas antigas sem refazer o raciocínio.",
+    "exercise": "Registre no caderno a data da tentativa inicial; planeje revisões por volta dos dias +7 e +30. Em cada sessão, resolva as dez questões sem consultar a resposta anterior. Depois compare o raciocínio, documente lacunas e selecione um exercício novo.",
+    "questions": [
+      "Planejar revisões espaçadas realistas",
+      "Recuperar conceitos sem consultar respostas",
+      "Detectar e corrigir erros recorrentes",
+      "Demonstrar transferência em novo cenário"
+    ],
+    "reading": "RFC 9110 — https://www.rfc-editor.org/rfc/rfc9110.html ; MDN HTTP — https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview ; Chrome DevTools Network — https://developer.chrome.com/docs/devtools/network/overview"
+  }
 }
