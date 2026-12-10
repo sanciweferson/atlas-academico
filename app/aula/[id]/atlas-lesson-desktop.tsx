@@ -4,9 +4,14 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import {
   ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Check, ChevronDown,
-  ClipboardCheck, ClipboardList, FileText, GraduationCap, Library,
+  ClipboardCheck, ClipboardList, GraduationCap, Library,
   Lightbulb, ListTree, NotebookPen, Target,
 } from "lucide-react"
+import AtlasCodeExample, { AtlasHtmlExerciseGuide } from "@/components/atlas-code-example"
+import AtlasCodePlayground from "@/components/atlas-code-playground"
+import AtlasDevMatrixContent from "@/components/atlas-devmatrix-content"
+import AtlasJsFirstFileGuide from "@/components/atlas-js-first-file-guide"
+import AtlasJsBrowserExecutionGuide from "@/components/atlas-js-browser-execution-guide"
 import AtlasModuleExercises from "@/components/atlas-module-exercises"
 import Practice from "@/components/practice"
 import module01ExerciseSets from "@/lib/atlas-module01-exercise-sets.json"
@@ -212,15 +217,31 @@ export default function AtlasLessonDesktop({ lessonId, courseTitle, topicTitle, 
                 <p>{section.body}</p>
               </section>
             ))}
+            {lessonId === "M04-0-1" && !localized && <AtlasJsFirstFileGuide />}
+            {lessonId === "M04-0-2" && !localized && <AtlasJsBrowserExecutionGuide />}
             {shownLesson?.example && <section className={styles.example}>
               <h2><Lightbulb size={20} aria-hidden="true" /> {t("Estudo de caso")}</h2>
               <p>{shownLesson.example}</p>
             </section>}
             {(shownLesson?.code || shownChapter?.code) && <section className={styles.textSection}>
               <h2><span className={styles.number}>{(shownChapter?.sections?.length ?? 0) + 2}</span> {lessonId.startsWith("C00-") ? t("Exemplo de algoritmo") : "Exemplo de código"}</h2>
-              <div className={styles.codeBox}><div className={styles.codeHeader}><FileText size={16} aria-hidden="true"/> {lessonId.startsWith("C00-") ? localText("Pseudocódigo — exemplo didático", "Pseudocode — educational example", "Pseudocódigo — ejemplo didáctico") : "Código — exemplo didático"}</div><pre>{shownChapter?.code ?? shownLesson?.code}</pre></div>
+              {courseCode === "M02" || courseCode === "M03" ? (
+                <AtlasCodePlayground
+                  key={lessonId}
+                  lessonId={lessonId}
+                  source={shownChapter?.code ?? shownLesson?.code ?? ""}
+                  language={courseCode === "M02" ? "html" : "css"}
+                />
+              ) : (
+                <AtlasCodeExample
+                  source={shownChapter?.code ?? shownLesson?.code ?? ""}
+                  language="plain"
+                  label={lessonId.startsWith("C00-") ? localText("Pseudocódigo — exemplo didático", "Pseudocode — educational example", "Pseudocódigo — ejemplo didáctico") : "Código — exemplo didático"}
+                />
+              )}
             </section>}
-            {shownLesson?.exercise && <div className={styles.example}><strong>{t("Exercício orientador")}</strong><p>{shownLesson.exercise}</p></div>}
+            {shownLesson?.exercise && <div className={styles.example}><strong>{t("Exercício orientador")}</strong>{lessonId === "M02-0-0" ? <AtlasHtmlExerciseGuide source={shownLesson.exercise} /> : <p>{shownLesson.exercise}</p>}</div>}
+            <AtlasDevMatrixContent lessonId={lessonId} />
           </section>
 
           <section id="atlas-panel-exercicios" role="tabpanel" aria-labelledby="atlas-tab-exercicios" hidden={tab !== "exercicios"} className={styles.tabPanel}>

@@ -1,0 +1,158 @@
+/* Atlas V3.1 — aprimoramento isolado do Practice nas aulas M01 e M02. */
+.root {
+  --practice-panel: var(--card);
+  --practice-border: var(--border);
+  --practice-text: var(--fg);
+  --practice-muted: var(--muted);
+  --practice-accent: var(--accent);
+  color: var(--practice-text);
+  min-width: 0;
+  width: 100%;
+  container-type: inline-size;
+}
+.root * { box-sizing: border-box; }
+.heading {
+  background: var(--practice-panel);
+  border: 1px solid var(--practice-border);
+  border-radius: 16px;
+  padding: clamp(16px, 2.5vw, 24px);
+}
+.heading h2 { font-size: clamp(21px, 2.4vw, 27px); line-height: 1.3; }
+.heading :global(.pill) { border: 1px solid var(--practice-border); white-space: nowrap; }
+.progress { height: 9px; border-radius: 999px; }
+.progress :global(.progress-fill) { border-radius: 999px; }
+.question {
+  padding: clamp(16px, 2.5vw, 25px);
+  border: 1px solid var(--practice-border);
+  border-radius: 15px;
+  background: var(--practice-panel);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.question :global(.eyebrow) { font-size: 12px; letter-spacing: .075em; }
+.prompt { font-size: clamp(16px, 1.7vw, 19px); line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer {
+  display: block;
+  min-height: 160px;
+  resize: vertical;
+  padding: 15px 16px;
+  border: 1.5px solid var(--practice-border);
+  border-radius: 12px;
+  background: var(--practice-panel);
+  color: var(--practice-text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.answer:focus-visible {
+  outline: 3px solid var(--practice-accent);
+  outline-offset: 2px;
+  border-color: var(--practice-accent);
+}
+.details {
+  border: 1px solid var(--practice-border);
+  border-radius: 12px;
+  padding: 0;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+.details summary {
+  min-height: 48px;
+  align-items: center;
+  padding: 12px 15px;
+  color: var(--practice-text);
+}
+.details summary:focus-visible {
+  outline: 3px solid var(--practice-accent);
+  outline-offset: -3px;
+  border-radius: 10px;
+}
+.details[open] summary { border-bottom: 1px solid var(--practice-border); }
+.details > div { padding: 13px 16px 16px; color: var(--practice-text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.footer { min-width: 0; padding: clamp(16px, 2.5vw, 24px); }
+.footer button { min-height: 44px; }
+.footer button:focus-visible { outline: 3px solid var(--practice-accent); outline-offset: 3px; }
+@container (max-width: 540px) {
+  .heading { align-items: stretch; }
+  .heading :global(.pill) { width: fit-content; }
+  .question { padding: 15px; }
+  .footer { flex-direction: column; align-items: stretch; }
+  .footer > div:last-child { width: 100%; }
+  .footer button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root :global(.progress-fill) { transition: none; }
+}
+
+
+/* P25: navegacao real, sem alterar persistencia nem os exercicios de Pensamento Computacional. */
+.formatTabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--practice-border);
+  border-radius: 14px;
+  background: var(--practice-panel);
+}
+.formatTabs > span { font-size: 13px; color: var(--practice-muted); font-weight: 800; margin-right: 5px; }
+.formatTabs button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--practice-border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  color: var(--practice-text);
+  background: var(--practice-panel);
+  font-weight: 750;
+  cursor: pointer;
+}
+.formatTabs small { background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; }
+.formatTabs button.selectedTab { border-color: var(--practice-accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--practice-accent); }
+.formatTabs button:focus-visible,
+.trail button:focus-visible,
+.navigator button:focus-visible,
+.choice input:focus-visible { outline: 3px solid var(--practice-accent); outline-offset: 3px; }
+.practiceLayout { display: grid; grid-template-columns: minmax(165px, 220px) minmax(0, 1fr); align-items: start; gap: 16px; }
+.practiceMain { display: grid; min-width: 0; gap: 14px; }
+.questionAnchor { scroll-margin-top: 160px; outline: none; }
+.trail { background: var(--practice-panel); border: 1px solid var(--practice-border); border-radius: 14px; padding: 17px 13px; min-width: 0; position: sticky; top: 96px; display: flex; flex-direction: column; max-height: min(calc(100dvh - 110px), 720px); }
+.trail > strong { color: var(--practice-muted); font-size: 12px; letter-spacing: .07em; }
+.trail > p { color: var(--practice-muted); font-size: 13px; line-height: 1.6; margin: 12px 0 8px; }
+.trail > small { color: var(--practice-muted); font-size: 12px; margin-bottom: 10px; }
+.trailItems { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 3px; display: grid; gap: 4px; min-height: 0; }
+.trailItems button { min-width: 0; padding: 9px 5px; text-align: left; display: flex; gap: 8px; align-items: center; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--practice-text); cursor: pointer; }
+.trailItems button.currentQuestion { border-color: var(--practice-accent); background: var(--accent-soft); }
+.trailItems button > span:last-child { min-width: 0; }
+.trailItems button strong { display: block; font-size: 12px; }
+.trailItems button small { display: block; color: var(--practice-muted); font-size: 11px; line-height: 1.45; }
+.trailNumber { display: grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); font-weight: 800; font-size: 12px; }
+.currentQuestion .trailNumber { background: var(--practice-accent); color: var(--card); }
+.navigator { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 10px; background: var(--practice-panel); border: 1px solid var(--practice-border); border-radius: 12px; }
+.navigator strong { white-space: nowrap; font-size: 12px; text-align: center; }
+.navigator button { min-height: 44px; min-width: 0; border: 1px solid var(--practice-accent); background: var(--accent-soft); color: var(--practice-text); font-weight: 750; padding: 7px 10px; border-radius: 9px; cursor: pointer; font-size: 13px; }
+.navigator button:last-child { justify-self: end; }
+.navigator button:disabled { opacity: .42; cursor: not-allowed; border-color: var(--practice-border); }
+.choiceList { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
+.choice { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border: 1.5px solid var(--practice-border); border-radius: 12px; cursor: pointer; color: var(--practice-text); line-height: 1.5; }
+.choice:has(input:checked) { border-color: var(--practice-accent); background: var(--accent-soft); }
+.choice input { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 3px; accent-color: var(--practice-accent); }
+.choice strong { min-width: 28px; height: 28px; background: var(--accent-soft); border-radius: 8px; display: grid; place-items: center; }
+.choice span { min-width: 0; overflow-wrap: anywhere; }
+.codeAnswer { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 2; min-height: 220px; white-space: pre; overflow: auto; }
+@container (max-width: 740px) {
+  .practiceLayout { grid-template-columns: minmax(0, 1fr); }
+  .practiceMain { order: 1; }
+  .trail { position: static; order: 2; max-height: 280px; }
+  .trailItems { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 450px) {
+  .navigator { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .navigator strong { grid-column: 1 / -1; grid-row: 1; }
+  .navigator button { width: 100%; font-size: 12px; padding: 7px; }
+  .navigator button:last-child { justify-self: stretch; }
+  .formatTabs > span { width: 100%; }
+  .formatTabs button { flex: 1 1 auto; justify-content: center; }
+}

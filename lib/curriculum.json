@@ -1247,20 +1247,30 @@
       {
         "title": "Introdução à linguagem",
         "topics": [
-          "ECMAScript vs navegador vs Node.js",
-          "Execução e console",
-          "Sintaxe e expressões",
-          "Comentários e modo estrito"
+          "Introdução ao JavaScript",
+          "Seu primeiro código",
+          "Como o browser interpreta JS",
+          "Erros e o Console DevTools",
+          "Comentários e boas práticas",
+          "Strict Mode",
+          "Execution Context",
+          "Lexical Environment",
+          "Variable Environment",
+          "Scripts externos e módulos",
+          "Ecossistema JavaScript"
         ]
       },
       {
         "title": "Valores, tipos e variáveis",
         "topics": [
-          "Primitivos",
-          "let, const e var",
-          "undefined e null",
-          "typeof",
-          "Coerção e conversão explícita"
+          "var",
+          "let",
+          "const",
+          "var vs let vs const",
+          "Tipos de dados",
+          "Tipos primitivos",
+          "Tipos de referência",
+          "Coerção de tipos"
         ]
       },
       {

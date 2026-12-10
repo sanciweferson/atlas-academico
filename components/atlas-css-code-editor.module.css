@@ -1,0 +1,96 @@
+/* Atlas V3.1 — editor CSS exclusivo para exercicios M03; nao executa codigo. */
+.editor {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #3d485a;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #282c34;
+  color: #abb2bf;
+  box-shadow: 0 9px 24px rgba(0, 0, 0, .16);
+}
+.editor:focus-within {
+  outline: 3px solid var(--accent, #22d3ee);
+  outline-offset: 3px;
+  border-color: #61afef;
+}
+.toolbar,
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #21252b;
+  min-width: 0;
+  padding: 10px 13px;
+  color: #ced5e1;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.toolbar { border-bottom: 1px solid #3d485a; }
+.toolbar strong { color: #61afef; font-weight: 800; }
+.fileIcon { color: #e5c07b; font-weight: 800; font-family: monospace; }
+.toolbarNote { margin-left: auto; color: #aebbd0; text-align: right; }
+.status { border-top: 1px solid #3d485a; justify-content: space-between; color: #abb2bf; }
+.body { display: grid; grid-template-columns: 46px minmax(0, 1fr); height: 278px; min-width: 0; }
+.lineNumbers { min-width: 0; height: 100%; overflow: hidden; background: #252932; border-right: 1px solid #3d485a; color: #93a1ba; }
+.lineNumbers pre { margin: 0; padding: 13px 9px 13px 3px; white-space: pre; text-align: right; font: 14px/1.75 "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+.surface { position: relative; min-width: 0; height: 100%; background: #282c34; }
+.syntax,
+.input {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+  tab-size: 2;
+  letter-spacing: 0;
+  font: 14px/1.75 "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  text-align: left;
+}
+.syntax { pointer-events: none; overflow: hidden; color: #d8dee9; }
+.input {
+  resize: none;
+  overflow: auto;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: #80c8ff;
+}
+.input::selection { background: rgba(97, 175, 239, .35); }
+.input::placeholder { color: #b6becd; -webkit-text-fill-color: #b6becd; opacity: 1; }
+.property { color: #61afef; }
+.selector { color: #e5c07b; }
+.comment { color: #a1adbd; font-style: italic; }
+.string { color: #98c379; }
+.atRule { color: #c678dd; }
+.colorValue, .number { color: #d19a66; }
+.function { color: #56b6c2; }
+.important { color: #e06c75; font-weight: bold; }
+.punctuation { color: #b8c5d8; }
+/* HTML: realce visual de tags, class/id, atributos e valores. */
+.htmlTag { color: #e06c75; }
+.htmlPunctuation { color: #b8c5d8; }
+.htmlAttribute { color: #d19a66; }
+.htmlSpecialAttribute { color: #61afef; font-weight: 700; }
+.htmlAttributeValue { color: #98c379; }
+.htmlSpecialValue { color: #c678dd; }
+.htmlDoctype { color: #c678dd; }
+
+@media (max-width: 550px) {
+  .body { grid-template-columns: 37px minmax(0, 1fr); height: 250px; }
+  .syntax, .input { padding: 12px 10px; font-size: 13px; }
+  .lineNumbers pre { padding: 12px 7px 12px 2px; font-size: 13px; }
+  .toolbar, .status { padding: 9px 10px; }
+  .toolbarNote { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editor { scroll-behavior: auto; }
+}

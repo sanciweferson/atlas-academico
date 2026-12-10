@@ -1,0 +1,50 @@
+/* Atlas V3.1 — playground didático isolado, sem alterações nos estilos globais. */
+.root { min-width: 0; display: grid; gap: 12px; }
+.intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.intro strong { color: var(--fg); font-size: 16px; }
+.intro p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 5px 0 0; }
+.intro .origin { color: var(--muted); font-size: 12px; }
+.reset, .copy { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 39px; border-radius: 8px; border: 1px solid #74819a; font-size: 12px; font-weight: 750; cursor: pointer; }
+.reset { background: var(--card); color: var(--fg); padding: 7px 12px; }
+.reset:hover { background: var(--accent-soft); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; min-width: 0; }
+.codePanel, .previewPanel { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #43506a; border-radius: 13px; background: #282c34; color: #e5eaf2; }
+.panelHeader { display: flex; align-items: center; justify-content: space-between; min-height: 50px; gap: 7px; padding: 6px 9px 6px 12px; background: #21252b; border-bottom: 1px solid #3b4455; }
+.filename { display: inline-flex; gap: 6px; align-items: center; min-width: 0; font-size: 12px; font-weight: 800; color: #e5eaf2; white-space: nowrap; }
+.copy { background: #303744; color: #fff; padding: 5px 10px; flex: none; }
+.copy:hover { background: #414c61; }
+.readOnly { color: #b8c7dc; font-size: 10px; line-height: 1.2; text-align: right; }
+.editBody { display: grid; grid-template-columns: 36px minmax(0, 1fr); min-height: 0; height: 340px; }
+.gutter { margin: 0; padding: 13px 6px 13px 0; text-align: right; overflow: hidden; background: #252932; border-right: 1px solid #3b4455; color: #92a1b9; white-space: pre; user-select: none; font: 12px/1.75 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.editSurface { position: relative; min-width: 0; min-height: 0; background: #282c34; }
+.highlight, .textarea { box-sizing: border-box; position: absolute; inset: 0; width: 100%; height: 100%; padding: 13px 12px; margin: 0; border: 0; border-radius: 0; white-space: pre; word-break: normal; overflow-wrap: normal; tab-size: 2; font: 12px/1.75 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 0; text-align: left; }
+.highlight { pointer-events: none; overflow: hidden; color: #d8dee9; }
+.textarea { outline: 0; overflow: auto; resize: none; background: transparent; color: transparent; -webkit-text-fill-color: transparent; caret-color: #9ddbff; }
+.textarea::selection { background: rgba(125, 174, 249, 0.33); }
+.codePanel:focus-within { outline: 3px solid #22d3ee; outline-offset: -3px; }
+.previewPanel { background: #f8fafc; grid-column: 1 / -1; }
+.previewFrame { flex: 1 1 auto; width: 100%; display: block; height: 300px; min-height: 300px; border: 0; background: #f8fafc; color-scheme: light; }
+.limit { flex: 1 1 auto; color: #334155; padding: 16px; font-size: 13px; }
+.panelFooter { margin-top: auto; padding: 8px 10px; border-top: 1px solid #3b4455; background: #21252b; color: #c0ccdd; font-size: 11px; line-height: 1.35; }
+.comment { color: #a1adbd; font-style: italic; }
+.keyword { color: #c678dd; }
+.punctuation { color: #b8c5d8; }
+.htmlTag { color: #e06c75; }
+.htmlAttribute { color: #d19a66; }
+.htmlAttributeSpecial { color: #61afef; font-weight: 750; }
+.string { color: #98c379; }
+.htmlSpecial { color: #c678dd; }
+.cssSelector { color: #e5c07b; }
+.cssProperty { color: #61afef; }
+.cssValue { color: #d19a66; }
+.cssFunction { color: #56b6c2; }
+.message { display: flex; align-items: center; gap: 6px; color: var(--accent); min-height: 1em; font-size: 12px; }
+.message:empty { display: none; }
+.note { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0; }
+.original { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; min-width: 0; }
+.original > summary { cursor: pointer; padding: 12px 15px; color: var(--fg); font-size: 13px; font-weight: 700; }
+.originalBody { padding: 0 12px 12px; }
+.reset:focus-visible, .copy:focus-visible, .original > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 1100px) { .editBody { height: 290px; } }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0,1fr); } .previewPanel { grid-column: 1; } .editBody { height: 250px; } .previewFrame { height: 250px; min-height: 250px; } }
+@media (prefers-reduced-motion: reduce) { .root * { scroll-behavior: auto !important; } }

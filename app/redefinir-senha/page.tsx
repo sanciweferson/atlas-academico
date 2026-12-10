@@ -24,26 +24,18 @@ export default function RedefinirSenha() {
       return
     }
     let active = true
-    // Um link válido estabelece uma sessão de recuperação.
+    // Somente o evento específico de recuperação autoriza esta interface.
+    // Uma sessão comum (SIGNED_IN/INITIAL_SESSION/getSession) NÃO é prova de recuperação.
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (!active) return
-      if ((event === "PASSWORD_RECOVERY" || event === "SIGNED_IN") && session) {
+      if (event === "PASSWORD_RECOVERY" && session) {
         setReady(true)
         setChecking(false)
-      } else if (event === "SIGNED_OUT") {
-        setReady(false)
-        setChecking(false)
-      }
-    })
-    // Também permite atualizar a página depois que o link já autenticou a sessão.
-    void supabase.auth.getSession().then(({ data, error }) => {
-      if (!active) return
-      if (error) setMessage("Não foi possível validar seu link. Solicite outro e-mail.")
-      setReady(!error && Boolean(data.session))
-      setChecking(false)
-    }).catch(() => {
-      if (active) {
-        setMessage("Não foi possível validar seu link. Solicite outro e-mail.")
+        setMessage("")
+      } else if (event === "INITIAL_SESSION" || event === "SIGNED_OUT") {
+        // Se o evento PASSWORD_RECOVERY não chegar, falhar fechado.
+        // Recarregar a página pode exigir abrir um novo link de recuperação.
+        if (event === "SIGNED_OUT") setReady(false)
         setChecking(false)
       }
     })
@@ -76,16 +68,18 @@ export default function RedefinirSenha() {
       }
       setPassword("")
       setConfirm("")
-      setMessage("Senha atualizada! Redirecionando para o login...")
-      // A sessão criada pelo link de recuperação não deve manter o aluno conectado.
-      const { error: signOutError } = await supabase.auth.signOut({ scope: "local" })
+      setReady(false)
+      setMessage("Senha atualizada! Encerrando as sessões e voltando ao login...")
+      // A revogação global invalida refresh tokens de outras sessões.
+      // JWTs de acesso já emitidos podem permanecer válidos até a expiração.
+      const { error: signOutError } = await supabase.auth.signOut({ scope: "global" })
       if (signOutError) {
-        setMessage("Senha atualizada, mas não foi possível encerrar a sessão de recuperação. Saia da conta antes de entrar com a nova senha.")
+        setMessage("A senha foi atualizada, mas não conseguimos encerrar todas as sessões. Tente sair da conta em todos os dispositivos e entre novamente.")
         return
       }
       router.replace("/login?senha=atualizada")
     } catch {
-      setMessage("Ocorreu um erro de conexão. Tente novamente.")
+      setMessage("Não foi possível concluir a operação. Verifique sua conexão e, se necessário, solicite outro link.")
     } finally {
       setBusy(false)
     }
