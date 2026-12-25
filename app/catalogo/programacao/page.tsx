@@ -15,13 +15,19 @@ const priority = [
   "M04",
   "M05",
   "M06",
+  "M07",
+  "M08",
   "M09",
   "M10",
   "M11",
+  "M12",
+  "M13",
   "M14",
+  "M15",
   "M16",
-  "M17A",
+  "M17",
   "M18",
+  "M19",
   "M65",
   "M20",
 ]
@@ -130,7 +136,7 @@ export default function Catalogo() {
           j = priority.indexOf(y.code)
         return (
           (i < 0 ? 1000 : i) - (j < 0 ? 1000 : j) ||
-          x.code.localeCompare(y.code)
+          y.code[0].localeCompare(x.code[0]) || x.code.localeCompare(y.code)
         )
       })
     if (sort === "codigo") a.sort((x, y) => x.code.localeCompare(y.code))
