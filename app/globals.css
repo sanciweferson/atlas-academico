@@ -2628,3 +2628,57 @@ html.atlas-v31-high-contrast .atlas-v31-account-delete-preview-danger button {
 .atlas-v3-footer-social .atlas-v31-footer-contact-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:380px){.atlas-v3-footer-social .atlas-v31-footer-contact-button{flex:1 1 120px}}
 @media(prefers-reduced-motion:reduce){.atlas-v3-footer-social .atlas-v31-footer-contact-button{transition:none}}
+
+
+/* ATLAS V3.1 LAB — 21P: JANELA DEMONSTRATIVA DE EXCLUSAO */
+.atlas-v31-account-delete-preview-danger > button:not(:disabled) {
+  cursor: pointer;
+  color: var(--fg);
+  background: var(--card);
+}
+.atlas-v31-account-delete-preview-danger > button:not(:disabled):hover {
+  background: var(--accent-soft);
+}
+.atlas-v31-account-delete-preview-danger > button:focus-visible,
+.atlas-v31-delete-dialog button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.atlas-v31-delete-dialog {
+  position: fixed;
+  margin: auto;
+  width: min(92vw, 520px);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--fg);
+  box-shadow: 0 20px 60px #0007;
+}
+.atlas-v31-delete-dialog::backdrop { background: #000a; }
+.atlas-v31-delete-dialog-content { padding: 24px; display: grid; gap: 16px; }
+.atlas-v31-delete-dialog-content h3 { font-size: 19px; font-weight: 750; }
+.atlas-v31-delete-dialog-content p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.atlas-v31-delete-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+.atlas-v31-delete-dialog-actions button {
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--fg);
+  font-weight: 700;
+  cursor: pointer;
+}
+.atlas-v31-delete-dialog-actions button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}

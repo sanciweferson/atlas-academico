@@ -6,3 +6,21 @@ node_modules
 
 # Backups locais
 /backups/
+
+# Proteção adicional do LAB
+*.bak
+*.log
+*.tmp
+*.orig
+*.swp
+*.pem
+*.key
+*.p12
+*.pfx
+.vercel/
+coverage/
+
+# Arquivos vazios identificados no LAB
+/next
+/tsc
+/atlas-academico@0.1.0

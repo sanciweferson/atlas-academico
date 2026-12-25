@@ -1,0 +1,110 @@
+.box {
+  min-width: 0;
+  border: 1px solid #3b4048;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #282c34;
+  color: #e5eaf2;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 10px 6px 14px;
+  border-bottom: 1px solid #3b4048;
+  background: #21252b;
+}
+.heading {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #c3b2ff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #65718a;
+  border-radius: 8px;
+  background: #303744;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.copy:hover { background: #404a5e; }
+.copy:focus-visible, .pre:focus-visible { outline: 3px solid #22d3ee; outline-offset: -3px; }
+.status { padding-inline: 14px; color: #a7f3d0; font-size: 12px; }
+.status:empty { display: none; }
+.pre {
+  margin: 0;
+  padding: 12px 0;
+  overflow-x: auto;
+  max-width: 100%;
+  font: 13px/1.75 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  white-space: pre;
+  tab-size: 2;
+}
+.line { display: block; min-height: 1.75em; width: max-content; min-width: 100%; }
+.gutter {
+  display: inline-block;
+  width: 4ch;
+  padding-right: 1ch;
+  margin-right: 14px;
+  text-align: right;
+  color: #9aa5ba;
+  border-right: 1px solid #454d5d;
+  user-select: none;
+}
+.content { white-space: pre; }
+.tag { color: #ff8591; }
+.attribute { color: #f7bd7b; }
+.string { color: #a9df8c; }
+.comment, .doctype { color: #adb7c9; }
+.punctuation { color: #d7e0ed; }
+@media (max-width: 600px) {
+  .heading { font-size: 12px; }
+  .copy { padding-inline: 9px; }
+  .pre { font-size: 12px; }
+  .gutter { margin-right: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .box * { scroll-behavior: auto !important; }
+}
+
+/* Prévia didática isolada do HTML; mantém os temas do site intocados. */
+.previewSection { border-top: 1px solid #3b4048; background: #161d2b; }
+.previewHeader { display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 6px 12px; padding: 11px 14px; color: #e5eaf2; }
+.previewHeader strong { font-size: 14px; }
+.previewHeader span { color: #b8c7dc; font-size: 12px; }
+.previewFrame { display: block; width: 100%; min-height: 280px; height: 340px;
+  border: 0; background: #f6f8fc; }
+.previewHint { margin: 0; padding: 9px 14px; color: #c4cedd; font-size: 12px; }
+@media (max-width: 600px) { .previewFrame { height: 300px; } }
+
+/* Prévia: alternância acessível de aparência sem alterar o documento original. */
+.previewControls { display: flex; gap: 6px; flex-wrap: wrap; }
+.previewControls button { min-height: 38px; padding: 4px 10px; border: 1px solid #718096; border-radius: 8px; background: transparent; color: #e5eaf2; cursor: pointer; font: inherit; font-size: 12px; }
+.previewControls button[aria-pressed="true"] { background: #22d3ee; color: #08222b; border-color: #22d3ee; font-weight: 700; }
+.previewControls button:focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
+.exerciseGuide { display: grid; gap: 12px; min-width: 0; margin-top: 8px; }
+.exerciseGuide > p { white-space: pre-wrap; }
+
+/* Inputs demonstrativos permanecem visíveis, mas inativos na prévia isolada. */
+.previewFrame { color-scheme: light; }
+
+/* Tokens JavaScript — visual alinhado aos exemplos HTML/CSS do Atlas. */
+.jsKeyword { color: #c792ea; }
+.jsString { color: #a9df8c; }
+.jsNumber { color: #f7bd7b; }
+.jsComment { color: #9aa8b9; font-style: italic; }
+.jsBuiltin { color: #61afef; }
+.jsFunction { color: #80cbc4; }
+.jsOperator { color: #e5eaf2; }

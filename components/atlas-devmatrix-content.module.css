@@ -1,0 +1,22 @@
+/* Somente paginas M04 importadas; nenhuma regra global. */
+.root{margin:1.25rem 0 2rem;padding:1.25rem;border:1px solid var(--border,#64748b55);border-radius:18px;display:grid;gap:1.25rem;min-width:0}
+.header{padding-bottom:.9rem;border-bottom:1px solid var(--border,#64748b55)}
+.eyebrow{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;opacity:.72}
+.header h2{font-size:clamp(1.2rem,2vw,1.65rem);margin:.4rem 0}
+.header p{line-height:1.65;margin:0;opacity:.8}
+.section{display:grid;gap:1rem;min-width:0;padding:0 0 1rem;border-bottom:1px solid var(--border,#64748b33)}
+.section:last-child{border-bottom:0;padding-bottom:0}
+.section>h3{font-size:clamp(1.07rem,1.6vw,1.32rem);line-height:1.4;margin:.5rem 0 0}
+.subheading{font-size:1.06rem;margin:.5rem 0 0}
+.text{white-space:pre-line;line-height:1.8;margin:0;overflow-wrap:anywhere}
+.list{display:grid;gap:.45rem;padding-left:1.35rem;line-height:1.7;margin:0}
+.output{border:1px solid var(--border,#64748b55);border-radius:12px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;font: .88rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--surface-secondary,#64748b11)}
+.outputLabel{display:block;font:600 .73rem/1.4 system-ui,sans-serif;text-transform:uppercase;opacity:.65;margin-bottom:.45rem}
+.tableScroll{overflow:auto;max-width:100%}
+.table{border-collapse:collapse;min-width:400px;width:100%;font-size:.91rem}
+.table th,.table td{border:1px solid var(--border,#64748b55);padding:.65rem;text-align:left;vertical-align:top}
+.table th{background:var(--surface-secondary,#64748b11)}
+.codeWrap{min-width:0}
+.codeWrap>div{max-width:100%}
+.source{font-size:.76rem;opacity:.64;margin-top:.75rem}
+@media(max-width:640px){.root{padding:.85rem}.table{min-width:320px}}

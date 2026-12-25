@@ -1,0 +1,23 @@
+/* Guia progressivo da aula M04-0-1. Estilos locais, sem afetar outros módulos. */
+.guide { min-width: 0; margin-block: 24px 28px; border-radius: 16px; border: 1px solid var(--border, #8379bd55); padding: clamp(16px, 2vw, 24px); background: var(--surface, transparent); }
+.intro { margin-bottom: 18px; }
+.eyebrow { display: inline-block; margin-bottom: 9px; border-radius: 100px; padding: 5px 11px; background: rgba(121, 79, 218, .12); color: var(--foreground, inherit); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.intro h2 { margin: 0 0 10px; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.3; }
+.intro p { margin: 0; line-height: 1.75; }
+.steps { list-style: none; counter-reset: etapas; display: grid; gap: 18px; margin: 0; padding: 0; }
+.steps > li { counter-increment: etapas; min-width: 0; padding: 16px; border-radius: 12px; border: 1px solid var(--border, #8a86a955); background: var(--card, rgba(127, 127, 127, .04)); }
+.steps h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 1.07rem; line-height: 1.45; }
+.steps h3::before { content: counter(etapas, decimal-leading-zero); flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #7653dd; color: #fff; font-size: 13px; font-weight: 800; }
+.steps p { margin: 10px 0; line-height: 1.8; }
+.steps :is(code,kbd) { font: .9em/1.35 ui-monospace, SFMono-Regular, Consolas, monospace; word-break: break-word; }
+.steps p code, .troubleshoot code { border: 1px solid rgba(125, 125, 125, .25); border-radius: 5px; padding: 1px 5px; background: rgba(125, 125, 125, .1); }
+.steps kbd { display: inline-block; padding: 2px 5px; border: 1px solid rgba(125, 125, 125, .35); border-radius: 4px; }
+.help { padding: 9px 13px; border-left: 3px solid #8665dc; background: rgba(134, 101, 220, .07); border-radius: 0 7px 7px 0; }
+.folder { display: grid; gap: 3px; padding: 13px 16px; background: #21252b; color: #e2e8f0; border-radius: 10px; font: 13px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-x: auto; white-space: nowrap; }
+.console { display: grid; gap: 9px; background: #21252b; border: 1px solid #465063; border-radius: 10px; color: #dce4f2; padding: 14px 16px; }
+.console strong { color: #c9b3ff; font-size: 13px; }
+.console code { color: #a9df8c; font: 13px/1.8 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.troubleshoot { margin-top: 18px; padding: 14px 16px; border: 1px solid rgba(134, 101, 220, .4); border-radius: 10px; background: rgba(134, 101, 220, .07); }
+.troubleshoot h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.troubleshoot p { margin: 0; line-height: 1.8; }
+@media (max-width: 640px) { .guide { padding: 12px; } .steps > li { padding: 12px; } .steps h3 { font-size: 1rem; } }
