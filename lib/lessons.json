@@ -4963,5 +4963,61 @@
       "O que acontece se o type guard estiver errado?"
     ],
     "reading": "TypeScript Handbook — Narrowing, parte de Using type predicates (https://www.typescriptlang.org/docs/handbook/2/narrowing.html)."
+  },
+  "M17-3-0": {
+    "definition": "tsconfig.json é o arquivo que guarda as opções do compilador de um projeto. A opção strict liga de uma vez um conjunto de verificações mais rigorosas.",
+    "deep": "Quando você roda npx tsc sem dizer o arquivo, o compilador procura o tsconfig.json e segue o que está nele. Desde o TypeScript 6.0 o strict já vem ligado por padrão, mas muitos projetos e tutoriais antigos partem do contrário. Entre outras coisas, ele recusa parâmetro que viraria any sem você perceber e obriga a tratar null e undefined. Se existe um tsconfig.json e você passa um arquivo no comando, o tsc atual para com o erro TS5112.",
+    "example": "Uma equipe deixa o strict e as outras opções no tsconfig.json, que vai para o Git. Assim todo mundo confere o código com as mesmas regras.",
+    "pitfall": "Desligar o strict para sumir com os erros. Eles continuam no código, só deixam de ser avisados.",
+    "exercise": "Numa pasta de treino, fora do Atlas, rode npm init -y e npm install -D typescript. Crie o tsconfig.json do exemplo e um index.ts com: function dobro(n) { return n * 2 }. Antes de rodar npx tsc, diga o que vai acontecer. Depois mude strict para false e compare.",
+    "code": "// tsconfig.json (este arquivo aceita comentários)\n{\n  \"compilerOptions\": {\n    \"strict\": true, // verificações rigorosas\n    \"noEmit\": true  // só confere, não gera .js\n  }\n}",
+    "questions": [
+      "Para que serve o tsconfig.json?",
+      "Cite duas coisas que o strict passa a exigir.",
+      "Por que desligar o strict não resolve um erro?"
+    ],
+    "reading": "TSConfig Reference — strict (https://www.typescriptlang.org/tsconfig/#strict)."
+  },
+  "M17-3-1": {
+    "definition": "undefined é o que aparece quando um valor não foi definido. null costuma ser usado para dizer, de propósito, que não há valor.",
+    "deep": "Com o strict, um tipo string não aceita null nem undefined: você precisa escrever string | null, por exemplo. O operador ?. só acessa a propriedade se o valor existir. O ?? usa um valor padrão apenas quando o da esquerda é null ou undefined. Já o || também troca 0 e texto vazio. O ! no fim de um valor manda o compilador acreditar que ele existe, sem conferir nada.",
+    "example": "Uma busca de produto com find pode não achar nada, então o resultado é o produto ou undefined. A tela precisa tratar os dois casos.",
+    "pitfall": "Usar ! para calar o erro. O código compila e quebra quando o valor realmente faltar.",
+    "exercise": "Antes de rodar, escreva as quatro saídas. Depois troque o primeiro lapis?.preco por lapis!.preco e explique por que compila, mas quebra.",
+    "code": "const produtos = [\n  { nome: \"Caneta\", preco: 2.5 },\n  { nome: \"Brinde\", preco: 0 },\n]\n\nconst brinde = produtos.find((p) => p.nome === \"Brinde\")\nconst lapis = produtos.find((p) => p.nome === \"Lápis\")\n// console.log(lapis.preco) // erro: lapis pode ser undefined\n\nconsole.log(lapis?.preco)\nconsole.log(lapis?.preco ?? \"não encontrado\")\nconsole.log(brinde?.preco ?? 10)\nconsole.log(brinde?.preco || 10)",
+    "questions": [
+      "Qual é a diferença entre null e undefined?",
+      "Por que ?? e || dão resultados diferentes com 0?",
+      "Qual é o risco do operador !?"
+    ],
+    "reading": "TypeScript Handbook — Everyday Types, parte de null e undefined (https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)."
+  },
+  "M17-3-2": {
+    "definition": "Cada erro do compilador informa o arquivo, a linha, a coluna, um código como TS2322 e uma mensagem.",
+    "deep": "Comece pelo primeiro erro, porque os seguintes podem ser consequência dele. Vá até a linha e a coluna indicadas. A frase Type 'string' is not assignable to type 'number' quer dizer: chegou um texto onde se esperava um número. Em mensagens com várias linhas recuadas, a última costuma mostrar a causa exata. O código TS serve para pesquisar o erro.",
+    "example": "index.ts:6:7 - error TS2322 aponta para o arquivo index.ts, linha 6, coluna 7. É ali que o valor não combina com o tipo.",
+    "pitfall": "Colocar any ou ! antes de ler a mensagem. O aviso some e o problema fica.",
+    "exercise": "Tire o // de uma linha por vez. Antes de rodar, diga em português o que está errado. Depois compare com a mensagem e anote linha, coluna e código.",
+    "code": "type Usuario = { nome: string; idade: number }\n\nconst ana: Usuario = { nome: \"Ana\", idade: 20 }\nconsole.log(ana.nome, ana.idade)\n\n// const a: number = \"dez\"            // TS2322\n// console.log(ana.email)             // TS2339\n// const b: Usuario = { nome: \"Bia\" } // TS2741\n// Math.round(\"2.5\")                  // TS2345",
+    "questions": [
+      "Que informações aparecem numa mensagem de erro?",
+      "Por que começar pelo primeiro erro?",
+      "O que quer dizer is not assignable to?"
+    ],
+    "reading": "TypeScript Handbook — The Basics (https://www.typescriptlang.org/docs/handbook/2/basic-types.html)."
+  },
+  "M17-3-3": {
+    "definition": "Um arquivo com import ou export é um módulo. Tipos podem ser exportados e importados, e import type deixa claro que aquilo é só um tipo.",
+    "deep": "O que é só tipo desaparece no JavaScript gerado. Com a opção verbatimModuleSyntax, importar um tipo sem a palavra type dá erro, porque o compilador mantém os imports do jeito que você escreveu. Com module nodenext e um projeto do tipo module, o caminho relativo termina em .js, que é o arquivo que o Node vai rodar.",
+    "example": "O formato Produto fica em um arquivo e é usado pelo carrinho e pela busca. Mudando lá, o compilador aponta o que precisa ser ajustado nos dois.",
+    "pitfall": "Tentar usar um type em execução, como em valor instanceof Produto. O tipo não existe no JavaScript.",
+    "exercise": "Na pasta de treino, rode npm pkg set type=module e use este tsconfig.json: { \"compilerOptions\": { \"strict\": true, \"module\": \"nodenext\", \"verbatimModuleSyntax\": true } }. Crie os dois arquivos, preveja a saída e rode npx tsc && node index.js. Abra o index.js e veja o import. Depois apague a palavra type e leia o erro.",
+    "code": "// arquivo: produto.ts\nexport type Produto = { nome: string; preco: number }\n\nexport function formatar(p: Produto): string {\n  return p.nome + \" - R$ \" + p.preco.toFixed(2)\n}\n\n// arquivo: index.ts (crie separado, sem as barras)\n// import { formatar, type Produto } from \"./produto.js\"\n// const caneta: Produto = { nome: \"Caneta\", preco: 2.5 }\n// console.log(formatar(caneta))",
+    "questions": [
+      "O que torna um arquivo um módulo?",
+      "O que acontece com um import type no JavaScript gerado?",
+      "Por que o caminho do import termina em .js?"
+    ],
+    "reading": "TypeScript Handbook — Modules (https://www.typescriptlang.org/docs/handbook/2/modules.html)."
   }
 }
