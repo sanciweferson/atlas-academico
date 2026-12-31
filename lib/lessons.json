@@ -4627,5 +4627,61 @@
       "Quando o receiver faz diferença?"
     ],
     "reading": "MDN — Reflect (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Reflect)."
+  },
+  "M07-1-0": {
+    "definition": "Uma função pura devolve sempre o mesmo resultado para os mesmos argumentos e não causa efeitos colaterais, ou seja, não muda nada fora dela.",
+    "deep": "Efeito colateral é qualquer mudança observável além do valor devolvido: alterar um argumento ou uma variável externa, escrever na tela, salvar no banco, chamar uma API. Depender de algo que varia, como Math.random ou a hora atual, também torna a função impura. Funções puras são fáceis de testar, porque basta comparar entrada e saída. Um programa útil precisa de efeitos: a ideia não é eliminá-los, e sim concentrá-los nas bordas e manter as regras de negócio puras.",
+    "example": "O cálculo do total de um pedido pode ser puro: recebe os itens e devolve um número. Salvar o pedido no banco fica em outra função.",
+    "pitfall": "Achar que a função é pura só porque tem return. Se ela altera o array recebido no caminho, não é.",
+    "exercise": "Uma função aplicaDesconto lê a variável global desconto. Reescreva para que ela seja pura.",
+    "code": "const itens = [{ preco: 10, qtd: 2 }, { preco: 5, qtd: 1 }]\n\nfunction total(lista) {\n  return lista.reduce((soma, i) => soma + i.preco * i.qtd, 0)\n}\n\nconsole.log(total(itens)) // 25\nconsole.log(total(itens)) // 25, e itens continua igual",
+    "questions": [
+      "Quais são as duas condições de uma função pura?",
+      "console.log dentro de uma função é efeito colateral?",
+      "Onde os efeitos devem ficar num programa?"
+    ],
+    "reading": "MDN — Funções (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Functions)."
+  },
+  "M07-1-1": {
+    "definition": "Imutabilidade é não alterar um dado depois de criado. Para mudar algo, você cria uma nova versão.",
+    "deep": "const impede reatribuir a variável, mas não congela o objeto. Métodos como push, splice e sort alteram o array original. map, filter, slice, concat, toSorted e toSpliced devolvem um array novo. O espalhamento (...) e Object.assign fazem cópia rasa: objetos aninhados continuam compartilhados, então copie cada nível que for mudar. structuredClone faz cópia profunda de muitos tipos de dados, mas não copia funções.",
+    "example": "Ao marcar uma tarefa como concluída, o React percebe a mudança porque recebe um array novo e um objeto novo, e não o mesmo alterado por dentro.",
+    "pitfall": "Usar ordenado = lista.sort() achando que lista ficou intacta. As duas variáveis apontam para o mesmo array ordenado.",
+    "exercise": "Dado um usuário com endereco.cidade, crie uma cópia com outra cidade sem alterar o original.",
+    "code": "const notas = [7, 3, 9]\nconst ordenadas = notas.toSorted((a, b) => a - b)\n\nconsole.log(ordenadas) // [ 3, 7, 9 ]\nconsole.log(notas)     // [ 7, 3, 9 ]\n\nconst a = { perfil: { nome: \"San\" } }\nconst b = { ...a }\nb.perfil.nome = \"Ana\"\nconsole.log(a.perfil.nome) // Ana: a cópia é rasa",
+    "questions": [
+      "const torna um objeto imutável?",
+      "Qual a diferença entre sort e toSorted?",
+      "O que é uma cópia rasa?"
+    ],
+    "reading": "MDN — Array.prototype.toSorted (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted)."
+  },
+  "M07-1-2": {
+    "definition": "Compor funções é ligar a saída de uma à entrada da próxima, montando um comportamento maior a partir de partes pequenas.",
+    "deep": "Em JavaScript, funções são valores: podem ser guardadas, passadas como argumento e devolvidas. Uma função pipe recebe várias funções e aplica uma depois da outra, da esquerda para a direita; compose costuma fazer o contrário. A composição funciona bem quando cada etapa recebe um valor e devolve um valor, sem efeitos escondidos. Se a cadeia ficar difícil de depurar, variáveis com nomes claros podem ser a melhor escolha.",
+    "example": "Para gerar o endereço de um artigo, aplique em sequência: tirar espaços das pontas, passar para minúsculas e trocar espaços por hífens.",
+    "pitfall": "Esquecer o return numa das etapas: a seguinte recebe undefined.",
+    "exercise": "Acrescente ao pipe uma etapa que remova os acentos usando normalize e uma expressão regular.",
+    "code": "const pipe = (...fns) => (valor) => fns.reduce((v, fn) => fn(v), valor)\n\nconst slug = pipe(\n  (t) => t.trim(),\n  (t) => t.toLowerCase(),\n  (t) => t.replaceAll(\" \", \"-\")\n)\n\nconsole.log(slug(\"  Meu Primeiro Artigo \")) // meu-primeiro-artigo",
+    "questions": [
+      "O que significa dizer que funções são valores?",
+      "Qual a ordem de execução num pipe?",
+      "Quando a composição atrapalha?"
+    ],
+    "reading": "MDN — Array.prototype.reduce (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)."
+  },
+  "M07-1-3": {
+    "definition": "Currying transforma uma função de vários argumentos numa sequência de funções de um argumento. Aplicação parcial é fixar alguns argumentos e receber o resto depois.",
+    "deep": "Com currying, soma(a, b) vira soma(a)(b). A aplicação parcial não exige um argumento por vez: bind, por exemplo, fixa os primeiros argumentos de uma função. As duas técnicas dependem de closures, pois a função devolvida continua enxergando os valores recebidos antes. São úteis para criar versões especializadas de uma função. Usadas sem necessidade, deixam a chamada estranha para quem lê.",
+    "example": "Uma função de formatar preço recebe primeiro a moeda e depois o valor. Fixando a moeda uma vez, você ganha uma função pronta para reais.",
+    "pitfall": "Chamar uma função com currying como se fosse comum: soma(2, 3) devolve outra função, porque o segundo argumento é ignorado.",
+    "exercise": "Crie filtrarPor(campo)(valor)(lista) e use para listar apenas as tarefas concluídas.",
+    "code": "const soma = (a) => (b) => a + b\nconst somaDez = soma(10)\nconsole.log(somaDez(5)) // 15\n\nfunction preco(moeda, valor) {\n  return `${moeda} ${valor.toFixed(2)}`\n}\nconst emReais = preco.bind(null, \"R$\")\nconsole.log(emReais(12)) // R$ 12.00",
+    "questions": [
+      "Qual a diferença entre currying e aplicação parcial?",
+      "Que recurso da linguagem permite lembrar o primeiro argumento?",
+      "O que soma(2, 3) devolve no exemplo?"
+    ],
+    "reading": "MDN — Function.prototype.bind (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Function/bind); Closures (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Closures)."
   }
 }
