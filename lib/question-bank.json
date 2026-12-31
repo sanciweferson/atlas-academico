@@ -15932,5 +15932,193 @@
       "prompt": "Separe a junção de textos da soma de números em funções diferentes.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst somarNumeros = (a, b) => a + b\nconst juntarTextos = (a, b) => a + b\n\nconsole.log(somarNumeros(1, 2), juntarTextos(\"a\", \"b\")) // 3 ab\nCritérios: cada função tem um uso claro; o ganho de velocidade precisa ser medido."
     }
+  ],
+  "M08-2-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que uma hidden class descreve?\n(a) Os métodos privados de uma classe\n(b) O formato interno de um objeto\n(c) A memória livre do programa\n(d) Os tipos aceitos por uma função",
+      "answer": "Resposta: (b). O formato interno de um objeto"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Quais objetos costumam compartilhar a mesma hidden class?\n(a) Os que têm os mesmos valores\n(b) Os que têm o mesmo nome de variável\n(c) Os com mesmas propriedades na mesma ordem\n(d) Os criados no mesmo arquivo do projeto",
+      "answer": "Resposta: (c). Os com mesmas propriedades na mesma ordem"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst p = {}\np.y = 1\np.x = 2\nconsole.log(Object.keys(p).join())\n(a) y,x\n(b) x,y\n(c) 1,2\n(d) 2,1",
+      "answer": "Resposta: (a). y,x"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Hidden class é o mesmo que o Map do JavaScript?",
+      "answer": "Não. No V8 a hidden class se chama Map, mas é uma estrutura interna, sem relação com o Map da linguagem."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Que efeito delete pode ter?",
+      "answer": "Pode levar o objeto a um modo de dicionário, com acesso mais lento."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "A hidden class muda o resultado do programa?",
+      "answer": "Não. Afeta só o desempenho."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva criarPonto(x, y), criando as propriedades sempre na mesma ordem.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst criarPonto = (x, y) => ({ x, y })\n\nconsole.log(Object.keys(criarPonto(1, 2))) // [ 'x', 'y' ]\nCritérios: cria as duas propriedades de uma vez, na mesma ordem."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Remova a senha de um usuário sem usar delete no objeto original.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst usuario = { nome: \"San\", senha: \"123\" }\nconst { senha, ...publico } = usuario\n\nconsole.log(publico) // { nome: 'San' }\nCritérios: cria um objeto novo sem o campo e mantém o original."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Padronize objetos em que o campo desconto às vezes não existe.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst criarItem = (nome, desconto = null) => ({ nome, desconto })\n\nconsole.log(Object.keys(criarItem(\"pizza\"))) // [ 'nome', 'desconto' ]\nCritérios: todos os objetos têm os mesmos campos, com null quando não há valor."
+    }
+  ],
+  "M08-2-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que o inline cache lembra?\n(a) O resultado de cada chamada da função\n(b) O formato visto e a posição da propriedade\n(c) O texto do código já analisado\n(d) Os erros lançados naquele ponto",
+      "answer": "Resposta: (b). O formato visto e a posição da propriedade"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Um ponto do código que viu um só formato é chamado de:\n(a) Megamórfico\n(b) Polimórfico\n(c) Monomórfico\n(d) Dinâmico",
+      "answer": "Resposta: (c). Monomórfico"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst nome = (o) => o.nome\nconsole.log(nome({ nome: \"A\" }), nome({ id: 1 }))\n(a) A undefined\n(b) A null\n(c) A 1\n(d) A A",
+      "answer": "Resposta: (a). A undefined"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual a diferença entre monomórfico e polimórfico?",
+      "answer": "Monomórfico viu um só formato. Polimórfico viu alguns formatos diferentes."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O cache pertence ao objeto ou ao ponto do código?",
+      "answer": "Ao ponto do código que faz o acesso."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Polimorfismo é um erro?",
+      "answer": "Não. É normal; só merece atenção numa parte quente e medida."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Normalize objetos de formatos diferentes antes de passá-los a uma função.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst normalizar = (item) => ({\n  id: item.id ?? null,\n  nome: item.nome,\n  preco: item.preco ?? 0,\n})\n\nconst itens = [{ nome: \"A\" }, { preco: 2, nome: \"B\", id: 1 }].map(normalizar)\nconsole.log(Object.keys(itens[0]).join() === Object.keys(itens[1]).join()) // true\nCritérios: todos saem com os mesmos campos na mesma ordem."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva nomesDe(lista), que lê a propriedade nome de cada item.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst nomesDe = (lista) => lista.map((item) => item.nome)\n\nconsole.log(nomesDe([{ nome: \"A\" }, { nome: \"B\" }])) // [ 'A', 'B' ]\nCritérios: usa map e não altera os itens."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie os itens de um cardápio por uma única factory.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst criarItem = (nome, preco) => ({ nome, preco })\nconst cardapio = [criarItem(\"margherita\", 40), criarItem(\"calabresa\", 42)]\n\nconsole.log(cardapio.length) // 2\nCritérios: a factory é o único lugar que define o formato."
+    }
+  ],
+  "M08-2-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que é um array holey?\n(a) Um array sem nenhum elemento\n(b) Um array com posições que não existem\n(c) Um array que guarda tipos misturados\n(d) Um array que não pode crescer",
+      "answer": "Resposta: (b). Um array com posições que não existem"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst a = new Array(2)\nconsole.log(a.length, 0 in a)\n(a) 0 false\n(b) 2 true\n(c) 2 false\n(d) 0 true",
+      "answer": "Resposta: (c). 2 false"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Um array de inteiros recebe um texto e depois o texto é removido. Como o V8 passa a tratá-lo?\n(a) Continua com a representação mais geral\n(b) Volta a ser um array só de inteiros\n(c) Passa a ser um array de decimais\n(d) Passa a ser um array vazio",
+      "answer": "Resposta: (a). Continua com a representação mais geral"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual a diferença entre packed e holey?",
+      "answer": "Packed não tem buracos. Holey tem posições que não existem."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Como criar um array sem buracos?",
+      "answer": "Com o literal [] e push, ou com Array.from."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Um array volta a ser mais específico depois?",
+      "answer": "Não. As mudanças vão apenas do mais específico para o mais geral."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Monte um array de 0 a 4 sem buracos, de duas formas.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst a = Array.from({ length: 5 }, (_, i) => i)\n\nconst b = []\nfor (let i = 0; i < 5; i++) b.push(i)\n\nconsole.log(a.join(), b.join()) // 0,1,2,3,4 0,1,2,3,4\nCritérios: usa Array.from e push, sem new Array(n)."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Separe uma lista de preços em números válidos e itens sem preço.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst entrada = [10, \"sem preço\", 20]\nconst precos = entrada.filter((v) => typeof v === \"number\")\nconst pendentes = entrada.filter((v) => typeof v !== \"number\")\n\nconsole.log(precos, pendentes) // [ 10, 20 ] [ 'sem preço' ]\nCritérios: cria um array só de números sem alterar a entrada."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva temBuracos(lista).",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction temBuracos(lista) {\n  for (let i = 0; i < lista.length; i++) {\n    if (!(i in lista)) return true\n  }\n  return false\n}\n\nconsole.log(temBuracos(new Array(2)), temBuracos([undefined])) // true false\nCritérios: usa in e não confunde undefined com buraco."
+    }
+  ],
+  "M08-2-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "Como representar um campo que ainda não tem valor?\n(a) Deixando o campo fora do objeto\n(b) Criando o campo já com null\n(c) Guardando o valor em outro array\n(d) Apagando o campo com delete",
+      "answer": "Resposta: (b). Criando o campo já com null"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Quando um truque de desempenho não vale a pena?\n(a) Quando a função tem nome longo\n(b) Quando o código usa objetos\n(c) Quando piora a leitura sem ganho medido\n(d) Quando o projeto roda no Node",
+      "answer": "Resposta: (c). Quando piora a leitura sem ganho medido"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst p = { id: 1, pagamento: null }\np.pagamento = \"pix\"\nconsole.log(Object.keys(p).join(), p.pagamento)\n(a) id,pagamento pix\n(b) pagamento,id pix\n(c) id,pagamento null\n(d) id pix",
+      "answer": "Resposta: (a). id,pagamento pix"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que criar todos os campos de uma vez?",
+      "answer": "Para manter o formato estável e deixar claro, para quem lê, o que o objeto tem."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Cite duas práticas que ajudam o motor e o leitor.",
+      "answer": "Duas entre: criar os campos de uma vez, não mudar o tipo sem motivo e usar arrays de um só tipo."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que não confiar em truques específicos do motor?",
+      "answer": "Porque o comportamento muda entre versões e o ganho precisa ser medido."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Reescreva: const p = {}; p.id = 1; if (pago) p.data = hoje",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst criarPedido = (pago, hoje) => ({\n  id: 1,\n  data: pago ? hoje : null,\n})\n\nconsole.log(criarPedido(false, \"2026-12-31\")) // { id: 1, data: null }\nCritérios: o campo data existe sempre."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Evite que total mude de número para texto ao formatar.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst total = 12.5\nconst totalFormatado = \"R$ \" + total.toFixed(2)\n\nconsole.log(typeof total, totalFormatado) // number R$ 12.50\nCritérios: guarda o texto em outra variável."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva pagar(pedido, forma), que devolve um pedido novo sem acrescentar campos.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst pagar = (pedido, forma) => ({ ...pedido, pagamento: forma })\n\nconst antes = { id: 1, pagamento: null }\nconsole.log(pagar(antes, \"pix\").pagamento, antes.pagamento) // pix null\nCritérios: o campo já existia e o original não muda."
+    }
   ]
 }
