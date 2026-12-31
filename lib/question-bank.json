@@ -15744,5 +15744,193 @@
       "prompt": "Chame uma função que pode não existir sem deixar o programa parar, tratando só ReferenceError.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\ntry {\n  naoExiste()\n} catch (erro) {\n  if (!(erro instanceof ReferenceError)) throw erro\n  console.log(\"função não encontrada\")\n}\nconsole.log(\"segue\")\nCritérios: confere o tipo do erro e relança os outros."
     }
+  ],
+  "M08-1-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que é bytecode?\n(a) O código de máquina do processador\n(b) Instruções intermediárias do motor\n(c) O texto do código já minificado\n(d) A árvore sintática do programa",
+      "answer": "Resposta: (b). Instruções intermediárias do motor"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual parte do V8 executa o bytecode?\n(a) TurboFan\n(b) Sparkplug\n(c) Ignition\n(d) Maglev",
+      "answer": "Resposta: (c). Ignition"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nfunction somar(a, b) {\n  return a + b\n}\nconsole.log(somar(\"2\", 3))\n(a) 23\n(b) 5\n(c) NaN\n(d) 6",
+      "answer": "Resposta: (a). 23"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Onde o bytecode fica entre o código e o processador?",
+      "answer": "Entre os dois: é gerado a partir da AST e é uma forma intermediária, antes do código de máquina."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que não depender de instruções específicas de bytecode?",
+      "answer": "Porque é um detalhe interno, que muda entre motores e versões."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Cite uma vantagem do bytecode sobre o código de máquina.",
+      "answer": "É mais compacto ou não depende do processador."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva uma função somar e o comando para ver o bytecode dela num arquivo soma.js.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n// node --print-bytecode --print-bytecode-filter=somar soma.js\nfunction somar(a, b) {\n  return a + b\n}\n\nconsole.log(somar(2, 3)) // 5\nCritérios: o filtro usa o nome da função e ela é chamada no arquivo."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Represente, num array didático, as instruções de somar(a, b).",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst instrucoes = [\n  [\"carregar\", \"b\"],\n  [\"somar\", \"a\"],\n  [\"devolver\"],\n]\n\nconsole.log(instrucoes.length) // 3\nCritérios: mostra carregar, somar e devolver; é um modelo, não o formato real do V8."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva uma função dobro e chame-a, para inspecionar o bytecode pelo nome.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n// node --print-bytecode --print-bytecode-filter=dobro dobro.js\nfunction dobro(n) {\n  return n * 2\n}\n\nconsole.log(dobro(4)) // 8\nCritérios: a função tem nome próprio e é chamada."
+    }
+  ],
+  "M08-1-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "Qual a vantagem de interpretar no começo?\n(a) Gerar o código mais rápido possível\n(b) Começar sem esperar uma compilação demorada\n(c) Dispensar a análise do código\n(d) Impedir erros de execução",
+      "answer": "Resposta: (b). Começar sem esperar uma compilação demorada"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que é o acumulador?\n(a) A lista das funções já chamadas\n(b) A memória onde ficam os objetos\n(c) O contador de erros do programa\n(d) O lugar do resultado em andamento",
+      "answer": "Resposta: (d). O lugar do resultado em andamento"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nlet acc = 0\nfor (const [op, v] of [[\"c\", 5], [\"s\", 1], [\"m\", 2]]) {\n  if (op === \"c\") acc = v\n  else if (op === \"s\") acc += v\n  else acc *= v\n}\nconsole.log(acc)\n(a) 12\n(b) 7\n(c) 11\n(d) 10",
+      "answer": "Resposta: (a). 12"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Para que serve o feedback coletado?",
+      "answer": "Guardar informações da execução, como os tipos vistos, para ajudar a otimizar depois."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Interpretar é sempre ruim?",
+      "answer": "Não. Para código que roda pouco, compilar pode custar mais do que economiza."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Que custo o interpretador paga?",
+      "answer": "Decodificar cada instrução sempre que ela roda."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Acrescente a instrução subtrair a um mini interpretador com acumulador.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction executar(programa) {\n  let acumulador = 0\n  for (const [instrucao, valor] of programa) {\n    if (instrucao === \"carregar\") acumulador = valor\n    else if (instrucao === \"somar\") acumulador += valor\n    else if (instrucao === \"subtrair\") acumulador -= valor\n  }\n  return acumulador\n}\n\nconsole.log(executar([[\"carregar\", 9], [\"subtrair\", 4]])) // 5\nCritérios: trata subtrair e mantém o resultado no acumulador."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Faça o mini interpretador recusar instrução desconhecida.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction passo(acumulador, instrucao, valor) {\n  if (instrucao === \"carregar\") return valor\n  if (instrucao === \"somar\") return acumulador + valor\n  throw new Error(\"Instrução desconhecida: \" + instrucao)\n}\n\nconsole.log(passo(2, \"somar\", 3)) // 5\nCritérios: gera um erro claro com o nome da instrução."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Anote os tipos vistos por uma soma, num modelo simples de feedback.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst vistos = new Set()\n\nfunction somar(a, b) {\n  vistos.add(typeof a + \"+\" + typeof b)\n  return a + b\n}\n\nsomar(1, 2)\nsomar(\"a\", 1)\nconsole.log(vistos.size) // 2\nCritérios: registra cada combinação de tipos; é só uma analogia do feedback."
+    }
+  ],
+  "M08-1-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que significa just-in-time na compilação?\n(a) Compilar antes de publicar o programa\n(b) Gerar código de máquina durante a execução\n(c) Executar o código sem analisar o texto\n(d) Compilar uma vez para cada processador",
+      "answer": "Resposta: (b). Gerar código de máquina durante a execução"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual nível gera código de máquina rapidamente sem otimizar?\n(a) Ignition\n(b) Maglev\n(c) Sparkplug\n(d) TurboFan",
+      "answer": "Resposta: (c). Sparkplug"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nlet total = 0\nfor (let i = 0; i < 1000; i++) total += 2\nconsole.log(total)\n(a) 2000\n(b) 1000\n(c) 1998\n(d) 2002",
+      "answer": "Resposta: (a). 2000"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que o motor não otimiza tudo ao máximo desde o início?",
+      "answer": "Porque otimizar custa tempo e memória, e só compensa onde há muito uso."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Cite os quatro níveis do V8.",
+      "answer": "Ignition, Sparkplug, Maglev e TurboFan."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que medir uma única chamada engana?",
+      "answer": "Porque a função pode se comportar de outro jeito depois de aquecida e otimizada."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva um laço que aqueça somar e o comando para acompanhar a otimização.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n// node --trace-opt quente.js\nfunction somar(a, b) {\n  return a + b\n}\n\nlet total = 0\nfor (let i = 0; i < 100_000; i++) total = somar(total, 1)\nconsole.log(total) // 100000\nCritérios: chama a função muitas vezes e usa o resultado."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Meça com performance.now o tempo de várias chamadas de uma função.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst quadrado = (n) => n * n\n\nconst inicio = performance.now()\nlet soma = 0\nfor (let i = 0; i < 100_000; i++) soma += quadrado(i)\nconsole.log(soma > 0, performance.now() - inicio >= 0) // true true\nCritérios: mede o laço inteiro e usa o resultado calculado."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Compare o tempo de duas rodadas iguais do mesmo trabalho.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction rodada() {\n  const inicio = performance.now()\n  let total = 0\n  for (let i = 0; i < 100_000; i++) total += i % 3\n  return { total, tempo: performance.now() - inicio }\n}\n\nconst primeira = rodada()\nconst segunda = rodada()\nconsole.log(primeira.total === segunda.total) // true\nconsole.log(primeira.tempo, segunda.tempo)\nCritérios: repete o mesmo trabalho e não assume que a segunda será sempre mais rápida."
+    }
+  ],
+  "M08-1-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "Quando acontece uma desotimização?\n(a) Quando o programa fica sem memória\n(b) Quando uma suposição deixa de valer\n(c) Quando o código é interpretado\n(d) Quando há um erro de sintaxe",
+      "answer": "Resposta: (b). Quando uma suposição deixa de valer"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que acontece com o resultado do programa numa desotimização?\n(a) Fica aproximado\n(b) Vira undefined\n(c) Não muda\n(d) Gera um erro",
+      "answer": "Resposta: (c). Não muda"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst dobrar = (x) => x + x\nfor (let i = 0; i < 1000; i++) dobrar(i)\nconsole.log(dobrar(\"ab\"))\n(a) abab\n(b) NaN\n(c) ab2\n(d) 2ab",
+      "answer": "Resposta: (a). abab"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que o motor faz suposições?",
+      "answer": "Para gerar código mais rápido, especializado no que já foi visto, como receber sempre números."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Quando a desotimização merece atenção?",
+      "answer": "Quando se repete numa parte importante e a medição mostra que isso pesa."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Para onde vai a execução depois de desotimizar?",
+      "answer": "Volta para um nível mais simples, que coleta mais feedback e pode levar a nova otimização."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Provoque uma mudança de tipo depois de aquecer uma função e indique o comando para observar.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n// node --trace-deopt muda.js\nfunction dobrar(x) {\n  return x + x\n}\n\nfor (let i = 0; i < 100_000; i++) dobrar(i)\nconsole.log(dobrar(\"a\")) // aa\nCritérios: aquece com números e só depois passa um texto."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Mantenha a função quente recebendo só números, convertendo o texto na entrada.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst dobrar = (x) => x + x\n\nfunction lerNumero(texto) {\n  const n = Number(texto)\n  if (texto.trim() === \"\" || Number.isNaN(n)) throw new TypeError(\"Número inválido\")\n  return n\n}\n\nconsole.log(dobrar(lerNumero(\"4\"))) // 8\nCritérios: valida e converte na borda, antes de chamar a função."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Separe a junção de textos da soma de números em funções diferentes.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst somarNumeros = (a, b) => a + b\nconst juntarTextos = (a, b) => a + b\n\nconsole.log(somarNumeros(1, 2), juntarTextos(\"a\", \"b\")) // 3 ab\nCritérios: cada função tem um uso claro; o ganho de velocidade precisa ser medido."
+    }
   ]
 }
