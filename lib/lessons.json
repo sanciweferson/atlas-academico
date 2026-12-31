@@ -5131,5 +5131,61 @@
       "Por que o erro de JSON.parse pode ser capturado?"
     ],
     "reading": "MDN — SyntaxError (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError)."
+  },
+  "M08-1-0": {
+    "definition": "Bytecode é um conjunto de instruções intermediárias, entre o seu código e o código de máquina do processador.",
+    "deep": "Depois do parsing, o V8 transforma a AST em bytecode, e o interpretador Ignition o executa. Cada instrução faz um passo pequeno, como carregar um valor ou somar. O bytecode é mais compacto que o código de máquina e não depende do processador. Ele é um detalhe interno: muda entre motores e versões, então não escreva código que dependa dele.",
+    "example": "Uma soma vira poucas instruções: pegar um argumento, somar o outro e devolver o resultado.",
+    "pitfall": "Achar que bytecode é o código de máquina que o processador executa direto.",
+    "exercise": "Salve o código como soma.js, rode node --print-bytecode --print-bytecode-filter=somar soma.js e procure as instruções Add e Return.",
+    "code": "function somar(a, b) {\n  return a + b\n}\n\nconsole.log(somar(2, 3)) // 5",
+    "questions": [
+      "Onde o bytecode fica entre o código e o processador?",
+      "Qual parte do V8 executa o bytecode?",
+      "Por que não depender de instruções específicas?"
+    ],
+    "reading": "V8 — Firing up the Ignition interpreter (https://v8.dev/blog/ignition-interpreter)."
+  },
+  "M08-1-1": {
+    "definition": "Interpretar é executar as instruções uma a uma, sem antes gerar código de máquina para a sua função.",
+    "deep": "O interpretador começa rápido, porque não espera uma compilação demorada. Em troca, paga um custo para decodificar cada instrução sempre que ela roda. O Ignition usa registradores e um acumulador, um lugar onde fica o resultado em andamento. Enquanto executa, o motor também anota informações, como os tipos que passaram por cada operação. Essas anotações são chamadas de feedback e ajudam a otimizar depois.",
+    "example": "Um código de inicialização que roda uma única vez costuma ser atendido bem só pelo interpretador.",
+    "pitfall": "Achar que interpretar é sempre ruim. Para código que roda pouco, compilar pode custar mais do que economiza.",
+    "exercise": "Acrescente a instrução subtrair ao mini interpretador e preveja o resultado antes de rodar.",
+    "code": "// um mini interpretador com acumulador (modelo didático)\nconst programa = [[\"carregar\", 2], [\"somar\", 3], [\"multiplicar\", 4]]\n\nlet acumulador = 0\nfor (const [instrucao, valor] of programa) {\n  if (instrucao === \"carregar\") acumulador = valor\n  else if (instrucao === \"somar\") acumulador += valor\n  else if (instrucao === \"multiplicar\") acumulador *= valor\n}\n\nconsole.log(acumulador) // 20",
+    "questions": [
+      "Qual a vantagem de interpretar no começo?",
+      "O que é o acumulador?",
+      "Para que serve o feedback coletado?"
+    ],
+    "reading": "V8 — Ignition (https://v8.dev/docs/ignition)."
+  },
+  "M08-1-2": {
+    "definition": "Compilação JIT (just-in-time) é gerar código de máquina durante a execução, principalmente para as partes que rodam muito.",
+    "deep": "O V8 atual trabalha em níveis: Ignition interpreta; Sparkplug gera código de máquina rapidamente, sem otimizar; Maglev otimiza gastando um tempo médio; TurboFan otimiza mais a fundo o código mais quente. Subir de nível custa tempo e memória, por isso o motor só investe onde há muito uso. Os otimizadores usam o feedback para fazer suposições, por exemplo que dois valores são sempre números. Os limites para subir de nível mudam entre versões.",
+    "example": "Uma função chamada milhares de vezes dentro de um laço é uma boa candidata à otimização.",
+    "pitfall": "Medir uma única chamada e concluir como a função se comporta depois de aquecida.",
+    "exercise": "Rode com node --trace-opt quente.js e procure linhas que citem somar. O formato muda entre versões do Node.",
+    "code": "function somar(a, b) {\n  return a + b\n}\n\nlet total = 0\nfor (let i = 0; i < 1_000_000; i++) {\n  total = somar(total, 1)\n}\n\nconsole.log(total) // 1000000",
+    "questions": [
+      "O que significa just-in-time?",
+      "Por que o motor não otimiza tudo ao máximo desde o início?",
+      "Cite os quatro níveis do V8."
+    ],
+    "reading": "V8 — Maglev, the fastest optimizing JIT (https://v8.dev/blog/maglev)."
+  },
+  "M08-1-3": {
+    "definition": "Desotimização é quando o motor abandona um código otimizado porque uma suposição deixou de valer.",
+    "deep": "O código otimizado é rápido porque assume coisas vistas antes, como receber sempre números. Ele confere essas suposições; se uma falha, a execução volta para um nível mais simples, sem mudar o resultado do programa. Depois o motor coleta mais feedback e pode otimizar de novo. Uma desotimização isolada é normal. O problema é quando se repete numa parte importante, e isso deve ser confirmado medindo.",
+    "example": "Uma função recebeu números por muito tempo e de repente recebe um texto.",
+    "pitfall": "Reescrever o código inteiro para evitar desotimização sem ter medido se ela pesa.",
+    "exercise": "Rode com node --trace-deopt muda.js e procure a palavra bailout. Depois retire a última linha e compare.",
+    "code": "function dobrar(x) {\n  return x + x\n}\n\nfor (let i = 0; i < 1_000_000; i++) dobrar(i) // só números\n\nconsole.log(dobrar(\"a\")) // aa: o resultado continua correto",
+    "questions": [
+      "Por que o motor faz suposições?",
+      "A desotimização muda o resultado do programa?",
+      "Quando ela merece atenção?"
+    ],
+    "reading": "V8 — Maglev, seção sobre feedback e desotimização (https://v8.dev/blog/maglev)."
   }
 }
