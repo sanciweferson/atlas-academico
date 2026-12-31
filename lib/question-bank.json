@@ -14804,5 +14804,193 @@
       "prompt": "Escreva contarChaves(obj), que conta todas as chaves próprias, inclusive símbolos e não enumeráveis.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction contarChaves(obj) {\n  return Reflect.ownKeys(obj).length\n}\nCritérios: usa Reflect.ownKeys em vez de Object.keys."
     }
+  ],
+  "M07-1-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "Qual destas funções é pura?\n(a) const f = () => Math.random()\n(b) const f = (n) => n * 2\n(c) const f = (l) => l.push(1)\n(d) const f = () => Date.now()",
+      "answer": "Resposta: (b). const f = (n) => n * 2"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst lista = [1, 2]\nconst f = (l) => { l.push(3); return l.length }\nconsole.log(f(lista), f(lista))\n(a) 3 3\n(b) 2 2\n(c) 4 4\n(d) 3 4",
+      "answer": "Resposta: (d). 3 4"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Onde os efeitos colaterais devem ficar num programa?\n(a) Concentrados nas bordas do programa\n(b) Espalhados dentro das regras de negócio\n(c) Eliminados por completo do programa\n(d) Escondidos dentro das funções puras",
+      "answer": "Resposta: (a). Concentrados nas bordas do programa"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Quais são as duas condições de uma função pura?",
+      "answer": "Devolver o mesmo resultado para os mesmos argumentos e não causar efeitos colaterais."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "console.log dentro de uma função é efeito colateral?",
+      "answer": "Sim. Escrever na tela é uma mudança observável além do valor devolvido."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que funções puras são fáceis de testar?",
+      "answer": "Porque basta passar a entrada e comparar a saída, sem preparar banco, API ou variáveis externas."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Reescreva como pura: let desconto = 10; const aplicaDesconto = (preco) => preco - desconto",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst aplicaDesconto = (preco, desconto) => preco - desconto\n\nconsole.log(aplicaDesconto(50, 10)) // 40\nCritérios: recebe o desconto como argumento e não lê variável externa."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva adicionarItem(carrinho, item) sem alterar o array recebido.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst adicionarItem = (carrinho, item) => [...carrinho, item]\n\nconst antes = [\"café\"]\nconst depois = adicionarItem(antes, \"pão\")\nconsole.log(antes.length, depois.length) // 1 2\nCritérios: devolve um array novo e mantém o original."
+    },
+    {
+      "kind": "Código",
+      "prompt": "A função saudacao(nome) usa new Date().getHours(). Torne-a pura.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst saudacao = (nome, hora) => (hora < 12 ? \"Bom dia, \" : \"Olá, \") + nome\n\nconsole.log(saudacao(\"San\", 9))                    // Bom dia, San\nconsole.log(saudacao(\"San\", new Date().getHours())) // a hora entra pela borda\nCritérios: a hora vira argumento e a leitura do relógio fica fora da função."
+    }
+  ],
+  "M07-1-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que const impede?\n(a) Alterar as propriedades do objeto\n(b) Copiar o objeto para outra variável\n(c) Reatribuir a variável a outro valor\n(d) Passar o objeto para uma função",
+      "answer": "Resposta: (c). Reatribuir a variável a outro valor"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual destes métodos altera o array original?\n(a) splice\n(b) slice\n(c) concat\n(d) toSpliced",
+      "answer": "Resposta: (a). splice"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst a = { n: 1, p: { x: 1 } }\nconst b = { ...a }\nb.n = 2\nb.p.x = 2\nconsole.log(a.n, a.p.x)\n(a) 1 1\n(b) 1 2\n(c) 2 1\n(d) 2 2",
+      "answer": "Resposta: (b). 1 2"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual a diferença entre sort e toSorted?",
+      "answer": "sort ordena o próprio array e o devolve. toSorted devolve um array novo ordenado e mantém o original."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que é uma cópia rasa?",
+      "answer": "Uma cópia só do primeiro nível. Os objetos aninhados continuam compartilhados."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual o limite de structuredClone citado na aula?",
+      "answer": "Ele não copia funções."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Copie um usuário trocando endereco.cidade sem alterar o original.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst usuario = { nome: \"San\", endereco: { cidade: \"Recife\" } }\nconst novo = {\n  ...usuario,\n  endereco: { ...usuario.endereco, cidade: \"Natal\" },\n}\n\nconsole.log(usuario.endereco.cidade, novo.endereco.cidade) // Recife Natal\nCritérios: copia os dois níveis."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva concluir(tarefas, id), que devolve um array novo com a tarefa marcada como feita.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst concluir = (tarefas, id) =>\n  tarefas.map((tarefa) => (tarefa.id === id ? { ...tarefa, feita: true } : tarefa))\n\nconsole.log(concluir([{ id: 1, feita: false }], 1)[0].feita) // true\nCritérios: usa map, copia só a tarefa alterada e não muda o original."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva remover(lista, indice) sem usar splice.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst remover = (lista, indice) => lista.filter((_, i) => i !== indice)\n\nconsole.log(remover([\"a\", \"b\", \"c\"], 1)) // [ 'a', 'c' ]\nCritérios: devolve um array novo sem o item do índice."
+    }
+  ],
+  "M07-1-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "Qual a ordem de execução num pipe?\n(a) Da direita para a esquerda\n(b) Todas ao mesmo tempo\n(c) Da esquerda para a direita\n(d) Na ordem alfabética dos nomes",
+      "answer": "Resposta: (c). Da esquerda para a direita"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst pipe = (...fns) => (v) => fns.reduce((x, fn) => fn(x), v)\nconsole.log(pipe((n) => n + 1, (n) => n * 3)(2))\n(a) 9\n(b) 7\n(c) 6\n(d) 5",
+      "answer": "Resposta: (a). 9"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que acontece se uma etapa do pipe esquecer o return?\n(a) O pipe pula essa etapa\n(b) A etapa seguinte recebe undefined\n(c) O pipe volta ao valor inicial\n(d) A etapa anterior roda de novo",
+      "answer": "Resposta: (b). A etapa seguinte recebe undefined"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que significa dizer que funções são valores?",
+      "answer": "Que podem ser guardadas em variáveis, passadas como argumento e devolvidas por outras funções."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual a diferença entre pipe e compose?",
+      "answer": "O pipe aplica da esquerda para a direita. O compose costuma aplicar da direita para a esquerda."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Quando a composição atrapalha?",
+      "answer": "Quando a cadeia fica difícil de depurar. Variáveis com nomes claros podem ser melhores."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Implemente compose, que aplica as funções da direita para a esquerda.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst compose = (...fns) => (valor) => fns.reduceRight((v, fn) => fn(v), valor)\n\nconsole.log(compose((n) => n + 1, (n) => n * 3)(2)) // 7\nCritérios: usa reduceRight e devolve uma função."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Monte com pipe um slug que também remova os acentos.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst pipe = (...fns) => (valor) => fns.reduce((v, fn) => fn(v), valor)\n\nconst slug = pipe(\n  (s) => s.trim().toLowerCase(),\n  (s) => s.normalize(\"NFD\").replace(/[\\u0300-\\u036f]/g, \"\"),\n  (s) => s.replaceAll(\" \", \"-\"),\n)\n\nconsole.log(slug(\"  Programação Básica \")) // programacao-basica\nCritérios: usa normalize com NFD, remove as marcas e todas as etapas devolvem um valor."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie um passo espiar(rotulo) para ver o valor no meio de um pipe.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst espiar = (rotulo) => (valor) => {\n  console.log(rotulo, valor)\n  return valor\n}\n\nconsole.log(espiar(\"meio:\")(5)) // meio: 5 e depois 5\nCritérios: mostra o valor e o devolve sem alterar."
+    }
+  ],
+  "M07-1-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "Com currying, como soma(a, b) passa a ser chamada?\n(a) soma(a, b)()\n(b) soma(a)(b)\n(c) soma()(a, b)\n(d) soma[a][b]",
+      "answer": "Resposta: (b). soma(a)(b)"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst soma = (a) => (b) => a + b\nconsole.log(typeof soma(2, 3))\n(a) number\n(b) undefined\n(c) string\n(d) function",
+      "answer": "Resposta: (d). function"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Que recurso faz a função devolvida lembrar os valores anteriores?\n(a) Closure\n(b) Protótipo\n(c) Hoisting\n(d) Iterador",
+      "answer": "Resposta: (a). Closure"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual a diferença entre currying e aplicação parcial?",
+      "answer": "Currying transforma a função numa sequência de funções de um argumento. Aplicação parcial fixa alguns argumentos e recebe o resto depois."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que o primeiro argumento de bind define?",
+      "answer": "O valor de this. Os argumentos seguintes são os fixados. No exemplo, null porque a função não usa this."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Quando vale evitar currying?",
+      "answer": "Quando não há ganho em criar versões especializadas, porque a chamada fica estranha para quem lê."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie filtrarPor(campo)(valor)(lista) e liste as tarefas concluídas.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst filtrarPor = (campo) => (valor) => (lista) =>\n  lista.filter((item) => item[campo] === valor)\n\nconst concluidas = filtrarPor(\"feita\")(true)\nconsole.log(concluidas([{ id: 1, feita: true }, { id: 2, feita: false }]).length) // 1\nCritérios: três funções de um argumento e uso de filter."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Use bind para criar dobrar a partir de multiplicar(a, b).",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst multiplicar = (a, b) => a * b\nconst dobrar = multiplicar.bind(null, 2)\n\nconsole.log(dobrar(8)) // 16\nCritérios: fixa o primeiro argumento com bind."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva parcial(fn, ...fixos), que devolve uma função que recebe o resto.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst parcial = (fn, ...fixos) => (...resto) => fn(...fixos, ...resto)\n\nconst juntar = (a, b, c) => a + b + c\nconsole.log(parcial(juntar, \"a\")(\"b\", \"c\")) // abc\nCritérios: junta os argumentos fixos com os novos, na ordem certa."
+    }
   ]
 }
