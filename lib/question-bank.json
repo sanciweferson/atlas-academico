@@ -14428,5 +14428,193 @@
       "prompt": "Exporte uma constante e uma função de cálculo e use as duas em outro arquivo.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\n// arquivo: preco.ts\nexport const TAXA = 5\nexport function comTaxa(valor: number): number {\n  return valor + TAXA\n}\n// arquivo: index.ts\nimport { TAXA, comTaxa } from \"./preco.js\"\nconsole.log(TAXA, comTaxa(20)) // 5 25\nCritérios: importar valores sem a palavra type, porque eles existem em execução."
     }
+  ],
+  "M17-4-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "Por onde começar a modelar um domínio?\n(a) Pelas telas que o usuário vai ver\n(b) Pelos nomes que aparecem no problema\n(c) Pelas bibliotecas que o projeto vai usar\n(d) Pelos arquivos que o projeto vai ter",
+      "answer": "Resposta: (b). Pelos nomes que aparecem no problema"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual o problema de usar os boolean soltos pago e cancelado num pedido?\n(a) O compilador não aceita dois boolean no mesmo tipo\n(b) O programa fica impedido de ler os dois campos\n(c) O tipo obriga todo pedido a ficar aberto\n(d) O tipo permite um pedido pago e cancelado juntos",
+      "answer": "Resposta: (d). O tipo permite um pedido pago e cancelado juntos"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\ntype S = { tipo: \"aberto\" } | { tipo: \"pago\"; data: string }\nconst f = (s: S) => s.tipo === \"pago\" ? \"pago em \" + s.data : \"aberto\"\nconsole.log(f({ tipo: \"pago\", data: \"2026-01-05\" }))\n(a) pago em 2026-01-05\n(b) pago em undefined\n(c) aberto em 2026-01-05\n(d) aberto em undefined",
+      "answer": "Resposta: (a). pago em 2026-01-05"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Onde devem ficar os dados que só existem em um estado, como o motivo do cancelamento?",
+      "answer": "Dentro da variante da união que representa esse estado. O motivo fica só em cancelado."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que é o campo discriminante de uma união discriminada?",
+      "answer": "É um campo presente em todas as variantes, com um valor literal diferente em cada uma, como tipo. Conferir esse campo faz o TypeScript saber qual variante está em uso."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que um tipo cheio de campos opcionais é uma armadilha?",
+      "answer": "Porque aceita combinações que não existem no problema, como um pedido com data de pagamento e motivo de cancelamento ao mesmo tempo."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Modele a situação de uma entrega: pendente, enviada (com codigo) ou entregue (com data). Não use campos opcionais.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Entrega =\n  | { tipo: \"pendente\" }\n  | { tipo: \"enviada\"; codigo: string }\n  | { tipo: \"entregue\"; data: string }\nCritérios: três variantes com o mesmo campo discriminante; codigo e data só na variante certa."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva a função descrever para um tipo Pagamento (pix com chave, ou cartao com parcelas), usando switch e never.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Pagamento =\n  | { tipo: \"pix\"; chave: string }\n  | { tipo: \"cartao\"; parcelas: number }\n\nfunction descrever(p: Pagamento): string {\n  switch (p.tipo) {\n    case \"pix\":\n      return \"pix: \" + p.chave\n    case \"cartao\":\n      return \"cartão em \" + p.parcelas + \"x\"\n    default: {\n      const nunca: never = p // erro aqui se surgir uma variante nova\n      return nunca\n    }\n  }\n}\nCritérios: trata as duas variantes e o default atribui o valor a uma variável never."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie os tipos Item e Carrinho e uma função quantidadeTotal que soma as quantidades.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Item = { nome: string; quantidade: number }\ntype Carrinho = { itens: Item[] }\n\nfunction quantidadeTotal(carrinho: Carrinho): number {\n  return carrinho.itens.reduce((soma, i) => soma + i.quantidade, 0)\n}\nCritérios: parâmetro e retorno tipados; carrinho vazio devolve 0."
+    }
+  ],
+  "M17-4-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que fazer antes de começar a converter um código JavaScript?\n(a) Trocar todas as extensões de uma vez\n(b) Reescrever a lógica que parece antiga\n(c) Rodar o código e anotar as saídas\n(d) Marcar os parâmetros com o tipo any",
+      "answer": "Resposta: (c). Rodar o código e anotar as saídas"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Para que serve a opção allowJs?\n(a) Permitir que arquivos .js e .ts convivam no projeto\n(b) Converter arquivos .js em .ts de forma automática\n(c) Desligar os erros de tipo dos arquivos .ts\n(d) Conferir os dados de uma API durante a execução",
+      "answer": "Resposta: (a). Permitir que arquivos .js e .ts convivam no projeto"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nfunction f(total: number, desconto = 2) { return total - desconto }\nconsole.log(f(10, 0), f(10, undefined))\n(a) 8 8\n(b) 10 10\n(c) 8 10\n(d) 10 8",
+      "answer": "Resposta: (d). 10 8"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que converter um arquivo por vez, começando pelos que dependem de menos coisas?",
+      "answer": "Os erros ficam em pouca quantidade e fáceis de localizar, e os arquivos que dependem desses já encontram os tipos prontos."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que não mudar a lógica junto com a conversão?",
+      "answer": "Porque, se o resultado mudar, não dá para saber se a causa foi a lógica nova ou a conversão."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Com desconto numérico, em que caso desconto = 0 e desconto || 0 dão resultados diferentes?",
+      "answer": "Quando o argumento é NaN. desconto || 0 troca NaN por 0, mas o valor padrão só entra com undefined, então o NaN continua e a conta vira NaN."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Converta para TypeScript: function saudar(nome, saudacao) { return (saudacao || \"Oi\") + \", \" + nome }. Mantenha o comportamento, inclusive com texto vazio.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction saudar(nome: string, saudacao?: string): string {\n  return (saudacao || \"Oi\") + \", \" + nome\n}\nCritérios: tipa os parâmetros, mantém o || (um valor padrão mudaria o resultado com texto vazio) e não usa any."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Converta: function maisCaro(produtos) { return produtos.reduce((a, b) => (b.preco > a.preco ? b : a)) }. Mantenha o comportamento.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Produto = { nome: string; preco: number }\n\nfunction maisCaro(produtos: Produto[]): Produto {\n  return produtos.reduce((a, b) => (b.preco > a.preco ? b : a))\n}\nCritérios: tipa entrada e retorno sem mudar a lógica; lista vazia continua lançando erro, como no original."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Converta: function contar(palavras) { const r = {}; for (const p of palavras) r[p] = (r[p] || 0) + 1; return r }",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction contar(palavras: string[]): Record<string, number> {\n  const r: Record<string, number> = {}\n  for (const p of palavras) r[p] = (r[p] || 0) + 1\n  return r\n}\nCritérios: usa Record<string, number>, não usa any e mantém a mesma lógica."
+    }
+  ],
+  "M17-4-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que JSON.parse devolve para o TypeScript?\n(a) Um valor do tipo unknown\n(b) Um valor do tipo any\n(c) Um valor do tipo object\n(d) Um valor do tipo never",
+      "answer": "Resposta: (b). Um valor do tipo any"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que faz escrever dado as Produto?\n(a) Confere os campos durante a execução\n(b) Converte os campos para os tipos certos\n(c) Lança erro se faltar algum campo\n(d) Manda o compilador acreditar no tipo",
+      "answer": "Resposta: (d). Manda o compilador acreditar no tipo"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst dado = JSON.parse('{\"preco\":\"2\"}') as { preco: number }\nconsole.log(dado.preco + 1)\n(a) 3\n(b) NaN\n(c) 21\n(d) 2",
+      "answer": "Resposta: (c). 21"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que os tipos não protegem contra dados de uma API?",
+      "answer": "Porque os tipos são apagados na compilação. Durante a execução nada confere o que chegou."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Onde a validação deve acontecer?",
+      "answer": "Na entrada do programa, onde o dado chega. Dali para dentro o tipo já pode ser usado com segurança."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que conferir dado === null depois de typeof dado !== \"object\"?",
+      "answer": "Porque typeof null também é \"object\". Sem essa conferência, null passaria e o uso de in daria erro."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva ehTexto, um type guard que confere se um valor unknown é uma lista só de textos.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction ehTexto(dado: unknown): dado is string[] {\n  return Array.isArray(dado) && dado.every((x) => typeof x === \"string\")\n}\nCritérios: usa Array.isArray, confere todos os itens e retorna dado is string[]."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva lerUsuario, que recebe unknown e devolve { id: number; nome: string } ou null.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Usuario = { id: number; nome: string }\n\nfunction lerUsuario(dado: unknown): Usuario | null {\n  if (typeof dado !== \"object\" || dado === null) return null\n  if (!(\"id\" in dado) || typeof dado.id !== \"number\") return null\n  if (!(\"nome\" in dado) || typeof dado.nome !== \"string\") return null\n  return { id: dado.id, nome: dado.nome }\n}\nCritérios: confere objeto, null e os dois campos, sem usar as nem any."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Busque um produto com fetch e só devolva o dado depois de conferir que preco é number.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nasync function buscarPreco(url: string): Promise<number | null> {\n  const resposta = await fetch(url)\n  if (!resposta.ok) return null\n  const dado: unknown = await resposta.json()\n  if (typeof dado !== \"object\" || dado === null) return null\n  if (!(\"preco\" in dado) || typeof dado.preco !== \"number\") return null\n  return dado.preco\n}\nCritérios: confere resposta.ok, guarda o JSON como unknown e valida antes de usar."
+    }
+  ],
+  "M17-4-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que significa um código compilar sem erro?\n(a) Que os tipos são compatíveis, mas a regra pode estar errada\n(b) Que as contas estão certas e não precisam de teste\n(c) Que os dados externos já foram conferidos\n(d) Que os casos de borda já foram todos tratados",
+      "answer": "Resposta: (a). Que os tipos são compatíveis, mas a regra pode estar errada"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Numa revisão, por que any, as e ! merecem atenção?\n(a) Porque deixam o programa mais lento ao executar\n(b) Porque impedem o código de ser compilado\n(c) Porque podem esconder um problema de tipo\n(d) Porque só funcionam em arquivos JavaScript",
+      "answer": "Resposta: (c). Porque podem esconder um problema de tipo"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst notas: number[] = []\nconsole.log(notas.reduce((s, n) => s + n, 0) / notas.length)\n(a) 0\n(b) NaN\n(c) undefined\n(d) Infinity",
+      "answer": "Resposta: (b). NaN"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Cite um tipo de erro que o compilador não pega.",
+      "answer": "Erro de regra de negócio, como contar como zero a nota de quem ainda não fez a prova."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Quais casos de borda conferir numa função que calcula uma média?",
+      "answer": "Lista vazia, valor ausente, todos os valores ausentes e o zero, que é um valor válido."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual o papel dos tipos, da validação e dos testes?",
+      "answer": "Os tipos descrevem os dados, a validação protege a entrada durante a execução e os testes conferem se o resultado está certo."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva maiorNota, que ignora alunos sem nota e devolve null se ninguém tiver nota.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Aluno = { nome: string; nota?: number }\n\nfunction maiorNota(alunos: Aluno[]): number | null {\n  const notas = alunos\n    .map((a) => a.nota)\n    .filter((n): n is number => n !== undefined)\n  return notas.length === 0 ? null : Math.max(...notas)\n}\nCritérios: ignora ausentes, mantém a nota 0 e trata a lista sem notas."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Revise: function primeiro(nomes: string[]) { return nomes[0]!.toUpperCase() }. Remova o ! e trate a lista vazia.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction primeiro(nomes: string[]): string | null {\n  const nome = nomes[0]\n  return nome === undefined ? null : nome.toUpperCase()\n}\nCritérios: não usa ! nem as, e o retorno mostra que pode não haver nome."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva conferências simples, com console.assert, para somar(a: number, b: number), incluindo zero e negativo.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst somar = (a: number, b: number): number => a + b\n\nconsole.assert(somar(2, 3) === 5, \"soma simples\")\nconsole.assert(somar(0, 0) === 0, \"zero\")\nconsole.assert(somar(-2, 1) === -1, \"negativo\")\nCritérios: cobre um caso comum e os casos de borda, com o valor esperado em cada um."
+    }
   ]
 }
