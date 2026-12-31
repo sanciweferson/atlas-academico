@@ -5187,5 +5187,61 @@
       "Quando ela merece atenção?"
     ],
     "reading": "V8 — Maglev, seção sobre feedback e desotimização (https://v8.dev/blog/maglev)."
+  },
+  "M08-2-0": {
+    "definition": "Hidden class é a descrição interna que o motor cria para o formato de um objeto: quais propriedades ele tem e onde cada uma fica.",
+    "deep": "No V8, essa descrição é chamada de Map, mas não é o Map do JavaScript. Objetos criados com as mesmas propriedades, na mesma ordem, costumam compartilhar a mesma hidden class. Acrescentar propriedades em outra ordem cria caminhos diferentes. Apagar com delete pode levar o objeto a um modo de dicionário, com acesso mais lento. Nada disso muda o resultado do programa, só o desempenho.",
+    "example": "Uma lista de produtos criada pela mesma função tem objetos com o mesmo formato.",
+    "pitfall": "Criar o objeto vazio e acrescentar campos em ordens diferentes em cada parte do código.",
+    "exercise": "Reescreva o código com uma função criarPonto(x, y) que sempre crie as propriedades na mesma ordem.",
+    "code": "const a = { x: 1, y: 2 }\nconst b = { x: 3, y: 4 } // mesmo formato de a\nconst c = { y: 6, x: 5 } // outra ordem, outro formato\n\nconsole.log(Object.keys(a)) // [ 'x', 'y' ]\nconsole.log(Object.keys(c)) // [ 'y', 'x' ]",
+    "questions": [
+      "O que uma hidden class descreve?",
+      "Por que a ordem das propriedades importa?",
+      "Que efeito delete pode ter?"
+    ],
+    "reading": "V8 — Maps (Hidden Classes) (https://v8.dev/docs/hidden-classes)."
+  },
+  "M08-2-1": {
+    "definition": "Inline cache é a memória que um ponto do código guarda sobre os formatos já vistos, para achar uma propriedade mais depressa.",
+    "deep": "Em vez de procurar o nome a cada acesso, o motor lembra o formato do objeto e a posição da propriedade. Se o ponto vê um só formato, ele é monomórfico. Com poucos formatos, polimórfico. Com muitos, megamórfico, e o atalho perde força. A memória é de cada ponto do código, não do objeto. Os limites exatos são detalhes do motor.",
+    "example": "Uma função que sempre recebe objetos criados pela mesma factory mantém o acesso previsível.",
+    "pitfall": "Achar que polimorfismo é erro. É normal; só merece atenção numa parte quente e medida.",
+    "exercise": "Liste os formatos que a função nomeDe recebe no exemplo e faça todos os objetos terem o mesmo formato.",
+    "code": "function nomeDe(item) {\n  return item.nome // este ponto tem o próprio cache\n}\n\nconsole.log(nomeDe({ nome: \"A\" }))\nconsole.log(nomeDe({ nome: \"B\", preco: 2 }))\nconsole.log(nomeDe({ id: 1, nome: \"C\" }))",
+    "questions": [
+      "O que o inline cache lembra?",
+      "Qual a diferença entre monomórfico e polimórfico?",
+      "O cache pertence ao objeto ou ao ponto do código?"
+    ],
+    "reading": "Mathias Bynens — Shapes and Inline Caches (https://mathiasbynens.be/notes/shapes-ics)."
+  },
+  "M08-2-2": {
+    "definition": "O V8 classifica os arrays pelo tipo dos elementos e pela existência de buracos, para escolher como guardá-los e percorrê-los.",
+    "deep": "Um array só de inteiros pequenos tem uma representação mais especializada que um com decimais, e este, mais que um com tipos misturados. Um array sem buracos é chamado de packed; com buracos, holey. As mudanças vão apenas do mais específico para o mais geral: tirar o texto depois não faz o array voltar. new Array(3) já começa com buracos. Array.from e o literal [] com push evitam isso.",
+    "example": "Uma lista de preços que recebe um texto como \"sem preço\" deixa de ser uma lista só de números.",
+    "pitfall": "Criar um buraco escrevendo muito além do fim do array.",
+    "exercise": "Monte um array com os números de 0 a 4 sem criar buracos, de duas formas.",
+    "code": "const inteiros = [1, 2, 3]   // só inteiros pequenos\ninteiros.push(4.5)           // agora inclui decimais\ninteiros.push(\"cinco\")       // agora aceita qualquer valor\n\nconst comBuracos = new Array(3)\nconsole.log(0 in comBuracos) // false: a posição não existe\n\nconst cheio = Array.from({ length: 3 }, () => 0)\nconsole.log(0 in cheio)      // true",
+    "questions": [
+      "O que é um array holey?",
+      "Um array volta a ser mais específico depois?",
+      "Como criar um array sem buracos?"
+    ],
+    "reading": "V8 — Elements kinds in V8 (https://v8.dev/blog/elements-kinds)."
+  },
+  "M08-2-3": {
+    "definition": "Código previsível mantém formatos e tipos estáveis, o que facilita o trabalho do motor e também o de quem lê.",
+    "deep": "Crie objetos com todas as propriedades de uma vez, usando null no que ainda não tem valor. Evite mudar o tipo de uma variável ou de um campo sem motivo. Prefira arrays de um só tipo. Essas práticas costumam deixar o código mais claro. Não troque legibilidade por truques de desempenho: o comportamento do motor muda entre versões, e o ganho precisa ser medido.",
+    "example": "Um pedido já nasce com pagamento: null e recebe o valor depois, sem ganhar um campo novo.",
+    "pitfall": "Otimizar para o motor um código que roda poucas vezes.",
+    "exercise": "Procure no seu projeto um objeto que ganha campos depois de criado e avalie se eles poderiam nascer juntos.",
+    "code": "function criarPedido(id) {\n  return { id, total: 0, pagamento: null } // todos os campos desde o início\n}\n\nconst pedido = criarPedido(1)\npedido.pagamento = \"pix\"\nconsole.log(Object.keys(pedido)) // [ 'id', 'total', 'pagamento' ]",
+    "questions": [
+      "Por que criar todos os campos de uma vez?",
+      "Que práticas ajudam o motor e o leitor?",
+      "Quando um truque de desempenho não vale a pena?"
+    ],
+    "reading": "V8 — Elements kinds in V8 (https://v8.dev/blog/elements-kinds)."
   }
 }
