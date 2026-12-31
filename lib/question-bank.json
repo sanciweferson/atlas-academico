@@ -15368,5 +15368,193 @@
       "prompt": "Reorganize uma data dd/mm/aaaa para aaaa-mm-dd usando replace com grupos nomeados.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst formato = /^(?<dia>\\d{2})\\/(?<mes>\\d{2})\\/(?<ano>\\d{4})$/\n\nconsole.log(\"30/12/2026\".replace(formato, \"$<ano>-$<mes>-$<dia>\")) // 2026-12-30\nCritérios: usa a referência $<nome> no texto de substituição."
     }
+  ],
+  "M07-4-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "Por que começar pelo exemplo de uso?\n(a) Para escolher o nome do repositório\n(b) Para derivar dele as funções necessárias\n(c) Para dispensar os testes depois\n(d) Para publicar antes de implementar",
+      "answer": "Resposta: (b). Para derivar dele as funções necessárias"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que um validador do projeto devolve quando está tudo certo?\n(a) true\n(b) Um texto vazio\n(c) null\n(d) O próprio valor",
+      "answer": "Resposta: (c). null"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst obrigatorio = (v) => String(v ?? \"\").trim() ? null : \"Campo obrigatório\"\nconsole.log(obrigatorio(\"  \"), obrigatorio(\"a\"))\n(a) Campo obrigatório null\n(b) null null\n(c) null Campo obrigatório\n(d) Campo obrigatório a",
+      "answer": "Resposta: (a). Campo obrigatório null"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que ficou fora da primeira versão?",
+      "answer": "Validação assíncrona e objetos aninhados."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Cite dois casos-limite do projeto.",
+      "answer": "Dois entre: campo ausente, texto só com espaços e campo sem regra."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que definir o que a biblioteca não faz?",
+      "answer": "Para a primeira versão ter um tamanho que dá para terminar, sem tentar cobrir todos os casos."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva o esquema e o resultado esperado para validar um login com email e senha (mínimo 8).",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst obrigatorio = (v) => String(v ?? \"\").trim() ? null : \"Campo obrigatório\"\nconst minimo = (n) => (v) => String(v ?? \"\").length >= n ? null : \"Mínimo de \" + n + \" caracteres\"\n\nconst esquema = { email: [obrigatorio], senha: [obrigatorio, minimo(8)] }\nconst dados = { email: \"\", senha: \"123\" }\nconst esperado = {\n  valido: false,\n  erros: { email: \"Campo obrigatório\", senha: \"Mínimo de 8 caracteres\" },\n}\nCritérios: cada campo tem uma lista de validadores e o resultado informa todos os campos com erro."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva o validador obrigatorio seguindo as regras do plano.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst obrigatorio = (valor) =>\n  String(valor ?? \"\").trim() ? null : \"Campo obrigatório\"\n\nconsole.log(obrigatorio(undefined), obrigatorio(0)) // Campo obrigatório null\nCritérios: função pura, devolve null ou mensagem e trata campo ausente, espaços e zero."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Transforme três casos-limite em uma lista de entradas e saídas esperadas.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst casos = [\n  { nome: \"campo ausente\", entrada: undefined, esperado: \"Campo obrigatório\" },\n  { nome: \"só espaços\", entrada: \"   \", esperado: \"Campo obrigatório\" },\n  { nome: \"zero\", entrada: 0, esperado: null },\n]\n\nconsole.log(casos.length) // 3\nCritérios: cada caso tem nome, entrada e resultado esperado."
+    }
+  ],
+  "M07-4-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "Qual é a ordem de implementação recomendada?\n(a) Vários campos, depois um validador\n(b) Um validador, um campo e então vários\n(c) O README, os arquivos e então o código\n(d) Todos os validadores de uma só vez",
+      "answer": "Resposta: (b). Um validador, um campo e então vários"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst minimo = (n) => (v) => String(v ?? \"\").length >= n ? null : \"curto\"\nconsole.log(minimo(3)(\"ab\"), minimo(3)(\"abc\"))\n(a) null curto\n(b) curto curto\n(c) null null\n(d) curto null",
+      "answer": "Resposta: (d). curto null"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Se um campo falha em duas regras, qual mensagem fica no resultado?\n(a) A do primeiro erro encontrado\n(b) A do último erro encontrado\n(c) As duas, separadas por vírgula\n(d) Nenhuma, e o campo é aceito",
+      "answer": "Resposta: (a). A do primeiro erro encontrado"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Que padrão minimo(n) usa?",
+      "answer": "Factory: uma função que cria um validador já configurado."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que validar não altera os dados?",
+      "answer": "Porque só lê os dados e monta um objeto novo de erros, sem efeito colateral sobre a entrada."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que acontece com um campo que não está no esquema?",
+      "answer": "É ignorado: validar percorre só os campos do esquema."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie o validador maximo(n) com a mesma assinatura de minimo.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst maximo = (n) => (v) =>\n  String(v ?? \"\").length <= n ? null : \"Máximo de \" + n + \" caracteres\"\n\nconsole.log(maximo(3)(\"abcd\")) // Máximo de 3 caracteres\nCritérios: devolve uma função que responde null ou mensagem e aceita o limite exato."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie o validador formatoEmail.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst formatoEmail = (v) =>\n  /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String(v ?? \"\")) ? null : \"E-mail inválido\"\n\nconsole.log(formatoEmail(\"san@exemplo.com\"), formatoEmail(\"san\")) // null E-mail inválido\nCritérios: usa ^ e $, sem a marca g, e trata campo ausente."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie igualA(outro, mensagem) e use para conferir a confirmação de senha.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst igualA = (outro, mensagem) => (v) => (v === outro ? null : mensagem)\n\nconst senha = \"segredo123\"\nconsole.log(igualA(senha, \"As senhas não conferem\")(\"segredo\")) // As senhas não conferem\nCritérios: é uma factory pura com a mesma assinatura de validador."
+    }
+  ],
+  "M07-4-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "Qual comando roda os testes do Node?\n(a) node --check\n(b) node --test\n(c) node --watch\n(d) node --run",
+      "answer": "Resposta: (b). node --test"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Quando usar deepStrictEqual?\n(a) Para comparar objetos\n(b) Para comparar só textos\n(c) Para testar funções lentas\n(d) Para ignorar os tipos",
+      "answer": "Resposta: (a). Para comparar objetos"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconsole.log(String(undefined ?? \"\").length, String(0 ?? \"\").length)\n(a) 9 1\n(b) 9 0\n(c) 0 1\n(d) 0 0",
+      "answer": "Resposta: (c). 0 1"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que testar valores no limite?",
+      "answer": "Porque é onde erros como trocar >= por > aparecem."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que fazer antes de corrigir um bug?",
+      "answer": "Escrever um teste que falha por causa dele e só então corrigir."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que significa testar apenas o caminho feliz?",
+      "answer": "Testar só as entradas corretas, deixando de fora os erros e os limites."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva testes para minimo(3) com undefined, \"ab\" e \"abc\".",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nimport test from \"node:test\"\nimport assert from \"node:assert/strict\"\n\nconst minimo = (n) => (v) => String(v ?? \"\").length >= n ? null : \"curto\"\n\ntest(\"recusa campo ausente\", () => {\n  assert.strictEqual(minimo(3)(undefined), \"curto\")\n})\ntest(\"recusa dois caracteres\", () => {\n  assert.strictEqual(minimo(3)(\"ab\"), \"curto\")\n})\ntest(\"aceita exatamente três\", () => {\n  assert.strictEqual(minimo(3)(\"abc\"), null)\n})\nCritérios: um comportamento por teste, nomes claros e os dois lados do limite."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Teste com deepStrictEqual o resultado completo de validar para um campo vazio.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nimport test from \"node:test\"\nimport assert from \"node:assert/strict\"\n\nfunction validar(esquema, dados) {\n  const erros = {}\n  for (const [campo, regras] of Object.entries(esquema)) {\n    for (const regra of regras) {\n      const mensagem = regra(dados[campo])\n      if (mensagem) {\n        erros[campo] = mensagem\n        break\n      }\n    }\n  }\n  return { valido: Object.keys(erros).length === 0, erros }\n}\n\ntest(\"informa o campo vazio\", () => {\n  const obrigatorio = (v) => (v ? null : \"Campo obrigatório\")\n  assert.deepStrictEqual(validar({ nome: [obrigatorio] }, { nome: \"\" }), {\n    valido: false,\n    erros: { nome: \"Campo obrigatório\" },\n  })\n})\nCritérios: compara o objeto inteiro, com valido e erros."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva um teste garantindo que validar um valor não altera o objeto recebido.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nimport test from \"node:test\"\nimport assert from \"node:assert/strict\"\n\nconst conferirNome = (dados) => (dados.nome ? null : \"Campo obrigatório\")\n\ntest(\"não altera os dados\", () => {\n  const dados = Object.freeze({ nome: \"\" })\n  conferirNome(dados)\n  assert.deepStrictEqual(dados, { nome: \"\" })\n})\nCritérios: congela a entrada e compara com o valor original."
+    }
+  ],
+  "M07-4-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "Para que serve o JSDoc?\n(a) Executar os testes do projeto\n(b) Descrever parâmetros e retorno das funções\n(c) Converter o projeto para TypeScript\n(d) Publicar a biblioteca automaticamente",
+      "answer": "Resposta: (b). Descrever parâmetros e retorno das funções"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Por que seguir o README numa pasta vazia?\n(a) Para revelar um passo que faltava\n(b) Para os testes rodarem mais rápido\n(c) Para apagar os arquivos antigos\n(d) Para gerar o JSDoc sozinho",
+      "answer": "Resposta: (a). Para revelar um passo que faltava"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst minimo = (n) => (v) => String(v ?? \"\").length >= n ? null : \"Mínimo de \" + n\nconsole.log(minimo(3)(12345))\n(a) Mínimo de 3\n(b) 12345\n(c) null\n(d) undefined",
+      "answer": "Resposta: (c). null"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que um README precisa ter?",
+      "answer": "O que a biblioteca faz, como instalar, um exemplo que funciona, a lista de validadores e as limitações."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que testar numa cópia limpa?",
+      "answer": "Para confirmar que o projeto não depende de algo que só existe na sua máquina ou pasta."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que escrever o que ficou para depois?",
+      "answer": "Para quem usa conhecer os limites e não ser pego de surpresa."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva o JSDoc de um validador maximo(n).",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n/**\n * Cria um validador de tamanho máximo.\n * @param {number} n quantidade máxima de caracteres\n * @returns {(valor: unknown) => string | null}\n */\nconst maximo = (n) => (v) =>\n  String(v ?? \"\").length <= n ? null : \"Máximo de \" + n + \" caracteres\"\nCritérios: descreve o que faz, o parâmetro e o retorno."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva a parte de uso de um README em um exemplo que possa ser executado.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n// ## Uso\nconst obrigatorio = (v) => String(v ?? \"\").trim() ? null : \"Campo obrigatório\"\n\nconsole.log(obrigatorio(\"San\")) // null\nconsole.log(obrigatorio(\"\"))    // Campo obrigatório\nCritérios: o exemplo roda sozinho e mostra o caso de sucesso e o de erro."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Na revisão, proteja minimo contra um n que não seja inteiro positivo.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction minimo(n) {\n  if (!Number.isInteger(n) || n < 1) {\n    throw new RangeError(\"n deve ser um inteiro maior que zero\")\n  }\n  return (v) =>\n    String(v ?? \"\").length >= n ? null : \"Mínimo de \" + n + \" caracteres\"\n}\nCritérios: valida na criação do validador e gera um erro claro."
+    }
   ]
 }
