@@ -4907,5 +4907,61 @@
       "Por que p não precisou de tipo dentro do map?"
     ],
     "reading": "TypeScript Handbook — More on Functions (https://www.typescriptlang.org/docs/handbook/2/functions.html)."
+  },
+  "M17-2-0": {
+    "definition": "Uma union diz que o valor pode ser de um entre vários tipos, como string | number. Um tipo literal é um valor exato usado como tipo, como \"aberto\".",
+    "deep": "Com uma union, você só usa sem conferir aquilo que todos os tipos dela têm. Juntando literais, você cria uma lista fechada de opções, e um erro de digitação é recusado. Uma const com texto recebe o tipo literal. Um let recebe o tipo geral, string, porque o valor pode mudar. O mesmo acontece com propriedades de um objeto comum.",
+    "example": "Um pedido só pode estar aberto, pago ou cancelado. Com essa union, escrever \"pgo\" por engano aparece como erro antes de o programa rodar.",
+    "pitfall": "Guardar \"aberto\" em um let sem anotar o tipo e depois passar para uma função que pede Status. O tipo virou string e a chamada é recusada.",
+    "exercise": "Antes de rodar, escreva o que o código imprime. Depois tire o // de mostrar(solto) e explique por que fixo passa e solto não.",
+    "code": "type Status = \"aberto\" | \"pago\" | \"cancelado\"\n\nfunction mostrar(status: Status) {\n  console.log(\"Pedido \" + status)\n}\n\nmostrar(\"pago\")\n\nconst fixo = \"aberto\" // tipo: \"aberto\"\nmostrar(fixo)\n\nlet solto = \"aberto\" // tipo: string\n// mostrar(solto) // erro: string não é Status\n// mostrar(\"pgo\") // erro: \"pgo\" não é Status\n\nlet codigo: string | number = \"A10\"\ncodigo = 42\nconsole.log(solto, codigo)",
+    "questions": [
+      "O que uma union permite?",
+      "Por que const e let recebem tipos diferentes para o mesmo texto?",
+      "Qual é a vantagem de usar literais no lugar de string?"
+    ],
+    "reading": "TypeScript Handbook — Everyday Types, partes de Union Types e Literal Types (https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)."
+  },
+  "M17-2-1": {
+    "definition": "Narrowing é conferir o que o valor é, para o TypeScript estreitar o tipo dentro daquele trecho. typeof serve para tipos primitivos, in para saber se um objeto tem uma propriedade e instanceof para instâncias de uma classe, como Date.",
+    "deep": "Essas conferências são JavaScript de verdade e acontecem na execução; o TypeScript só lê o que você escreveu. Depois de um return, ele sabe que o caso tratado não chega mais nas linhas de baixo. typeof devolve \"object\" tanto para array quanto para null, então use Array.isArray e === null. instanceof não funciona com type nem interface, porque eles não existem em execução.",
+    "example": "Um campo pode chegar como texto, número, data ou vazio. A função confere um caso de cada vez e trata cada um do jeito certo.",
+    "pitfall": "Confiar em typeof valor === \"object\" para garantir que há um objeto. null também passa nesse teste.",
+    "exercise": "Antes de rodar, escreva as seis saídas. Depois apague a linha do valor === null e leia o erro.",
+    "code": "function descrever(valor: string | number | Date | null) {\n  if (valor === null) return \"vazio\"\n  if (typeof valor === \"string\") return valor.toUpperCase()\n  if (valor instanceof Date) return valor.getUTCFullYear().toString()\n  return valor.toFixed(2) // aqui só sobrou number\n}\n\ntype Gato = { miar: () => string }\ntype Cao = { latir: () => string }\n\nfunction falar(animal: Gato | Cao) {\n  if (\"miar\" in animal) return animal.miar()\n  return animal.latir()\n}\n\nconsole.log(descrever(\"oi\"))\nconsole.log(descrever(5))\nconsole.log(descrever(null))\nconsole.log(descrever(new Date(\"2026-01-15\")))\nconsole.log(falar({ latir: () => \"au\" }))\nconsole.log(typeof null, typeof [1, 2])\n// descrever(true) // erro: boolean não está na union",
+    "questions": [
+      "Quando usar typeof, in e instanceof?",
+      "Por que typeof não serve para reconhecer null?",
+      "Por que instanceof não funciona com uma interface?"
+    ],
+    "reading": "TypeScript Handbook — Narrowing (https://www.typescriptlang.org/docs/handbook/2/narrowing.html)."
+  },
+  "M17-2-2": {
+    "definition": "Uma união discriminada junta objetos que têm um campo em comum, com um valor literal diferente em cada um. Esse campo diz qual formato você tem na mão.",
+    "deep": "Ao testar o campo, o TypeScript sabe quais outras propriedades existem. É melhor que um único objeto cheio de opcionais, porque impede combinações que não fazem sentido. Num switch, o default pode receber o valor em uma variável never: enquanto todos os casos forem tratados, compila; se surgir um formato novo sem case, dá erro.",
+    "example": "Uma busca pode estar carregando, ter dado certo, com os dados, ou ter falhado, com uma mensagem. Cada estado carrega só o que faz sentido para ele.",
+    "pitfall": "Declarar o campo como string. Sem valores literais, o TypeScript não consegue separar os formatos.",
+    "exercise": "Antes de rodar, escreva as duas saídas. Depois acrescente | { tipo: \"quadrado\"; lado: number } em Forma e leia o erro no default.",
+    "code": "type Forma =\n  | { tipo: \"circulo\"; raio: number }\n  | { tipo: \"retangulo\"; largura: number; altura: number }\n\nfunction area(forma: Forma): number {\n  switch (forma.tipo) {\n    case \"circulo\":\n      return 3.14 * forma.raio ** 2\n    case \"retangulo\":\n      return forma.largura * forma.altura\n    default: {\n      const faltou: never = forma // dá erro se faltar um case\n      return faltou\n    }\n  }\n}\n\nconsole.log(area({ tipo: \"circulo\", raio: 2 }))\nconsole.log(area({ tipo: \"retangulo\", largura: 3, altura: 4 }))\n// area({ tipo: \"circulo\", largura: 3 }) // erro: círculo não tem largura",
+    "questions": [
+      "O que é o campo discriminante?",
+      "Por que isso é melhor que várias propriedades opcionais?",
+      "Para que serve o never no default?"
+    ],
+    "reading": "TypeScript Handbook — Narrowing, partes de Discriminated unions e Exhaustiveness checking (https://www.typescriptlang.org/docs/handbook/2/narrowing.html)."
+  },
+  "M17-2-3": {
+    "definition": "Um type guard próprio é uma função com retorno do tipo valor is Produto. Quando ela devolve true, o TypeScript passa a tratar o valor como Produto.",
+    "deep": "Em execução, a função devolve um boolean comum. Ela é útil com dados unknown, como o resultado de JSON.parse ou a resposta de uma API. Confira tudo o que o tipo promete: que é um objeto, que não é null e que cada propriedade existe com o tipo certo.",
+    "example": "Antes de mostrar um produto vindo de fora, o site confere se ele tem nome em texto e preço em número. Se não tiver, mostra uma mensagem em vez de quebrar.",
+    "pitfall": "O TypeScript não verifica se a sua checagem está certa. Se a função disser true para qualquer coisa, ele acredita, e o erro aparece só em execução.",
+    "exercise": "Antes de rodar, escreva as duas saídas. Depois troque o return de ehProduto por return true, mude o texto do JSON para '{\"nome\":\"Caneta\"}' e explique por que compila mas quebra.",
+    "code": "type Produto = { nome: string; preco: number }\n\nfunction ehProduto(valor: unknown): valor is Produto {\n  return (\n    typeof valor === \"object\" &&\n    valor !== null &&\n    \"nome\" in valor &&\n    typeof valor.nome === \"string\" &&\n    \"preco\" in valor &&\n    typeof valor.preco === \"number\"\n  )\n}\n\nconst dados: unknown = JSON.parse('{\"nome\":\"Caneta\",\"preco\":2.5}')\n// console.log(dados.nome) // erro: dados é unknown\n\nif (ehProduto(dados)) {\n  console.log(dados.nome, dados.preco.toFixed(2))\n} else {\n  console.log(\"dado inválido\")\n}\n\nconsole.log(ehProduto({ nome: \"Lápis\", preco: \"1\" }))",
+    "questions": [
+      "O que significa o retorno valor is Produto?",
+      "Por que dados começa como unknown?",
+      "O que acontece se o type guard estiver errado?"
+    ],
+    "reading": "TypeScript Handbook — Narrowing, parte de Using type predicates (https://www.typescriptlang.org/docs/handbook/2/narrowing.html)."
   }
 }
