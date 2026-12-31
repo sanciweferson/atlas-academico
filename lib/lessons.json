@@ -5299,5 +5299,61 @@
       "Que sinal sugere um vazamento?"
     ],
     "reading": "Chrome DevTools — Fix memory problems (https://developer.chrome.com/docs/devtools/memory-problems)."
+  },
+  "M08-4-0": {
+    "definition": "Medir antes de otimizar é descobrir onde o tempo ou a memória são gastos antes de mudar o código.",
+    "deep": "A intuição sobre o que é lento erra com frequência. Defina o problema em números, como a busca demora 2 segundos com 10 mil itens, e uma meta. Meça, mude uma coisa e meça de novo nas mesmas condições. No JavaScript, performance.now mede intervalos e console.time ajuda em testes rápidos. Se a parte que você quer otimizar representa pouco do total, melhorá-la quase não muda nada.",
+    "example": "Uma tela parece lenta por causa de um laço, mas a medição mostra que o tempo está na espera da rede.",
+    "pitfall": "Trocar código claro por código complicado sem saber se havia um problema.",
+    "exercise": "Escolha uma ação lenta do seu projeto, anote o tempo atual e a meta antes de mexer.",
+    "code": "const lista = Array.from({ length: 100_000 }, (_, i) => i)\n\nconst inicio = performance.now()\nconst total = lista.reduce((soma, n) => soma + n, 0)\nconst tempo = performance.now() - inicio\n\nconsole.log(total) // 4999950000\nconsole.log(`${tempo.toFixed(2)} ms`) // varia a cada execução",
+    "questions": [
+      "O que definir antes de otimizar?",
+      "Por que mudar uma coisa por vez?",
+      "Vale otimizar uma parte que representa pouco do total?"
+    ],
+    "reading": "MDN — Performance.now (https://developer.mozilla.org/en-US/docs/Web/API/Performance/now)."
+  },
+  "M08-4-1": {
+    "definition": "Profiler é a ferramenta que registra o que o programa faz enquanto roda, mostrando onde há gasto de CPU e de memória.",
+    "deep": "No Chrome, o painel Performance grava uma ação e mostra as funções no tempo, num gráfico de chamas: a largura indica duração. Self time é o tempo da própria função; total time inclui o que ela chama. Para memória, o painel Memory tira snapshots do heap. Compare um antes e outro depois de repetir a ação várias vezes: objetos que só aumentam são suspeitos. Grave de preferência numa janela anônima, para extensões não atrapalharem.",
+    "example": "Uma função aparece larga no gráfico porque chama milhares de vezes uma formatação de data.",
+    "pitfall": "Gravar muito tempo, com várias ações juntas, e não saber o que causou cada pico.",
+    "exercise": "Cole o código no console, grave no painel Performance, execute trabalho() e encontre a função. Compare o perfil com um laço dez vezes menor.",
+    "code": "function trabalho() {\n  performance.mark(\"inicio\")\n  let total = 0\n  for (let i = 0; i < 5_000_000; i++) total += Math.sqrt(i)\n  performance.measure(\"trabalho\", \"inicio\") // marca o trecho na gravação\n  return total\n}\n\nconsole.log(trabalho() > 0) // true",
+    "questions": [
+      "Qual a diferença entre self time e total time?",
+      "Como um snapshot do heap ajuda a achar um vazamento?",
+      "Por que gravar uma ação por vez?"
+    ],
+    "reading": "Chrome DevTools — Analyze runtime performance (https://developer.chrome.com/docs/devtools/performance)."
+  },
+  "M08-4-2": {
+    "definition": "Um benchmark confiável compara alternativas em condições iguais, várias vezes, medindo o que realmente importa.",
+    "deep": "Uma medição isolada varia por causa de aquecimento, coleta de lixo e outros programas. Rode várias vezes, descarte o começo como aquecimento e olhe a mediana e a variação. Use dados parecidos com os reais. Se o resultado não for usado, o motor pode eliminar parte do trabalho, e você mede quase nada. Um ganho em microbenchmark pode desaparecer no programa inteiro.",
+    "example": "Duas buscas parecem iguais com 10 itens e muito diferentes com 100 mil.",
+    "pitfall": "Rodar uma vez cada alternativa e escolher a menor.",
+    "exercise": "Meça o exemplo com 10, 1.000 e 100.000 itens e anote as medianas.",
+    "code": "function mediana(valores) {\n  const v = valores.toSorted((a, b) => a - b)\n  const meio = Math.floor(v.length / 2)\n  return v.length % 2 ? v[meio] : (v[meio - 1] + v[meio]) / 2\n}\n\nfunction medir(fn, rodadas = 20) {\n  for (let i = 0; i < 5; i++) fn() // aquecimento\n  const tempos = []\n  for (let i = 0; i < rodadas; i++) {\n    const inicio = performance.now()\n    fn()\n    tempos.push(performance.now() - inicio)\n  }\n  return mediana(tempos)\n}\n\nconsole.log(mediana([9, 1, 5])) // 5\nconsole.log(medir(() => [3, 1, 2].toSorted()) >= 0) // true",
+    "questions": [
+      "Por que rodar várias vezes?",
+      "Qual a vantagem da mediana sobre uma única medição?",
+      "Por que usar o resultado calculado?"
+    ],
+    "reading": "MDN — High precision timing (https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/High_precision_timing)."
+  },
+  "M08-4-3": {
+    "definition": "Um estudo de caso junta o processo: medir, achar o gargalo, levantar uma hipótese, mudar e medir de novo.",
+    "deep": "O caso: juntar pedidos com clientes está lento. Para cada pedido, find percorre a lista de clientes, então o trabalho cresce com pedidos vezes clientes. A hipótese é que um Map por id evite a busca repetida. Monte o Map uma vez, compare as duas versões com os mesmos dados e confira que o resultado é igual. O Map usa mais memória: registre essa troca. Se o ganho não aparecer com o volume real, fique com o mais simples.",
+    "example": "Com 5 mil pedidos e 5 mil clientes, find pode fazer milhões de comparações.",
+    "pitfall": "Comemorar a velocidade sem conferir se as duas versões devolvem o mesmo.",
+    "exercise": "Meça as duas versões com a função medir da aula anterior e escreva: problema, hipótese, antes, depois e custo.",
+    "code": "const clientes = Array.from({ length: 5000 }, (_, id) => ({ id, nome: \"c\" + id }))\nconst pedidos = clientes.map((c) => ({ clienteId: c.id }))\n\nconst comFind = () =>\n  pedidos.map((p) => clientes.find((c) => c.id === p.clienteId).nome)\n\nconst comMap = () => {\n  const porId = new Map(clientes.map((c) => [c.id, c]))\n  return pedidos.map((p) => porId.get(p.clienteId).nome)\n}\n\nconsole.time(\"find\"); const a = comFind(); console.timeEnd(\"find\")\nconsole.time(\"map\"); const b = comMap(); console.timeEnd(\"map\")\nconsole.log(a.join() === b.join()) // true",
+    "questions": [
+      "Por que a versão com find fica lenta?",
+      "Qual o custo de usar o Map?",
+      "Por que comparar os resultados das duas versões?"
+    ],
+    "reading": "MDN — Map (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)."
   }
 }
