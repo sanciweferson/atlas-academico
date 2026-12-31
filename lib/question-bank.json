@@ -15180,5 +15180,193 @@
       "prompt": "Três funções repetem o mesmo formato de preço. Extraia só o que se repete.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst formatar = (valor) => \"R$ \" + valor.toFixed(2)\n\nconst precoProduto = (p) => formatar(p)\nconst precoFrete = (f) => \"Frete: \" + formatar(f)\nconst precoTotal = (t) => \"Total: \" + formatar(t)\n\nconsole.log(precoTotal(5)) // Total: R$ 5.00\nCritérios: uma função simples resolve, sem classe nem padrão."
     }
+  ],
+  "M07-3-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "Que vantagem instanceof tem sobre comparar mensagens?\n(a) Deixa a pilha de chamadas mais curta\n(b) Identifica o erro sem depender do texto\n(c) Impede que o erro seja lançado de novo\n(d) Traduz a mensagem para o usuário",
+      "answer": "Resposta: (b). Identifica o erro sem depender do texto"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nclass ErroBanco extends Error {}\nconst e = new ErroBanco(\"falhou\")\nconsole.log(e.name, e instanceof Error)\n(a) ErroBanco true\n(b) ErroBanco false\n(c) Error false\n(d) Error true",
+      "answer": "Resposta: (d). Error true"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Para que serve a opção cause?\n(a) Guardar o erro original dentro do novo\n(b) Definir o nome mostrado do novo erro\n(c) Relançar o erro de forma automática\n(d) Escrever a mensagem do erro no console",
+      "answer": "Resposta: (a). Guardar o erro original dentro do novo"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que relançar erros desconhecidos?",
+      "answer": "Porque o catch só deve tratar o que sabe tratar. Engolir o resto esconde defeitos e deixa o programa num estado errado."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que precisa vir antes de usar this no construtor de um erro personalizado?",
+      "answer": "A chamada super(mensagem)."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que lançar objetos Error em vez de textos soltos?",
+      "answer": "Para não perder a pilha de chamadas e poder usar name, message, cause e instanceof."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie ErroNaoEncontrado e buscarAluno(alunos, id), que o lance quando o id não existir.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nclass ErroNaoEncontrado extends Error {\n  constructor(mensagem) {\n    super(mensagem)\n    this.name = \"ErroNaoEncontrado\"\n  }\n}\n\nfunction buscarAluno(alunos, id) {\n  const aluno = alunos.find((a) => a.id === id)\n  if (!aluno) throw new ErroNaoEncontrado(\"Aluno \" + id + \" não encontrado\")\n  return aluno\n}\n\nconsole.log(buscarAluno([{ id: 1, nome: \"Ana\" }], 1).nome) // Ana\nCritérios: estende Error, define name e lança só quando não encontra."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Leia um JSON e, se falhar, lance um erro mais claro guardando o original.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction lerConfig(texto) {\n  try {\n    return JSON.parse(texto)\n  } catch (erro) {\n    throw new Error(\"Configuração inválida\", { cause: erro })\n  }\n}\n\ntry {\n  lerConfig(\"oi\")\n} catch (erro) {\n  console.log(erro.message, erro.cause.name) // Configuração inválida SyntaxError\n}\nCritérios: usa cause e não engole o erro."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Trate só RangeError numa divisão que o lança para divisor zero; relance o resto.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction dividir(a, b) {\n  if (b === 0) throw new RangeError(\"Divisor zero\")\n  return a / b\n}\n\ntry {\n  dividir(1, 0)\n} catch (erro) {\n  if (!(erro instanceof RangeError)) throw erro\n  console.log(erro.message) // Divisor zero\n}\nCritérios: confere com instanceof e relança os outros erros."
+    }
+  ],
+  "M07-3-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "Por que validar no servidor mesmo validando no navegador?\n(a) Porque o navegador não consegue ler formulários\n(b) Porque a validação no navegador pode ser contornada\n(c) Porque o servidor deixa a tela mais rápida\n(d) Porque o navegador converte tudo para número",
+      "answer": "Resposta: (b). Porque a validação no navegador pode ser contornada"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconsole.log(Number(\"\"), Number(\"12abc\"))\n(a) NaN NaN\n(b) NaN 12\n(c) 0 NaN\n(d) 0 12",
+      "answer": "Resposta: (c). 0 NaN"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual o resultado de typeof null?\n(a) \"object\"\n(b) \"null\"\n(c) \"undefined\"\n(d) \"number\"",
+      "answer": "Resposta: (a). \"object\""
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual a diferença entre converter e validar?",
+      "answer": "Converter muda o tipo do valor. Validar confere se o formato e o valor são os esperados."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que if (!quantidade) pode ser um erro?",
+      "answer": "Porque o zero é falso: ele seria recusado mesmo num campo em que zero é válido."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual a vantagem de devolver uma lista de problemas?",
+      "answer": "Mostrar todos os erros de uma vez, em vez de um por tentativa."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Valide um cadastro com nome obrigatório e idade inteira entre 0 e 120, devolvendo a lista de problemas.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction validarCadastro({ nome, idade }) {\n  const problemas = []\n  if (typeof nome !== \"string\" || nome.trim() === \"\") {\n    problemas.push(\"Informe o nome\")\n  }\n  if (!Number.isInteger(idade) || idade < 0 || idade > 120) {\n    problemas.push(\"Idade deve ser um inteiro de 0 a 120\")\n  }\n  return problemas\n}\n\nconsole.log(validarCadastro({ nome: \"San\", idade: 0 }).length) // 0\nCritérios: aceita o zero, recusa decimais e devolve todos os problemas."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Converta o texto de um campo para número, devolvendo null se estiver vazio ou inválido.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction paraNumero(texto) {\n  if (typeof texto !== \"string\" || texto.trim() === \"\") return null\n  const n = Number(texto)\n  return Number.isFinite(n) ? n : null\n}\n\nconsole.log(paraNumero(\"\"), paraNumero(\"0\"), paraNumero(\"x\")) // null 0 null\nCritérios: trata o texto vazio antes de converter e aceita o zero."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva ehListaDeInteiros(valor).",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst ehListaDeInteiros = (valor) =>\n  Array.isArray(valor) && valor.every((n) => Number.isInteger(n))\n\nconsole.log(ehListaDeInteiros([1, 2]), ehListaDeInteiros(\"12\")) // true false\nCritérios: usa Array.isArray e Number.isInteger em todos os itens."
+    }
+  ],
+  "M07-3-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "Para que servem ^ e $?\n(a) Ignorar maiúsculas e minúsculas\n(b) Buscar todas as ocorrências\n(c) Prender o padrão ao início e ao fim\n(d) Capturar um trecho em um grupo",
+      "answer": "Resposta: (c). Prender o padrão ao início e ao fim"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconsole.log(/\\d{3}/.test(\"ab1234\"), /^\\d{3}$/.test(\"1234\"))\n(a) true false\n(b) true true\n(c) false false\n(d) false true",
+      "answer": "Resposta: (a). true false"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que o quantificador + significa?\n(a) Zero ou mais\n(b) Um ou mais\n(c) Zero ou um\n(d) Exatamente um",
+      "answer": "Resposta: (b). Um ou mais"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual a diferença entre * e +?",
+      "answer": "* aceita zero ou mais repetições. + exige pelo menos uma."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que a marca g faz?",
+      "answer": "Faz a busca considerar todas as ocorrências, e não só a primeira."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que \\d, \\s e o ponto representam?",
+      "answer": "\\d é um dígito, \\s um espaço em branco e o ponto qualquer caractere, exceto quebra de linha."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Valide uma placa: três letras, um dígito, uma letra e dois dígitos.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst placa = /^[A-Z]{3}\\d[A-Z]\\d{2}$/i\n\nconsole.log(placa.test(\"ABC1D23\"), placa.test(\"ABC1234\")) // true false\nCritérios: usa ^ e $ e a ordem correta dos blocos."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Troque vários espaços seguidos por um só e remova os das pontas.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst limpar = (texto) => texto.trim().replace(/\\s+/g, \" \")\n\nconsole.log(limpar(\"  bom    dia  \")) // bom dia\nCritérios: usa \\s+ com a marca g e trim."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Extraia todos os números de um texto como array de number; sem números, devolva [].",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst numeros = (texto) => (texto.match(/\\d+/g) ?? []).map(Number)\n\nconsole.log(numeros(\"mesa 4, 12 pizzas\")) // [ 4, 12 ]\nCritérios: trata o null de match e converte cada item."
+    }
+  ],
+  "M07-3-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que significa um quantificador guloso?\n(a) Pega o mínimo de texto possível\n(b) Pega o máximo de texto possível\n(c) Ignora o restante do padrão\n(d) Repete a busca no texto inteiro",
+      "answer": "Resposta: (b). Pega o máximo de texto possível"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst t = \"<a><b>\"\nconsole.log(t.match(/<.+?>/)[0])\n(a) <a><b>\n(b) <b>\n(c) a\n(d) <a>",
+      "answer": "Resposta: (d). <a>"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst r = /x/g\nconsole.log(r.test(\"x\"), r.test(\"x\"), r.test(\"x\"))\n(a) true false true\n(b) true true true\n(c) true false false\n(d) false true false",
+      "answer": "Resposta: (a). true false true"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que a segunda chamada de test com a marca g pode dar false?",
+      "answer": "Porque a regex guarda lastIndex e a próxima busca começa de onde a anterior parou."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O formato válido garante que a data existe?",
+      "answer": "Não. 31/02/2026 passa no formato, mas não existe. É preciso conferir os valores."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que é retrocesso catastrófico?",
+      "answer": "É quando a regex tenta combinações demais em certas entradas e demora muito, como pode ocorrer com (a+)+$."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Extraia o usuário e o domínio de um e-mail com grupos nomeados.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst email = /^(?<usuario>[^\\s@]+)@(?<dominio>[^\\s@]+)$/\n\nconst achado = \"san@exemplo.com\".match(email)\nif (achado) console.log(achado.groups.usuario, achado.groups.dominio) // san exemplo.com\nCritérios: usa grupos nomeados e confere se match não é null."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva dataExiste(texto) para dd/mm/aaaa, conferindo se o dia existe.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction dataExiste(texto) {\n  const achado = texto.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/)\n  if (!achado) return false\n  const [, dia, mes, ano] = achado.map(Number)\n  const data = new Date(Date.UTC(ano, mes - 1, dia))\n  return data.getUTCMonth() === mes - 1 && data.getUTCDate() === dia\n}\n\nconsole.log(dataExiste(\"31/02/2026\"), dataExiste(\"28/02/2026\")) // false true\nCritérios: confere o formato e depois se a data não transbordou para outro mês."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Reorganize uma data dd/mm/aaaa para aaaa-mm-dd usando replace com grupos nomeados.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst formato = /^(?<dia>\\d{2})\\/(?<mes>\\d{2})\\/(?<ano>\\d{4})$/\n\nconsole.log(\"30/12/2026\".replace(formato, \"$<ano>-$<mes>-$<dia>\")) // 2026-12-30\nCritérios: usa a referência $<nome> no texto de substituição."
+    }
   ]
 }
