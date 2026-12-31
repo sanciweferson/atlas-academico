@@ -16308,5 +16308,193 @@
       "prompt": "Inscreva um ouvinte e devolva a função que o remove.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction ouvir(alvo, fn) {\n  alvo.addEventListener(\"mudou\", fn)\n  return () => alvo.removeEventListener(\"mudou\", fn)\n}\n\nconst remover = ouvir(new EventTarget(), () => {})\nremover()\nCritérios: usa a mesma referência de função para remover."
     }
+  ],
+  "M08-4-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que fazer antes de otimizar?\n(a) Reescrever o trecho mais longo\n(b) Medir onde o tempo é gasto\n(c) Trocar todos os laços por map\n(d) Remover os comentários do código",
+      "answer": "Resposta: (b). Medir onde o tempo é gasto"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Uma parte ocupa 5% do tempo total. Se ela ficar duas vezes mais rápida, o total melhora cerca de:\n(a) 50%\n(b) 10%\n(c) 2,5%\n(d) 95%",
+      "answer": "Resposta: (c). 2,5%"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst inicio = performance.now()\nconst fim = performance.now()\nconsole.log(fim >= inicio)\n(a) true\n(b) false\n(c) 0\n(d) NaN",
+      "answer": "Resposta: (a). true"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que definir antes de otimizar?",
+      "answer": "O problema em números e uma meta."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que mudar uma coisa por vez?",
+      "answer": "Para saber qual mudança causou a diferença na medição."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Para que serve performance.now?",
+      "answer": "Para medir intervalos de tempo com boa precisão, em milissegundos."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva cronometrar(fn), que devolve o resultado e o tempo gasto.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction cronometrar(fn) {\n  const inicio = performance.now()\n  const resultado = fn()\n  return { resultado, tempo: performance.now() - inicio }\n}\n\nconsole.log(cronometrar(() => 2 + 2).resultado) // 4\nCritérios: mede só a chamada e não perde o resultado."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Use console.time para medir uma ordenação.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst lista = Array.from({ length: 10000 }, (_, i) => 10000 - i)\n\nconsole.time(\"ordenar\")\nconst ordenada = lista.toSorted((a, b) => a - b)\nconsole.timeEnd(\"ordenar\")\nconsole.log(ordenada[0]) // 1\nCritérios: usa o mesmo rótulo nas duas chamadas."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Calcule a porcentagem de cada etapa num objeto de tempos.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction porcentagens(tempos) {\n  const total = Object.values(tempos).reduce((s, t) => s + t, 0)\n  return Object.fromEntries(\n    Object.entries(tempos).map(([nome, t]) => [nome, (t / total) * 100]),\n  )\n}\n\nconsole.log(porcentagens({ rede: 90, laco: 10 })) // { rede: 90, laco: 10 }\nCritérios: soma o total e mostra o peso de cada parte."
+    }
+  ],
+  "M08-4-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que é self time?\n(a) O tempo total da página aberta\n(b) O tempo da própria função\n(c) O tempo da função e das que ela chama\n(d) O tempo de carregamento da rede",
+      "answer": "Resposta: (b). O tempo da própria função"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual painel do Chrome tira snapshots do heap?\n(a) Network\n(b) Elements\n(c) Sources\n(d) Memory",
+      "answer": "Resposta: (d). Memory"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "No gráfico de chamas, o que a largura de uma barra indica?\n(a) A duração\n(b) A memória livre\n(c) O número de linhas\n(d) A ordem do arquivo",
+      "answer": "Resposta: (a). A duração"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual a diferença entre self time e total time?",
+      "answer": "Self time é o tempo da própria função. Total time inclui o que ela chama."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Como um snapshot do heap ajuda a achar um vazamento?",
+      "answer": "Comparando antes e depois de repetir a ação: objetos que só aumentam são suspeitos."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que gravar uma ação por vez?",
+      "answer": "Para saber o que causou cada gasto."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Marque um trecho com performance.mark e performance.measure.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nperformance.mark(\"inicio-busca\")\nlet soma = 0\nfor (let i = 0; i < 1000; i++) soma += i\nperformance.measure(\"busca\", \"inicio-busca\")\nconsole.log(soma) // 499500\nCritérios: a medida usa o mesmo nome da marca inicial."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Separe um trabalho em duas funções nomeadas para aparecerem no perfil.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst gerar = (n) => Array.from({ length: n }, (_, i) => i)\nconst somar = (lista) => lista.reduce((s, v) => s + v, 0)\n\nfunction trabalho() {\n  return somar(gerar(1000))\n}\n\nconsole.log(trabalho()) // 499500\nCritérios: cada etapa tem nome próprio; o motor ainda pode juntar funções ao otimizar."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie um vazamento controlado para treinar snapshots, com uma função para liberar.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst guardados = []\nconst vazar = () => guardados.push(new Array(1000).fill(\"x\"))\nconst liberar = () => (guardados.length = 0)\n\nvazar()\nvazar()\nconsole.log(guardados.length) // 2\nliberar()\nconsole.log(guardados.length) // 0\nCritérios: a memória cresce a cada chamada e pode ser liberada."
+    }
+  ],
+  "M08-4-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "Por que rodar um benchmark várias vezes?\n(a) Porque cada medição pode variar\n(b) Porque o código muda sozinho\n(c) Porque o Node exige repetição\n(d) Porque o resultado fica maior",
+      "answer": "Resposta: (a). Porque cada medição pode variar"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst v = [9, 1, 5].toSorted((a, b) => a - b)\nconsole.log(v[1])\n(a) 9\n(b) 1\n(c) 5\n(d) 15",
+      "answer": "Resposta: (c). 5"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Para que serve o aquecimento?\n(a) Aumentar o tamanho dos dados\n(b) Deixar o começo fora da medição\n(c) Forçar um erro de execução\n(d) Desligar a coleta de lixo",
+      "answer": "Resposta: (b). Deixar o começo fora da medição"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual a vantagem da mediana sobre uma única medição?",
+      "answer": "Ela é pouco afetada por valores fora do normal."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que usar o resultado calculado?",
+      "answer": "Senão o motor pode eliminar parte do trabalho, e a medição fica enganosa."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Um ganho em microbenchmark garante ganho no programa?",
+      "answer": "Não. Ele pode desaparecer no programa inteiro."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva mediana(valores) sem alterar a lista.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction mediana(valores) {\n  const v = valores.toSorted((a, b) => a - b)\n  const meio = Math.floor(v.length / 2)\n  return v.length % 2 ? v[meio] : (v[meio - 1] + v[meio]) / 2\n}\n\nconsole.log(mediana([4, 1, 3, 2])) // 2.5\nCritérios: ordena uma cópia e trata quantidade par e ímpar."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Gere dados de três tamanhos para comparar uma busca.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfor (const n of [10, 1000, 100000]) {\n  const lista = Array.from({ length: n }, (_, i) => i)\n  const inicio = performance.now()\n  const achou = lista.includes(n - 1)\n  console.log(n, achou, performance.now() - inicio)\n}\nCritérios: usa o resultado e mede cada tamanho; o ideal é repetir e tirar a mediana."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Mostre o menor e o maior tempo de várias rodadas.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst tempos = []\nlet total = 0\nfor (let r = 0; r < 10; r++) {\n  const inicio = performance.now()\n  for (let i = 0; i < 1000; i++) total += i\n  tempos.push(performance.now() - inicio)\n}\nconsole.log(total, Math.min(...tempos) <= Math.max(...tempos)) // 4995000 true\nCritérios: guarda todas as medições e mostra a variação."
+    }
+  ],
+  "M08-4-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "No estudo de caso, por que a versão com find é lenta?\n(a) Porque find sempre copia o array\n(b) Porque percorre os clientes a cada pedido\n(c) Porque o Map é criado várias vezes\n(d) Porque os pedidos estão fora de ordem",
+      "answer": "Resposta: (b). Porque percorre os clientes a cada pedido"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual o custo de usar o Map?\n(a) Muda o resultado\n(b) Exige um servidor\n(c) Usa mais memória\n(d) Perde os nomes",
+      "answer": "Resposta: (c). Usa mais memória"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst porId = new Map([[1, \"Ana\"]])\nconsole.log(porId.get(1), porId.get(\"1\"))\n(a) Ana undefined\n(b) Ana Ana\n(c) undefined Ana\n(d) Ana null",
+      "answer": "Resposta: (a). Ana undefined"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que comparar os resultados das duas versões?",
+      "answer": "Para garantir que a mais rápida continua correta."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Quais são os passos do estudo de caso?",
+      "answer": "Medir, achar o gargalo, levantar uma hipótese, mudar e medir de novo."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Quantas comparações a versão com find faz com 5 mil pedidos e 5 mil clientes, se cada cliente é buscado uma vez?",
+      "answer": "Cerca de 12,5 milhões, porque em média percorre metade da lista. No pior caso de cada busca seriam 25 milhões."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva indexarPorId(lista).",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst indexarPorId = (lista) => new Map(lista.map((item) => [item.id, item]))\n\nconsole.log(indexarPorId([{ id: 7, nome: \"Ana\" }]).get(7).nome) // Ana\nCritérios: monta o Map uma vez, com o id como chave."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Junte pedidos e clientes usando Map, tratando cliente inexistente.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction juntar(pedidos, clientes) {\n  const porId = new Map(clientes.map((c) => [c.id, c]))\n  return pedidos.map((p) => ({ ...p, cliente: porId.get(p.clienteId)?.nome ?? null }))\n}\n\nconsole.log(juntar([{ clienteId: 9 }], [])[0].cliente) // null\nCritérios: cria o Map fora do laço e não quebra quando o cliente não existe."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Conte as comparações de uma busca linear para todos os ids de 0 a 99.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst ids = Array.from({ length: 100 }, (_, i) => i)\nlet comparacoes = 0\n\nfor (const procurado of ids) {\n  ids.find((id) => {\n    comparacoes++\n    return id === procurado\n  })\n}\n\nconsole.log(comparacoes) // 5050\nCritérios: conta dentro do find e mostra o crescimento quadrático."
+    }
   ]
 }
