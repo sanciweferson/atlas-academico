@@ -15556,5 +15556,193 @@
       "prompt": "Na revisão, proteja minimo contra um n que não seja inteiro positivo.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction minimo(n) {\n  if (!Number.isInteger(n) || n < 1) {\n    throw new RangeError(\"n deve ser um inteiro maior que zero\")\n  }\n  return (v) =>\n    String(v ?? \"\").length >= n ? null : \"Mínimo de \" + n + \" caracteres\"\n}\nCritérios: valida na criação do validador e gera um erro claro."
     }
+  ],
+  "M08-0-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "Qual motor é usado no Node.js?\n(a) SpiderMonkey\n(b) V8\n(c) JavaScriptCore\n(d) ECMAScript",
+      "answer": "Resposta: (b). V8"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que é a especificação ECMAScript?\n(a) O motor usado dentro dos navegadores\n(b) O programa que instala o Node.js\n(c) O documento que descreve a linguagem\n(d) A biblioteca que acessa a página",
+      "answer": "Resposta: (c). O documento que descreve a linguagem"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra no Node.js?\nconsole.log(typeof Array, typeof document)\n(a) function undefined\n(b) object undefined\n(c) function object\n(d) object object",
+      "answer": "Resposta: (a). function undefined"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual a diferença entre motor e ambiente de execução?",
+      "answer": "O motor lê e executa a linguagem. O ambiente hospeda o motor e acrescenta ferramentas, como document no navegador e fs no Node."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Cite dois motores e onde são usados.",
+      "answer": "Dois entre: V8 no Chrome, Edge e Node.js; SpiderMonkey no Firefox; JavaScriptCore no Safari."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que document não existe no Node?",
+      "answer": "Porque não faz parte da linguagem: é fornecido pelo navegador, e o Node não tem uma página."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva ondeEstou(), que devolve \"navegador\" se document existir e \"outro\" caso contrário.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst ondeEstou = () =>\n  typeof document !== \"undefined\" ? \"navegador\" : \"outro\"\n\nconsole.log(ondeEstou()) // outro, no Node\nCritérios: usa typeof, que não lança erro quando o nome não existe."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Separe uma soma de preços (parte da linguagem) da escrita na tela (parte do ambiente).",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst somar = (precos) => precos.reduce((total, p) => total + p, 0)\n\nfunction mostrar(valor) {\n  console.log(\"Total: \" + valor)\n}\n\nmostrar(somar([2, 3])) // Total: 5\nCritérios: somar não usa nada do ambiente; a saída fica em outra função."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Antes de usar setTimeout, confira se o ambiente o fornece.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nif (typeof setTimeout === \"function\") {\n  console.log(\"tem setTimeout\")\n} else {\n  console.log(\"sem setTimeout\")\n}\nCritérios: confere o tipo sem chamar a função."
+    }
+  ],
+  "M08-0-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que a análise léxica produz?\n(a) Uma árvore sintática\n(b) Uma sequência de tokens\n(c) Um arquivo minificado\n(d) Uma pilha de chamadas",
+      "answer": "Resposta: (b). Uma sequência de tokens"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nlet a = 5\nlet b = 1\nconsole.log(a+++b, a)\n(a) 6 5\n(b) 7 6\n(c) 7 5\n(d) 6 6",
+      "answer": "Resposta: (d). 6 6"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nfunction f() {\n  return\n  42\n}\nconsole.log(f())\n(a) undefined\n(b) 42\n(c) null\n(d) NaN",
+      "answer": "Resposta: (a). undefined"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que é um token?",
+      "answer": "A menor peça com significado no código, como uma palavra reservada, um nome, um número ou um operador."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que acontece com espaços e comentários?",
+      "answer": "Servem para separar os tokens e depois são descartados. A quebra de linha às vezes importa."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Liste os tokens de const total = 10",
+      "answer": "const, total, = e 10."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Corrija a função para devolver a soma, mantendo a conta numa linha separada do return.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction total(preco, taxa) {\n  return (\n    preco + taxa\n  )\n}\n\nconsole.log(total(10, 2)) // 12\nCritérios: o parêntese abre na mesma linha do return."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Devolva um objeto com nome e preco em várias linhas sem cair na inserção de ponto e vírgula.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction produto() {\n  return {\n    nome: \"pizza\",\n    preco: 40,\n  }\n}\n\nconsole.log(produto().preco) // 40\nCritérios: a chave abre na mesma linha do return."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva separar(texto) para contas simples como \"12+3*4\", devolvendo números e operadores.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst separar = (texto) => texto.match(/\\d+|[+*\\/-]/g) ?? []\n\nconsole.log(separar(\"12+3*4\")) // [ '12', '+', '3', '*', '4' ]\nCritérios: mantém números de vários dígitos como um token só e trata texto sem tokens."
+    }
+  ],
+  "M08-0-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que significa AST?\n(a) Lista de tokens ainda sem estrutura\n(b) Árvore sintática abstrata\n(c) Arquivo com o código compilado\n(d) Tabela com os erros do programa",
+      "answer": "Resposta: (b). Árvore sintática abstrata"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Na árvore de 1 + 2 * 3, o que fica mais fundo?\n(a) A soma\n(b) O número 1\n(c) A multiplicação\n(d) O resultado",
+      "answer": "Resposta: (c). A multiplicação"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconsole.log((1 + 2) * 3, 1 + 2 * 3)\n(a) 9 7\n(b) 7 9\n(c) 9 9\n(d) 7 7",
+      "answer": "Resposta: (a). 9 7"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que a AST representa?",
+      "answer": "A estrutura do programa, sem detalhes como espaços."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Cite uma ferramenta que usa AST.",
+      "answer": "ESLint ou Babel."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que o V8 faz uma pré-análise de parte das funções?",
+      "answer": "Para começar mais rápido, deixando a análise completa para quando a função for necessária."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Represente (1 + 2) * 3 como um objeto de AST.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst arvore = {\n  op: \"*\",\n  esquerda: { op: \"+\", esquerda: 1, direita: 2 },\n  direita: 3,\n}\nCritérios: a multiplicação é a raiz e a soma fica no galho da esquerda."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Estenda a função avaliar para aceitar o operador de subtração e recusar operador desconhecido.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction avaliar(no) {\n  if (typeof no === \"number\") return no\n  const a = avaliar(no.esquerda)\n  const b = avaliar(no.direita)\n  if (no.op === \"+\") return a + b\n  if (no.op === \"-\") return a - b\n  if (no.op === \"*\") return a * b\n  throw new Error(\"Operador desconhecido: \" + no.op)\n}\n\nconsole.log(avaliar({ op: \"-\", esquerda: 5, direita: 2 })) // 3\nCritérios: usa recursão e gera erro claro para outros operadores."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva contarNos(no), que conta operadores e números da árvore.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction contarNos(no) {\n  if (typeof no === \"number\") return 1\n  return 1 + contarNos(no.esquerda) + contarNos(no.direita)\n}\n\nconsole.log(contarNos({ op: \"+\", esquerda: 1, direita: 2 })) // 3\nCritérios: tem caso base para número e recursão nos dois galhos."
+    }
+  ],
+  "M08-0-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "Quando um erro de sintaxe num script é encontrado?\n(a) Quando a linha com o erro é executada\n(b) Antes de o script começar a executar\n(c) Depois que o script termina de rodar\n(d) Quando o catch do script é chamado",
+      "answer": "Resposta: (b). Antes de o script começar a executar"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual erro ocorre ao chamar uma função que não foi declarada em lugar nenhum?\n(a) SyntaxError\n(b) RangeError\n(c) ReferenceError\n(d) URIError",
+      "answer": "Resposta: (c). ReferenceError"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\ntry {\n  console.log(\"A\")\n  null.x\n} catch (e) {\n  console.log(e.name)\n}\n(a) A TypeError, em duas linhas\n(b) só TypeError\n(c) só A\n(d) A SyntaxError, em duas linhas",
+      "answer": "Resposta: (a). A TypeError, em duas linhas"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que um erro de sintaxe impede o script todo de rodar?",
+      "answer": "Porque o script é analisado antes de executar, e sem uma estrutura válida não há o que executar."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual a diferença entre ReferenceError e SyntaxError?",
+      "answer": "SyntaxError é texto fora da gramática. ReferenceError acontece ao usar, durante a execução, um nome que não existe."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que o erro de JSON.parse pode ser capturado?",
+      "answer": "Porque o texto é analisado durante a execução, dentro de um código que já é válido."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva lerJson(texto), que devolve null quando o texto é inválido e relança outros erros.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction lerJson(texto) {\n  try {\n    return JSON.parse(texto)\n  } catch (erro) {\n    if (!(erro instanceof SyntaxError)) throw erro\n    return null\n  }\n}\n\nconsole.log(lerJson(\"{\")) // null\nCritérios: trata só SyntaxError."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva ehExpressaoValida(texto) usando new Function, sem executar o texto. Use só com texto confiável.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction ehExpressaoValida(texto) {\n  try {\n    new Function(\"return (\" + texto + \"\\n)\")\n    return true\n  } catch (erro) {\n    if (erro instanceof SyntaxError) return false\n    throw erro\n  }\n}\n\nconsole.log(ehExpressaoValida(\"1 + 2\"), ehExpressaoValida(\"1 +\")) // true false\nCritérios: cria a função sem chamá-la; é um exercício e não uma proteção para texto de usuários."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Chame uma função que pode não existir sem deixar o programa parar, tratando só ReferenceError.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntry {\n  naoExiste()\n} catch (erro) {\n  if (!(erro instanceof ReferenceError)) throw erro\n  console.log(\"função não encontrada\")\n}\nconsole.log(\"segue\")\nCritérios: confere o tipo do erro e relança os outros."
+    }
   ]
 }
