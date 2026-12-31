@@ -13676,5 +13676,133 @@
       "prompt": "Crie um exemplo original para demonstrar “Projeto integrador sem gabarito pronto” no contexto de Projeto modular testado. Altere valores e identificadores, registre as saídas com console.log, teste uma situação-limite e explique o que acontece. Digite o código; não copie o exemplo da aula.",
       "answer": "Referência de raciocínio (não é solução única): O estudante deve construir módulos de catálogo, carrinho, validação e testes independentes. Resultado do exemplo didático: 'planeje os contratos primeiro'. Justificativa: A estrutura orienta a atividade, mas a implementação completa deve ser produzida e justificada pelo estudante. Avalie código inédito conforme funcionamento e explicação."
     }
+  ],
+  "M17-0-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que o TypeScript faz com os tipos?\n(a) Confere os tipos antes da execução e os apaga no JavaScript gerado.\n(b) Confere os tipos durante a execução e os mantém no JavaScript gerado.\n(c) Confere os tipos antes da execução e os mantém no JavaScript gerado.\n(d) Confere os tipos durante a execução e os apaga no JavaScript gerado.",
+      "answer": "Resposta: (a). Confere os tipos antes da execução e os apaga no JavaScript gerado."
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Numa função total(preco: number, frete: number), qual engano o compilador NÃO percebe?\n(a) Chamar a função com o frete escrito como texto.\n(b) Chamar a função sem informar o valor do frete.\n(c) Chamar a função com preço e frete em ordem trocada.\n(d) Chamar a função com o preço informado como true.",
+      "answer": "Resposta: (c). Chamar a função com preço e frete em ordem trocada."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que os tipos não protegem contra um valor digitado em um formulário?",
+      "answer": "Os tipos são conferidos antes da execução e apagados no JavaScript gerado. O valor digitado só existe quando o programa roda, então precisa ser convertido e validado pelo código."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Um colega diz: «compilou sem erro, então está certo». Responda com um exemplo.",
+      "answer": "Compilar só mostra que os tipos combinam. Somar preço com desconto em vez de subtrair usa dois números e passa sem erro. Number(\"dez\") também passa, porque NaN é do tipo number."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva a função subtotal, que recebe preço e quantidade e devolve a multiplicação. Mostre também uma chamada que o compilador recusa.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction subtotal(preco: number, quantidade: number): number {\n  return preco * quantidade\n}\nconsole.log(subtotal(10, 3)) // 30\n// subtotal(10, \"3\") // erro: string não é number\nCritérios: os dois parâmetros anotados como number e a chamada recusada explicada."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Um formulário entrega o frete como texto. Sem mudar a função total, some 50 ao frete e trate o caso de o texto não ser um número.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction total(preco: number, frete: number) {\n  return preco + frete\n}\nconst frete = Number(\"10\")\nconsole.log(Number.isNaN(frete) ? \"frete inválido\" : total(50, frete)) // 60\nCritérios: converter com Number antes da chamada e conferir com Number.isNaN. Texto vazio vira 0 e, se não for aceitável, precisa de outra conferência."
+    }
+  ],
+  "M17-0-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "Qual comando confere os tipos do projeto sem gerar arquivos?\n(a) npx tsc --init\n(b) npx tsc --noEmit\n(c) npx tsc --version\n(d) npx tsc --watch",
+      "answer": "Resposta: (b). npx tsc --noEmit"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Na configuração padrão, o que acontece quando npx tsc encontra um erro de tipo?\n(a) O erro é mostrado e nenhum arquivo .js é gerado.\n(b) O erro é escondido e o arquivo .js é gerado mesmo assim.\n(c) O erro é corrigido e o arquivo .js é gerado em seguida.\n(d) O erro é mostrado e o arquivo .js é gerado mesmo assim.",
+      "answer": "Resposta: (d). O erro é mostrado e o arquivo .js é gerado mesmo assim."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que instalar o TypeScript dentro do projeto, como dependência de desenvolvimento?",
+      "answer": "Para a versão ficar registrada no package.json e todos usarem a mesma. Com uma instalação global, cada máquina pode ter uma versão diferente e dar resultados diferentes."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Você corrigiu um valor no ola.js e, depois de compilar, a correção sumiu. Por quê?",
+      "answer": "O ola.js é gerado a partir do ola.ts e é sobrescrito a cada compilação. A correção deve ser feita no ola.ts."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva os comandos para criar uma pasta de estudo com TypeScript instalado e um tsconfig.json.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nmkdir estudo-ts && cd estudo-ts\nnpm init -y\nnpm pkg set type=module\nnpm install --save-dev typescript\nnpx tsc --init\nCritérios: criar o package.json antes de instalar e usar --save-dev."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva um tsconfig.json que não gere JavaScript quando houver erro de tipo.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"noEmitOnError\": true\n  }\n}\nCritérios: usar noEmitOnError. A opção noEmit é diferente: ela nunca gera arquivos."
+    }
+  ],
+  "M17-0-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "Qual é o tipo de cor em const cor = \"azul\"?\n(a) string\n(b) String\n(c) any\n(d) \"azul\"",
+      "answer": "Resposta: (d). \"azul\""
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Em qual declaração a anotação de tipo faz mais falta?\n(a) let idade = 30, que começa com um número.\n(b) let apelido, que começa sem valor nenhum.\n(c) let ativo = true, que começa com um boolean.\n(d) const cor = \"azul\", que começa com um texto.",
+      "answer": "Resposta: (b). let apelido, que começa sem valor nenhum."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Em let idade = 30, por que idade = \"trinta\" dá erro se não há anotação?",
+      "answer": "O TypeScript infere number a partir do valor inicial, e a variável continua com esse tipo. Um texto não pode ser atribuído a ela."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que const e let recebem tipos diferentes para o texto \"azul\"?",
+      "answer": "A const não pode ser reatribuída, então o tipo é o literal \"azul\". O let pode receber outro texto depois, então o tipo é string."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Declare o nome, o preço e a disponibilidade de um produto sem anotações e indique em comentário o tipo de cada um.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nlet produto = \"Caneta\"  // string\nlet preco = 2.5          // number\nlet disponivel = true    // boolean\nconsole.log(produto, preco, disponivel)\nCritérios: usar let e não repetir anotações que a inferência já resolve."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva apresentar, que recebe um nome e uma idade e devolve um texto.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction apresentar(nome: string, idade: number): string {\n  return `${nome} tem ${idade} anos`\n}\nconsole.log(apresentar(\"Ana\", 20))\nCritérios: anotar os parâmetros com string e number em minúsculas."
+    }
+  ],
+  "M17-0-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "Qual tipo aceita qualquer valor, mas exige uma conferência antes do uso?\n(a) unknown\n(b) any\n(c) never\n(d) null",
+      "answer": "Resposta: (a). unknown"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que acontece em const x: any = 10 seguido de x.toUpperCase()?\n(a) O compilador acusa o erro, e a execução também falha.\n(b) O compilador acusa o erro, mas a execução funciona.\n(c) O compilador não acusa nada, e a execução falha.\n(d) O compilador não acusa nada, e a execução funciona.",
+      "answer": "Resposta: (c). O compilador não acusa nada, e a execução falha."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que guardar o resultado de JSON.parse como unknown?",
+      "answer": "JSON.parse devolve any, que deixa passar qualquer uso. Como unknown, o compilador obriga a conferir o formato antes de usar o dado."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Quando uma função tem retorno never?",
+      "answer": "Quando ela nunca chega a devolver o controle: sempre lança um erro ou fica em um laço sem fim."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva dobro, que recebe unknown. Se for número, devolva o dobro; senão, chame uma função falhar.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction falhar(mensagem: string): never {\n  throw new Error(mensagem)\n}\nfunction dobro(valor: unknown): number {\n  if (typeof valor === \"number\") return valor * 2\n  return falhar(\"Esperava um número\")\n}\nconsole.log(dobro(21)) // 42\nCritérios: conferir com typeof antes de calcular e declarar falhar como never."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Corrija function tamanho(valor: any) { return valor.length } para que um número não passe despercebido.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction tamanho(valor: unknown): number {\n  if (typeof valor === \"string\" || Array.isArray(valor)) return valor.length\n  return 0\n}\nconsole.log(tamanho(\"abc\"), tamanho(5)) // 3 0\nCritérios: trocar any por unknown e conferir o tipo. Devolver 0 ou lançar erro são escolhas válidas, desde que explicadas."
+    }
   ]
 }
