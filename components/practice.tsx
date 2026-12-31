@@ -159,10 +159,9 @@ function exerciseFormat(lessonId: string, question: Question): ExerciseFormat {
   const writeCode = /^(?:escreva|crie|construa|monte|produza|implemente)\b/i.test(prompt)
   const markup = /\b(?:html|tag|tags|elemento|elementos|estrutura|formul[aá]rio|c[oó]digo|marca[cç][aã]o|documento|tabela|lista|link|imagem|campo|atributo)\b|<\/?[a-z][^>]*>/i.test(prompt)
   if (lessonId.startsWith("M02-") && writeCode && (markup || question.kind === "Código")) return "codigo"
-  if (lessonId.startsWith("M03-") && question.kind === "Código") return "codigo"
-  if (lessonId.startsWith("M04-") && question.kind === "Código") return "codigo"
-  if (lessonId.startsWith("M05-") && question.kind === "Código") return "codigo"
-  if (lessonId.startsWith("M06-") && question.kind === "Código") return "codigo"
+  // De M03 em diante, o tipo "Código" pede código. M01 e M02 mantêm as regras próprias de antes.
+  const ownRules = lessonId.startsWith("M01-") || lessonId.startsWith("M02-")
+  if (!ownRules && question.kind === "Código") return "codigo"
   return "texto"
 }
 
@@ -242,7 +241,7 @@ function PracticeWorkspace({ scope, lessonId, questions }: {
     URL.revokeObjectURL(url)
   }
 
-  const useVisual = lessonId.startsWith("M01-") || lessonId.startsWith("M02-") || lessonId.startsWith("M03-") || lessonId.startsWith("M04-") || lessonId.startsWith("M05-") || lessonId.startsWith("M06-")
+  // Todas as disciplinas usam a mesma tela: não há lista de prefixos para manter.
   const formats = questions.map(question => exerciseFormat(lessonId, question))
   const formatOptions: { id: ExerciseFormat; label: string }[] = [
     { id: "marcacao", label: "Marcação" },
@@ -270,13 +269,13 @@ function PracticeWorkspace({ scope, lessonId, questions }: {
   function renderQuestion(q: Question, index: number) {
     const format = exerciseFormat(lessonId, q)
     const choiceSet = format === "marcacao" ? readChoices(q.prompt) : null
-    return <article className={`panel space-y-4 ${useVisual ? visual.question : ""}`} key={index}>
+    return <article className={`panel space-y-4 ${visual.question}`} key={index}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="eyebrow">Questão {String(index + 1).padStart(2, "0")} · {q.kind}</span>
         {responses[index]?.trim() && <span className="text-xs muted flex gap-1 items-center"><Check size={13} /> Rascunho salvo</span>}
       </div>
-      <p className={`text-base font-medium leading-7 ${useVisual ? visual.prompt : ""}`}>{choiceSet && useVisual ? choiceSet.stem : q.prompt}</p>
-      {choiceSet && useVisual ? <fieldset className={visual.choiceList}>
+      <p className={`text-base font-medium leading-7 ${visual.prompt}`}>{choiceSet ? choiceSet.stem : q.prompt}</p>
+      {choiceSet ? <fieldset className={visual.choiceList}>
         <legend className="sr-only">Alternativas da questão {index + 1}</legend>
         {choiceSet.options.map(option => <label key={option.letter} className={visual.choice}>
           <input type="radio" name={`atlas-practice-${lessonId}-${index}`} value={`(${option.letter})`}
@@ -286,7 +285,7 @@ function PracticeWorkspace({ scope, lessonId, questions }: {
         </label>)}
       </fieldset> : <>
       <label className="sr-only" htmlFor={`resp-${index}`}>Sua resposta à questão {index + 1}</label>
-      {(lessonId.startsWith("M02-") || lessonId.startsWith("M03-")) && format === "codigo" && useVisual ?
+      {(lessonId.startsWith("M02-") || lessonId.startsWith("M03-")) && format === "codigo" ?
         <AtlasCssCodeEditor
           language={lessonId.startsWith("M02-") ? "html" : "css"}
           id={`resp-${index}`}
@@ -295,7 +294,7 @@ function PracticeWorkspace({ scope, lessonId, questions }: {
           onPasteBlocked={() => warnAboutPaste(index)}
           warningId={pasteWarnings[index] ? `atlas-v31-paste-warning-${index}` : undefined}
         /> : <textarea id={`resp-${index}`}
-        className={`field min-h-32${pasteWarnings[index] ? " atlas-v31-paste-input-warning" : ""}${useVisual ? ` ${visual.answer}` : ""}${format === "codigo" ? ` ${visual.codeAnswer}` : ""}`}
+        className={`field min-h-32${pasteWarnings[index] ? " atlas-v31-paste-input-warning" : ""} ${visual.answer}${format === "codigo" ? ` ${visual.codeAnswer}` : ""}`}
         placeholder="Escreva sua resposta e justifique o raciocínio..."
         value={responses[index] || ""}
         onChange={event => { setResponses(previous => ({ ...previous, [index]: event.target.value })); setSubmitted(false) }}
@@ -315,14 +314,15 @@ function PracticeWorkspace({ scope, lessonId, questions }: {
         <ShieldAlert size={18} aria-hidden="true" />
         <span><strong>Questão {String(index + 1).padStart(2, "0")}:</strong> Colar ou arrastar texto não é permitido nesta resposta. Digite com suas próprias palavras.</span>
       </p>}
-      <details className={`answer-details ${useVisual ? visual.details : ""}`} open={!!revealed[index]} onToggle={event => {
+      <details className={`answer-details ${visual.details}`} open={!!revealed[index]} onToggle={event => {
         const isOpen = event.currentTarget.open
         setRevealed(previous => previous[index] === isOpen ? previous : ({ ...previous, [index]: isOpen }))
       }}>
         <summary className="cursor-pointer flex gap-2 items-center text-sm font-semibold">
           <ChevronDown size={16} /> {q.answer ? "Conferir gabarito comentado" : "Orientação de revisão"}
         </summary>
-        <div className="pt-3 muted leading-7">{q.answer || "Esta questão exige análise individual. Compare sua resposta com a teoria, identifique pressupostos e peça uma correção argumentada ao professor ou à IA."}</div>
+        {/* pre-wrap mantém as quebras de linha do código no gabarito */}
+        <div className="pt-3 muted leading-7 whitespace-pre-wrap">{q.answer || "Esta questão exige análise individual. Compare sua resposta com a teoria, identifique pressupostos e peça uma correção argumentada ao professor ou à IA."}</div>
       </details>
     </article>
 
@@ -336,8 +336,8 @@ function PracticeWorkspace({ scope, lessonId, questions }: {
     </nav>
   }
 
-  return <section className={`space-y-5 ${useVisual ? visual.root : ""}`} id="avaliacao">
-    <div className={`flex flex-wrap items-center justify-between gap-3 ${useVisual ? visual.heading : ""}`}>
+  return <section className={`space-y-5 ${visual.root}`} id="avaliacao">
+    <div className={`flex flex-wrap items-center justify-between gap-3 ${visual.heading}`}>
       <div>
         <span className="eyebrow">Laboratório de domínio</span>
         <h2 className="text-2xl font-bold mt-2">Exercícios e avaliação</h2>
@@ -359,8 +359,8 @@ function PracticeWorkspace({ scope, lessonId, questions }: {
         Importar minhas respostas antigas
       </button>
     </div>}
-    <div className={`progress-track ${useVisual ? visual.progress : ""}`} role="progressbar" aria-label="Questões respondidas" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answered}><div className="progress-fill" style={{ width: `${questions.length ? 100 * answered / questions.length : 0}%` }} /></div>
-    {useVisual ? <>
+    <div className={`progress-track ${visual.progress}`} role="progressbar" aria-label="Questões respondidas" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answered}><div className="progress-fill" style={{ width: `${questions.length ? 100 * answered / questions.length : 0}%` }} /></div>
+    <>
       <div className={visual.formatTabs} role="group" aria-label="Formato de exercício">
         <span>Formato do exercício</span>
         <button type="button" className={activeFormat === "todos" ? visual.selectedTab : ""}
@@ -396,8 +396,8 @@ function PracticeWorkspace({ scope, lessonId, questions }: {
           {renderNavigation()}
         </div>
       </div>
-    </> : questions.map((q, index) => renderQuestion(q, index))}
-    <div className={`panel flex flex-wrap gap-3 items-center justify-between ${useVisual ? visual.footer : ""}`}>
+    </>
+    <div className={`panel flex flex-wrap gap-3 items-center justify-between ${visual.footer}`}>
       <div><strong>{submitted ? "Tentativa registrada" : "Finalize sua tentativa"}</strong>
         <p className="muted text-sm mt-1">Seu texto fica neste navegador. Não equivale a aprovação automática.</p>
       </div>
