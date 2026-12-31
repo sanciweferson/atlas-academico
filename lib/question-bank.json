@@ -14240,5 +14240,193 @@
       "prompt": "Escreva ehUsuario para conferir um objeto com nome em texto.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Usuario = { nome: string }\nfunction ehUsuario(valor: unknown): valor is Usuario {\n  return (\n    typeof valor === \"object\" &&\n    valor !== null &&\n    \"nome\" in valor &&\n    typeof valor.nome === \"string\"\n  )\n}\nconsole.log(ehUsuario({ nome: \"Ana\" }), ehUsuario(null)) // true false\nCritérios: conferir objeto, null, existência e tipo da propriedade."
     }
+  ],
+  "M17-3-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "Quando você roda npx tsc sem dizer nenhum arquivo, o que o compilador segue?\n(a) O package.json que está na pasta.\n(b) O tsconfig.json que é do projeto.\n(c) O primeiro arquivo .ts que achar.\n(d) As opções escritas no arquivo .js.",
+      "answer": "Resposta: (b). O tsconfig.json que é do projeto."
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Desde o TypeScript 6.0, como está a opção strict por padrão?\n(a) Ela vem desligada por padrão.\n(b) Ela só existe na linha de comando.\n(c) Ela foi removida do compilador.\n(d) Ela já vem ligada por padrão.",
+      "answer": "Resposta: (d). Ela já vem ligada por padrão."
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "No TypeScript 7, numa pasta com tsconfig.json, o que acontece ao rodar npx tsc index.ts?\n(a) O comando para com o erro TS5112.\n(b) Só o index.ts é compilado, sem avisos.\n(c) O projeto inteiro é compilado normalmente.\n(d) O tsconfig.json é apagado e recriado.",
+      "answer": "Resposta: (a). O comando para com o erro TS5112."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Para que serve o tsconfig.json?",
+      "answer": "Guarda as opções do compilador e os arquivos do projeto, para todos conferirem o código com as mesmas regras."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Cite duas coisas que o strict passa a exigir.",
+      "answer": "Que parâmetros não virem any sem você perceber e que null e undefined sejam tratados antes do uso."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que desligar o strict não resolve um erro?",
+      "answer": "O problema continua no código e pode aparecer em execução. Só o aviso do compilador deixa de existir."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva um tsconfig.json com strict que só confira os tipos, sem gerar arquivos.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"noEmit\": true\n  }\n}\nCritérios: usar noEmit para não gerar .js."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva um tsconfig.json que leia os arquivos de src e gere o JavaScript em dist.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"rootDir\": \"src\",\n    \"outDir\": \"dist\"\n  },\n  \"include\": [\"src\"]\n}\nCritérios: usar include para a entrada, outDir para a saída e rootDir para não repetir src dentro de dist."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Corrija function dobro(n) { return n * 2 } para compilar com o strict.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction dobro(n: number): number {\n  return n * 2\n}\nconsole.log(dobro(4)) // 8\nCritérios: anotar o parâmetro, em vez de desligar o strict ou usar any."
+    }
+  ],
+  "M17-3-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "Com const preco: number = 0, qual é a saída de console.log(preco || 10)?\n(a) 0\n(b) undefined\n(c) 10\n(d) \"010\"",
+      "answer": "Resposta: (c). 10"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Com const preco: number = 0, qual é a saída de console.log(preco ?? 10)?\n(a) 0\n(b) 10\n(c) undefined\n(d) null",
+      "answer": "Resposta: (a). 0"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que o operador ! faz no fim de um valor?\n(a) Confere o valor durante a execução.\n(b) Manda o compilador acreditar, sem conferir.\n(c) Troca um valor undefined por null.\n(d) Lança um erro quando o valor falta.",
+      "answer": "Resposta: (b). Manda o compilador acreditar, sem conferir."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual é a diferença entre null e undefined?",
+      "answer": "undefined aparece quando um valor não foi definido. null costuma ser usado de propósito para dizer que não há valor."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que o resultado de find pode ser undefined?",
+      "answer": "Porque pode não haver nenhum item que passe no teste. Com o strict, o compilador obriga a tratar esse caso."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual é o risco de usar o operador ! para calar um erro?",
+      "answer": "O código compila, mas quebra em execução quando o valor realmente faltar."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Procure um produto pelo nome e mostre o preço ou a mensagem não encontrado.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst produtos = [{ nome: \"Caneta\", preco: 2.5 }]\nconst achado = produtos.find((p) => p.nome === \"Lápis\")\nconsole.log(achado?.preco ?? \"não encontrado\") // não encontrado\nCritérios: usar ?. e ?? sem usar !."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Mostre o estoque de um item: se não for informado, mostre sem informação, mas mantenha o zero.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction estoque(item: { quantidade?: number }): number | string {\n  return item.quantidade ?? \"sem informação\"\n}\nconsole.log(estoque({ quantidade: 0 }), estoque({})) // 0 sem informação\nCritérios: usar ??, porque || trocaria o zero."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva saudar, que recebe um apelido em texto ou null.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction saudar(apelido: string | null): string {\n  if (apelido === null) return \"Olá!\"\n  return \"Olá, \" + apelido\n}\nconsole.log(saudar(null), saudar(\"San\"))\nCritérios: declarar string | null e tratar o null antes de usar."
+    }
+  ],
+  "M17-3-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "Na mensagem index.ts:6:7 - error TS2322, o que é o número 7?\n(a) O número do erro.\n(b) A quantidade de erros.\n(c) A linha do arquivo.\n(d) A coluna da linha.",
+      "answer": "Resposta: (d). A coluna da linha."
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual código aparece em const a: number = \"dez\"?\n(a) TS2339\n(b) TS2322\n(c) TS2741\n(d) TS2345",
+      "answer": "Resposta: (b). TS2322"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual código aparece ao ler ana.email, se o tipo de ana não tem email?\n(a) TS2322\n(b) TS2345\n(c) TS2339\n(d) TS2741",
+      "answer": "Resposta: (c). TS2339"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Que informações aparecem numa mensagem de erro do compilador?",
+      "answer": "O arquivo, a linha, a coluna, o código do erro, que começa com TS, e a explicação."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que começar pelo primeiro erro da lista?",
+      "answer": "Porque os erros seguintes podem ser consequência dele e sumir depois que ele for corrigido."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que quer dizer Type 'string' is not assignable to type 'number'?",
+      "answer": "Que chegou um texto em um lugar onde se esperava um número."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Corrija const idade: number = \"20\", sabendo que o valor veio como texto de um formulário.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst idade: number = Number(\"20\")\nconsole.log(Number.isNaN(idade) ? \"idade inválida\" : idade + 1) // 21\nCritérios: converter o texto e conferir o NaN, em vez de trocar o tipo para any."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Corrija o erro TS2741 em um objeto Usuario que foi criado sem a idade.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Usuario = { nome: string; idade: number }\nconst bia: Usuario = { nome: \"Bia\", idade: 25 }\nconsole.log(bia.nome, bia.idade)\nCritérios: informar a propriedade que falta. Torná-la opcional só vale se ela puder mesmo faltar."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Corrija a chamada Math.round(\"2.5\"), que gera o erro TS2345.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst entrada = \"2.5\"\nconsole.log(Math.round(Number(entrada))) // 3\nCritérios: converter o texto antes de passar para a função."
+    }
+  ],
+  "M17-3-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que torna um arquivo um módulo?\n(a) Ter um import ou um export.\n(b) Ter a extensão .ts no nome.\n(c) Ter um type declarado nele.\n(d) Estar dentro da pasta src.",
+      "answer": "Resposta: (a). Ter um import ou um export."
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que acontece com um import type no JavaScript gerado?\n(a) Ele vira um require do tipo.\n(b) Ele é mantido igual no .js.\n(c) Ele é apagado do .js gerado.\n(d) Ele vira um objeto vazio no .js.",
+      "answer": "Resposta: (c). Ele é apagado do .js gerado."
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Com module nodenext e um projeto do tipo module, como importar de produto.ts?\n(a) from \"./produto\"\n(b) from \"produto\"\n(c) from \"./produto.ts\"\n(d) from \"./produto.js\"",
+      "answer": "Resposta: (d). from \"./produto.js\""
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que o caminho do import termina em .js, se o arquivo é .ts?",
+      "answer": "Porque quem roda é o JavaScript gerado, e o TypeScript não altera o caminho escrito no import."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que não dá para usar instanceof com um type importado?",
+      "answer": "O type é apagado no JavaScript gerado, então não existe nada para comparar em execução."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que a opção verbatimModuleSyntax exige ao importar um tipo?",
+      "answer": "Que o import deixe claro que é um tipo, com import type ou com a palavra type antes do nome."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Exporte um tipo Cliente em um arquivo e use-o em outro.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n// arquivo: tipos.ts\nexport type Cliente = { nome: string }\n// arquivo: index.ts\nimport type { Cliente } from \"./tipos.js\"\nconst cliente: Cliente = { nome: \"Ana\" }\nconsole.log(cliente.nome)\nCritérios: export no primeiro arquivo e import type no segundo."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Importe, na mesma linha, uma função e um tipo de outro arquivo.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n// arquivo: produto.ts\nexport type Produto = { nome: string }\nexport function etiqueta(p: Produto): string {\n  return \"Produto: \" + p.nome\n}\n// arquivo: index.ts\nimport { etiqueta, type Produto } from \"./produto.js\"\nconst item: Produto = { nome: \"Caneta\" }\nconsole.log(etiqueta(item))\nCritérios: marcar só o tipo com a palavra type."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Exporte uma constante e uma função de cálculo e use as duas em outro arquivo.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n// arquivo: preco.ts\nexport const TAXA = 5\nexport function comTaxa(valor: number): number {\n  return valor + TAXA\n}\n// arquivo: index.ts\nimport { TAXA, comTaxa } from \"./preco.js\"\nconsole.log(TAXA, comTaxa(20)) // 5 25\nCritérios: importar valores sem a palavra type, porque eles existem em execução."
+    }
   ]
 }
