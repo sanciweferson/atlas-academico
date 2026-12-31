@@ -5019,5 +5019,61 @@
       "Por que o caminho do import termina em .js?"
     ],
     "reading": "TypeScript Handbook — Modules (https://www.typescriptlang.org/docs/handbook/2/modules.html)."
+  },
+  "M17-4-0": {
+    "definition": "Modelar um domínio é transformar as coisas e as regras do problema em tipos.",
+    "deep": "Comece pelos nomes que aparecem no problema, como produto e pedido. Para cada um, decida o que é obrigatório e quais estados existem. Quando cada estado tem os próprios dados, use uma união discriminada. Vários boolean soltos, como pago e cancelado, permitem combinações que não existem na vida real.",
+    "example": "Um pedido pode estar aberto, pago ou cancelado. A data só existe no pago e o motivo só existe no cancelado.",
+    "pitfall": "Criar um tipo cheio de campos opcionais. O compilador aceita um pedido pago e cancelado ao mesmo tempo.",
+    "exercise": "Antes de rodar, escreva a saída. Depois acrescente a situação enviado, com um código de rastreio, e explique por que resumo não deu erro. Troque os if por um switch com never, como no módulo 3.",
+    "code": "type Item = { nome: string; preco: number; quantidade: number }\n\ntype Situacao =\n  | { tipo: \"aberto\" }\n  | { tipo: \"pago\"; data: string }\n  | { tipo: \"cancelado\"; motivo: string }\n\ntype Pedido = { id: number; itens: Item[]; situacao: Situacao }\n\nfunction total(pedido: Pedido): number {\n  return pedido.itens.reduce((soma, i) => soma + i.preco * i.quantidade, 0)\n}\n\nfunction resumo(pedido: Pedido): string {\n  const s = pedido.situacao\n  if (s.tipo === \"pago\") return \"pago em \" + s.data\n  if (s.tipo === \"cancelado\") return \"cancelado: \" + s.motivo\n  return \"aberto\"\n}\n\nconst pedido: Pedido = {\n  id: 1,\n  itens: [{ nome: \"Caneta\", preco: 2.5, quantidade: 4 }],\n  situacao: { tipo: \"pago\", data: \"2026-12-30\" },\n}\n\nconsole.log(total(pedido), resumo(pedido))\n// pedido.situacao = { tipo: \"cancelado\" } // erro: falta motivo",
+    "questions": [
+      "Por onde começar a modelar um domínio?",
+      "Por que uma união discriminada é melhor que dois boolean?",
+      "Onde ficam os dados que só existem em um estado?"
+    ],
+    "reading": "TypeScript Handbook — Narrowing, parte de Discriminated unions (https://www.typescriptlang.org/docs/handbook/2/narrowing.html)."
+  },
+  "M17-4-1": {
+    "definition": "Converter um código JavaScript é acrescentar tipos sem mudar o que o programa faz.",
+    "deep": "Antes de mexer, rode o código e anote as saídas. Converta um arquivo por vez, começando pelos que dependem de menos coisas. Troque a extensão para .ts, tipe os parâmetros e resolva um erro de cada vez, sem usar any para silenciar. A opção allowJs deixa .js e .ts conviverem durante a mudança. Um valor padrão como desconto = 0 só entra quando o argumento é undefined.",
+    "example": "Um carrinho antigo soma os preços e tira um desconto opcional. Depois da conversão, ele continua dando os mesmos resultados e passa a recusar preço em texto.",
+    "pitfall": "Mudar a lógica junto com a conversão. Se o resultado mudar, você não sabe qual das duas mudanças causou.",
+    "exercise": "Antes de rodar, escreva as duas saídas. Depois pegue uma função sua em JavaScript, anote a saída, converta para TypeScript e compare.",
+    "code": "// antes (carrinho.js)\n// function somar(itens, desconto) {\n//   return itens.reduce((t, i) => t + i.preco, 0) - (desconto || 0)\n// }\n\n// depois (carrinho.ts)\ntype Item = { preco: number }\n\nfunction somar(itens: Item[], desconto = 0): number {\n  return itens.reduce((t, i) => t + i.preco, 0) - desconto\n}\n\nconsole.log(somar([{ preco: 10 }, { preco: 5 }]))\nconsole.log(somar([{ preco: 10 }], 3))\n// somar([{ preco: \"10\" }]) // erro: preco é number",
+    "questions": [
+      "O que fazer antes de começar a converter?",
+      "Para que serve a opção allowJs?",
+      "Em que caso desconto = 0 e desconto || 0 dão resultados diferentes?"
+    ],
+    "reading": "TypeScript Handbook — Migrating from JavaScript (https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html)."
+  },
+  "M17-4-2": {
+    "definition": "Validar dados externos é conferir, durante a execução, se o que chegou de fora tem o formato esperado.",
+    "deep": "JSON.parse e response.json devolvem any, então o compilador deixa passar qualquer uso. Guarde o resultado como unknown e confira antes de usar. Escrever as Produto não confere nada: só manda o compilador acreditar. Valide na entrada do programa; dali para dentro, use o tipo com segurança. Bibliotecas como o Zod ajudam quando os formatos crescem.",
+    "example": "Uma API muda e passa a mandar o preço como texto. Com validação, a tela avisa que o dado é inválido em vez de calcular errado.",
+    "pitfall": "Escrever JSON.parse(texto) as Produto e achar que o dado foi conferido.",
+    "exercise": "Antes de rodar, escreva as quatro saídas. Depois acrescente estoque: number em Produto, leia o erro e complete a validação.",
+    "code": "type Produto = { nome: string; preco: number }\n\nfunction lerProduto(texto: string): Produto | null {\n  let dado: unknown\n  try {\n    dado = JSON.parse(texto)\n  } catch {\n    return null // o texto nem é JSON\n  }\n  if (typeof dado !== \"object\" || dado === null) return null\n  if (!(\"nome\" in dado) || typeof dado.nome !== \"string\") return null\n  if (!(\"preco\" in dado) || typeof dado.preco !== \"number\") return null\n  return { nome: dado.nome, preco: dado.preco }\n}\n\nconsole.log(lerProduto('{\"nome\":\"Caneta\",\"preco\":2.5}'))\nconsole.log(lerProduto('{\"nome\":\"Caneta\",\"preco\":\"2.5\"}'))\nconsole.log(lerProduto(\"oi\"))\n\nconst falso = JSON.parse('{\"nome\":\"Caneta\"}') as Produto\nconsole.log(falso.preco)",
+    "questions": [
+      "Por que os tipos não protegem contra dados de uma API?",
+      "Qual a diferença entre validar e usar as?",
+      "Onde a validação deve acontecer?"
+    ],
+    "reading": "TypeScript Handbook — Narrowing (https://www.typescriptlang.org/docs/handbook/2/narrowing.html)."
+  },
+  "M17-4-3": {
+    "definition": "A revisão junta as peças: os tipos descrevem os dados, o compilador confere o uso, a validação protege a entrada e os testes conferem o resultado.",
+    "deep": "Ao revisar um código, pergunte: os tipos representam só o que pode existir? Há any, as ou ! escondendo um problema? Os dados de fora são validados? Os casos de borda, como lista vazia ou valor ausente, têm resposta certa? Compilar sem erro não prova que a conta está certa.",
+    "example": "Uma média de notas compila sem erro, mas conta como zero o aluno que ainda não fez a prova. O tipo está certo e a regra está errada.",
+    "pitfall": "Parar de testar porque o compilador não reclamou.",
+    "exercise": "Antes de rodar, escreva as duas saídas. Depois corrija: aluno sem nota não entra na média, e uma lista sem nenhuma nota devolve null. Ajuste o tipo de retorno.",
+    "code": "type Aluno = { nome: string; nota?: number }\n\nfunction media(alunos: Aluno[]): number {\n  let soma = 0\n  for (const aluno of alunos) {\n    soma += aluno.nota ?? 0\n  }\n  return soma / alunos.length\n}\n\nconsole.log(media([{ nome: \"Ana\", nota: 8 }, { nome: \"Bia\" }]))\nconsole.log(media([]))",
+    "questions": [
+      "Que tipo de erro o compilador não pega?",
+      "Por que any e as merecem atenção numa revisão?",
+      "Quais casos de borda essa função esquece?"
+    ],
+    "reading": "TypeScript Handbook (https://www.typescriptlang.org/docs/handbook/intro.html)."
   }
 }
