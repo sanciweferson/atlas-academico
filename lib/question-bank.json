@@ -14992,5 +14992,193 @@
       "prompt": "Escreva parcial(fn, ...fixos), que devolve uma função que recebe o resto.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst parcial = (fn, ...fixos) => (...resto) => fn(...fixos, ...resto)\n\nconst juntar = (a, b, c) => a + b + c\nconsole.log(parcial(juntar, \"a\")(\"b\", \"c\")) // abc\nCritérios: junta os argumentos fixos com os novos, na ordem certa."
     }
+  ],
+  "M07-2-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "Que problema a factory resolve?\n(a) Avisar vários interessados sobre um evento\n(b) Concentrar as decisões sobre como criar objetos\n(c) Impedir que um objeto criado seja alterado\n(d) Trocar o comportamento durante a execução",
+      "answer": "Resposta: (b). Concentrar as decisões sobre como criar objetos"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst criar = (nome, papel = \"aluno\") => ({ nome: nome.trim(), papel })\nconst u = criar(\" Ana \", undefined)\nconsole.log(u.nome + \"/\" + u.papel)\n(a) Ana/undefined\n(b)  Ana /aluno\n(c)  Ana /undefined\n(d) Ana/aluno",
+      "answer": "Resposta: (d). Ana/aluno"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Quando uma classe pode ser melhor que uma factory?\n(a) Quando há muitíssimas instâncias com métodos\n(b) Quando o objeto precisa de valores padrão\n(c) Quando os dados precisam ser validados\n(d) Quando o tipo de objeto muda na criação",
+      "answer": "Resposta: (a). Quando há muitíssimas instâncias com métodos"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Um padrão de projeto é um código pronto?",
+      "answer": "Não. É uma solução conhecida para um problema que se repete, que você adapta ao seu código."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Uma factory precisa de classe e de new?",
+      "answer": "Não. Em JavaScript, uma função comum que devolve um objeto resolve."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que factories que criam métodos podem gastar mais memória?",
+      "answer": "Porque cada chamada pode criar funções novas para cada objeto. Numa classe, os métodos ficam no protótipo e são compartilhados."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie criarProduto(nome, preco) que recuse preço negativo e preencha disponivel com true.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction criarProduto(nome, preco) {\n  if (preco < 0) throw new RangeError(\"Preço negativo\")\n  return { nome, preco, disponivel: true }\n}\n\nconsole.log(criarProduto(\"Caneta\", 2).disponivel) // true\nCritérios: valida antes de criar e define o valor padrão."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie criarNotificacao(tipo, texto) para os tipos email e tela, com um método enviar.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction criarNotificacao(tipo, texto) {\n  if (tipo === \"email\") return { enviar: () => \"e-mail: \" + texto }\n  if (tipo === \"tela\") return { enviar: () => \"tela: \" + texto }\n  throw new Error(\"Tipo desconhecido: \" + tipo)\n}\n\nconsole.log(criarNotificacao(\"tela\", \"oi\").enviar()) // tela: oi\nCritérios: os dois tipos têm o mesmo método e o tipo desconhecido gera erro."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie criarContador() com incrementar e valor, sem deixar o total acessível de fora.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction criarContador() {\n  let total = 0\n  return {\n    incrementar: () => ++total,\n    valor: () => total,\n  }\n}\n\nconst contador = criarContador()\ncontador.incrementar()\nconsole.log(contador.valor(), contador.total) // 1 undefined\nCritérios: usa closure; cada contador tem o próprio total."
+    }
+  ],
+  "M07-2-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que o emissor precisa saber sobre os ouvintes?\n(a) O que cada um fará com o aviso\n(b) O nome de quem se inscreveu\n(c) A função que deve chamar\n(d) A tela em que cada um está",
+      "answer": "Resposta: (c). A função que deve chamar"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst ouvintes = new Set()\nconst f = (x) => console.log(x)\nouvintes.add(f)\nouvintes.add(f)\nouvintes.forEach((fn) => fn(\"oi\"))\n(a) oi, uma vez\n(b) oi, duas vezes\n(c) nada é mostrado\n(d) um erro de tipo",
+      "answer": "Resposta: (a). oi, uma vez"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual recurso do navegador segue a ideia do Observer?\n(a) localStorage\n(b) addEventListener\n(c) structuredClone\n(d) JSON.parse",
+      "answer": "Resposta: (b). addEventListener"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que cancelar a inscrição importa?",
+      "answer": "Evita avisos para partes que já não existem e referências que impedem a coleta de lixo."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual o custo do padrão Observer?",
+      "answer": "O fluxo fica menos visível: nem sempre é fácil descobrir quem reagiu a um evento."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que acontece ao inscrever a cada abertura de tela sem cancelar, com uma função nova a cada vez?",
+      "answer": "Os ouvintes se acumulam e o mesmo aviso passa a ser tratado várias vezes."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Acrescente ao emissor um método once, que executa a função só na primeira emissão.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction criarEmissor() {\n  const ouvintes = new Set()\n  const inscrever = (fn) => {\n    ouvintes.add(fn)\n    return () => ouvintes.delete(fn)\n  }\n  return {\n    inscrever,\n    once(fn) {\n      const cancelar = inscrever((dado) => {\n        cancelar()\n        fn(dado)\n      })\n      return cancelar\n    },\n    emitir(dado) {\n      ouvintes.forEach((fn) => fn(dado))\n    },\n  }\n}\n\nconst emissor = criarEmissor()\nemissor.once((x) => console.log(x))\nemissor.emitir(\"primeira\")\nemissor.emitir(\"segunda\") // nada\nCritérios: cancela a própria inscrição antes de chamar a função e devolve o cancelamento."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Num botão da página, inscreva um clique e crie uma função que cancele a inscrição.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction ligarClique(botao) {\n  const aoClicar = () => console.log(\"clicou\")\n  botao.addEventListener(\"click\", aoClicar)\n  return () => botao.removeEventListener(\"click\", aoClicar)\n}\nCritérios: usa a mesma referência de função em addEventListener e removeEventListener."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Use um EventTarget para emitir o evento entrou com o nome de um item.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst carrinho = new EventTarget()\ncarrinho.addEventListener(\"entrou\", (e) => console.log(e.detail))\ncarrinho.dispatchEvent(new CustomEvent(\"entrou\", { detail: \"pizza\" }))\nCritérios: usa CustomEvent com detail e inscreve antes de emitir."
+    }
+  ],
+  "M07-2-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "Que sinal no código sugere usar Strategy?\n(a) Um objeto criado em um único lugar\n(b) Um switch que cresce a cada regra nova\n(c) Uma variável que nunca é reatribuída\n(d) Um if com duas opções que não mudam",
+      "answer": "Resposta: (b). Um switch que cresce a cada regra nova"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst fretes = { moto: (km) => 5 + km * 2 }\nconsole.log(Object.hasOwn(fretes, \"toString\"), \"toString\" in fretes)\n(a) true true\n(b) true false\n(c) false false\n(d) false true",
+      "answer": "Resposta: (d). false true"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que é preciso fazer para incluir uma regra nova?\n(a) Acrescentar uma função ao objeto\n(b) Reescrever a função que calcula\n(c) Alterar todas as regras antigas\n(d) Criar outro objeto de regras",
+      "answer": "Resposta: (a). Acrescentar uma função ao objeto"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que conferir a chave com Object.hasOwn?",
+      "answer": "Para aceitar só as chaves do próprio objeto, sem as herdadas como toString, e dar um erro claro quando a chave não existe."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Quando um if é preferível a Strategy?",
+      "answer": "Quando há duas opções simples e estáveis: o if continua mais legível."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que Strategy facilita os testes?",
+      "answer": "Porque cada regra é uma função separada que pode ser testada sozinha."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Acrescente a estratégia agendada (frete fixo de 8) sem alterar a função calcular.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst fretes = {\n  retirada: () => 0,\n  moto: (km) => 5 + km * 2,\n}\n\nfunction calcular(tipo, km) {\n  if (!Object.hasOwn(fretes, tipo)) throw new Error(\"Frete desconhecido: \" + tipo)\n  return fretes[tipo](km)\n}\n\nfretes.agendada = () => 8\nconsole.log(calcular(\"agendada\", 3)) // 8\nCritérios: só o objeto muda; calcular continua igual."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie descontos (nenhum, estudante 50%, cupom menos 10) e uma função aplicar.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst descontos = {\n  nenhum: (v) => v,\n  estudante: (v) => v * 0.5,\n  cupom: (v) => Math.max(0, v - 10),\n}\n\nfunction aplicar(tipo, valor) {\n  if (!Object.hasOwn(descontos, tipo)) throw new Error(\"Desconto desconhecido: \" + tipo)\n  return descontos[tipo](valor)\n}\n\nconsole.log(aplicar(\"cupom\", 30)) // 20\nCritérios: confere a chave, gera erro claro e não devolve valor negativo."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva ordenar(lista, criterio) com as estratégias nome e preco, sem alterar a lista.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst criterios = {\n  nome: (a, b) => a.nome.localeCompare(b.nome),\n  preco: (a, b) => a.preco - b.preco,\n}\n\nfunction ordenar(lista, criterio) {\n  if (!Object.hasOwn(criterios, criterio)) throw new Error(\"Critério desconhecido\")\n  return lista.toSorted(criterios[criterio])\n}\n\nconsole.log(ordenar([{ nome: \"B\", preco: 1 }, { nome: \"A\", preco: 2 }], \"nome\")[0].nome) // A\nCritérios: usa toSorted, confere a chave e separa as comparações em funções."
+    }
+  ],
+  "M07-2-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "Quando um padrão vale a pena?\n(a) Quando o código precisa parecer profissional\n(b) Quando o problema que ele resolve existe\n(c) Quando talvez um dia surja uma regra nova\n(d) Quando o projeto ainda está no começo",
+      "answer": "Resposta: (b). Quando o problema que ele resolve existe"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que o princípio YAGNI lembra?\n(a) Repetir o código em vez de criar funções\n(b) Aplicar os padrões antes de escrever\n(c) Não construir o que ainda não é necessário\n(d) Escrever os testes depois de publicar",
+      "answer": "Resposta: (c). Não construir o que ainda não é necessário"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst somar = (a, b) => a + b\nconst subtrair = (a, b) => a - b\nconsole.log(somar(2, 5), subtrair(2, 5))\n(a) 7 -3\n(b) 7 3\n(c) 3 -7\n(d) 25 -3",
+      "answer": "Resposta: (a). 7 -3"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Que perguntas fazer antes de usar um padrão?",
+      "answer": "Que dor concreta ele elimina? Essa mudança já aconteceu ou é só imaginada?"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que diz o princípio KISS?",
+      "answer": "Para usar a solução mais simples que funcione."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que testes ajudam a refatorar depois?",
+      "answer": "Porque garantem que o comportamento continua o mesmo depois da mudança."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Simplifique: const criarSomador = () => ({ executar: (a, b) => a + b }); console.log(criarSomador().executar(1, 2))",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst somar = (a, b) => a + b\n\nconsole.log(somar(1, 2)) // 3\nCritérios: remove a factory sem regra e mantém o resultado."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Antes de refatorar somar e subtrair, escreva conferências com console.assert.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst somar = (a, b) => a + b\nconst subtrair = (a, b) => a - b\n\nconsole.assert(somar(5, 2) === 7, \"soma\")\nconsole.assert(subtrair(5, 2) === 3, \"subtração\")\nconsole.assert(subtrair(2, 5) === -3, \"resultado negativo\")\nCritérios: registra o comportamento esperado, incluindo um caso de borda."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Três funções repetem o mesmo formato de preço. Extraia só o que se repete.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst formatar = (valor) => \"R$ \" + valor.toFixed(2)\n\nconst precoProduto = (p) => formatar(p)\nconst precoFrete = (f) => \"Frete: \" + formatar(f)\nconst precoTotal = (t) => \"Total: \" + formatar(t)\n\nconsole.log(precoTotal(5)) // Total: R$ 5.00\nCritérios: uma função simples resolve, sem classe nem padrão."
+    }
   ]
 }
