@@ -4739,5 +4739,61 @@
       "Por que testes ajudam a refatorar depois?"
     ],
     "reading": "Refactoring Guru — Padrões de projeto (https://refactoring.guru/pt-br/design-patterns)."
+  },
+  "M07-3-0": {
+    "definition": "Um erro personalizado é uma classe que estende Error para representar uma falha específica do seu programa.",
+    "deep": "Com classes próprias, o catch decide o que fazer usando instanceof, sem comparar textos de mensagem. No construtor, chame super(mensagem) antes de usar this e defina name. A opção cause guarda o erro original quando você o troca por outro mais claro. Trate apenas o que sabe tratar e relance o restante. Lance objetos Error, e não textos soltos, para não perder a pilha de chamadas.",
+    "example": "Ao salvar um cadastro, um erro de validação mostra uma mensagem ao usuário, enquanto uma falha inesperada é registrada e relançada.",
+    "pitfall": "Um catch vazio, ou que só faz console.log, esconde o defeito e deixa o programa seguir num estado errado.",
+    "exercise": "Crie ErroNaoEncontrado e uma função buscarAluno que o lance quando o id não existir.",
+    "code": "class ErroValidacao extends Error {\n  constructor(campo, mensagem, opcoes) {\n    super(mensagem, opcoes)\n    this.name = \"ErroValidacao\"\n    this.campo = campo\n  }\n}\n\ntry {\n  throw new ErroValidacao(\"idade\", \"Idade inválida\")\n} catch (erro) {\n  if (!(erro instanceof ErroValidacao)) throw erro\n  console.log(erro.campo, \"-\", erro.message) // idade - Idade inválida\n}",
+    "questions": [
+      "Que vantagem instanceof tem sobre comparar mensagens?",
+      "Para que serve a opção cause?",
+      "Por que relançar erros desconhecidos?"
+    ],
+    "reading": "MDN — Error (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Error)."
+  },
+  "M07-3-1": {
+    "definition": "Validar é conferir se um dado tem o formato e os valores esperados antes de usá-lo.",
+    "deep": "Todo dado de fora é suspeito: formulário, URL, API, arquivo. A validação no navegador melhora a experiência, mas pode ser contornada, então o servidor precisa validar de novo. Converter não é validar: Number(\"\") dá 0 e Number(\"12abc\") dá NaN. Number.isInteger e Array.isArray ajudam. Lembre que typeof null é \"object\". Devolver a lista de problemas permite mostrar todos de uma vez.",
+    "example": "Um pedido com quantidade \"0\" ou \"duas\" deve ser recusado com uma mensagem que diga qual campo corrigir.",
+    "pitfall": "Usar if (!quantidade) e recusar o zero em um campo em que zero é válido.",
+    "exercise": "Valide um cadastro com nome obrigatório e idade inteira entre 0 e 120.",
+    "code": "function validarQuantidade(texto) {\n  if (typeof texto !== \"string\" || texto.trim() === \"\") return \"Informe a quantidade\"\n  const n = Number(texto)\n  if (!Number.isInteger(n) || n < 1) return \"Use um número inteiro maior que zero\"\n  return null\n}\n\nconsole.log(validarQuantidade(\"2\"))    // null\nconsole.log(validarQuantidade(\"duas\")) // Use um número inteiro maior que zero",
+    "questions": [
+      "Por que validar no servidor mesmo validando no navegador?",
+      "O que Number(\"\") devolve?",
+      "Qual o resultado de typeof null?"
+    ],
+    "reading": "MDN — Number.isInteger (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger)."
+  },
+  "M07-3-2": {
+    "definition": "Expressão regular é um padrão que descreve um conjunto de textos, usado para testar, buscar e substituir.",
+    "deep": "\\d representa um dígito, \\s um espaço em branco e o ponto qualquer caractere, exceto quebra de linha. Os quantificadores são * (zero ou mais), + (um ou mais), ? (zero ou um) e {n,m}. As âncoras ^ e $ prendem o padrão ao início e ao fim. Sem elas, basta um trecho combinar. As marcas mais comuns são i (ignora maiúsculas), g (todas as ocorrências) e m (âncoras por linha).",
+    "example": "Conferir se um CEP está no formato de cinco dígitos, hífen e três dígitos.",
+    "pitfall": "Esquecer ^ e $ e aceitar textos com lixo antes ou depois do CEP.",
+    "exercise": "Escreva um padrão para uma placa no formato de três letras, um dígito, uma letra e dois dígitos.",
+    "code": "const cep = /^\\d{5}-\\d{3}$/\n\nconsole.log(cep.test(\"60000-000\"))       // true\nconsole.log(cep.test(\"CEP 60000-000\"))   // false\nconsole.log(\"a1b22c\".match(/\\d+/g))      // [ '1', '22' ]",
+    "questions": [
+      "Para que servem ^ e $?",
+      "Qual a diferença entre * e +?",
+      "O que a marca g faz?"
+    ],
+    "reading": "MDN — Expressões regulares (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Regular_expressions)."
+  },
+  "M07-3-3": {
+    "definition": "Grupos capturam partes do texto combinado. Eles também trazem armadilhas de comportamento e desempenho.",
+    "deep": "Parênteses capturam, (?<nome>...) dá nome ao grupo e (?:...) agrupa sem capturar. Os quantificadores são gulosos: pegam o máximo possível, e um ? depois deles os torna preguiçosos. Uma expressão com g ou y guarda lastIndex, então chamar test várias vezes no mesmo objeto pode alternar o resultado. Padrões como (a+)+$ podem demorar demais em certas entradas, o chamado retrocesso catastrófico. Regex não é a ferramenta para analisar HTML completo.",
+    "example": "Extrair dia, mês e ano de uma data e reorganizar no formato de ano, mês e dia.",
+    "pitfall": "Reutilizar uma regex com g em test e receber false para um texto válido.",
+    "exercise": "Extraia o nome de usuário e o domínio de um e-mail usando grupos nomeados.",
+    "code": "const data = /^(?<dia>\\d{2})\\/(?<mes>\\d{2})\\/(?<ano>\\d{4})$/\nconst { dia, mes, ano } = \"30/12/2026\".match(data).groups\nconsole.log(`${ano}-${mes}-${dia}`) // 2026-12-30\n\nconst r = /a/g\nconsole.log(r.test(\"a\"), r.test(\"a\")) // true false",
+    "questions": [
+      "O que significa um quantificador guloso?",
+      "Por que a segunda chamada de test deu false?",
+      "O formato válido garante que a data existe?"
+    ],
+    "reading": "MDN — RegExp.lastIndex (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex)."
   }
 }
