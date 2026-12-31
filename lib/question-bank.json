@@ -14616,5 +14616,193 @@
       "prompt": "Escreva conferências simples, com console.assert, para somar(a: number, b: number), incluindo zero e negativo.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst somar = (a: number, b: number): number => a + b\n\nconsole.assert(somar(2, 3) === 5, \"soma simples\")\nconsole.assert(somar(0, 0) === 0, \"zero\")\nconsole.assert(somar(-2, 1) === -1, \"negativo\")\nCritérios: cobre um caso comum e os casos de borda, com o valor esperado em cada um."
     }
+  ],
+  "M07-0-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst a = Symbol(\"x\")\nconst b = Symbol(\"x\")\nconsole.log(a === b, a.description === b.description)\n(a) true true\n(b) true false\n(c) false true\n(d) false false",
+      "answer": "Resposta: (c). false true"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual método encontra as propriedades com chave Symbol de um objeto?\n(a) Object.getOwnPropertySymbols\n(b) Object.getOwnPropertyNames\n(c) Object.keys\n(d) Object.entries",
+      "answer": "Resposta: (a). Object.getOwnPropertySymbols"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que Symbol.for(\"app\") faz?\n(a) Cria um símbolo novo a cada chamada\n(b) Devolve o mesmo símbolo para a mesma chave\n(c) Torna privada a propriedade que usa a chave\n(d) Percorre os símbolos de um objeto",
+      "answer": "Resposta: (b). Devolve o mesmo símbolo para a mesma chave"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Para que serve a descrição passada em Symbol(\"id\")?",
+      "answer": "Só para identificar o símbolo na depuração. Ela não torna dois símbolos iguais."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Uma propriedade com chave Symbol é privada? Justifique.",
+      "answer": "Não. Ela não aparece em Object.keys nem em for...in, mas Object.getOwnPropertySymbols a encontra. Para privacidade em classes, use campos com #."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Para que serve Symbol.iterator?",
+      "answer": "Define como um objeto é percorrido por for...of: é o método que devolve o iterador."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie um símbolo token, use-o como chave num objeto e mostre que Object.keys não o lista.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst token = Symbol(\"token\")\nconst sessao = { usuario: \"San\", [token]: \"abc\" }\n\nconsole.log(Object.keys(sessao)) // [ 'usuario' ]\nconsole.log(sessao[token])       // abc\nCritérios: usa colchetes na chave e acessa o valor pelo próprio símbolo."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Faça um objeto intervalo, com de e ate, ser percorrido por for...of.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst intervalo = {\n  de: 1,\n  ate: 3,\n  *[Symbol.iterator]() {\n    for (let n = this.de; n <= this.ate; n++) yield n\n  },\n}\n\nfor (const n of intervalo) console.log(n) // 1, 2, 3\nCritérios: implementa Symbol.iterator, inclui o valor de ate e permite percorrer mais de uma vez."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Guarde um identificador interno num objeto que já tem a propriedade id, sem sobrescrevê-la.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst interno = Symbol(\"id\")\nconst registro = { id: 10 }\n\nregistro[interno] = 99\nconsole.log(registro.id, registro[interno]) // 10 99\nCritérios: usa um Symbol como chave e mantém o id original."
+    }
+  ],
+  "M07-0-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "Numa propriedade criada com Object.defineProperty, quanto vale writable se for omitido?\n(a) true\n(b) false\n(c) undefined\n(d) null",
+      "answer": "Resposta: (b). false"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst o = {}\nObject.defineProperty(o, \"a\", { value: 1 })\no.b = 2\nconsole.log(Object.keys(o))\n(a) [ 'a' ]\n(b) [ 'a', 'b' ]\n(c) []\n(d) [ 'b' ]",
+      "answer": "Resposta: (d). [ 'b' ]"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Quais opções formam um descritor de acesso?\n(a) get e set\n(b) value e writable\n(c) value e get\n(d) writable e set",
+      "answer": "Resposta: (a). get e set"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que a opção enumerable controla?",
+      "answer": "Se a propriedade aparece em listagens como Object.keys e for...in."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que acontece ao escrever numa propriedade não gravável?",
+      "answer": "Em modo estrito, lança TypeError. Fora dele, a escrita é ignorada em silêncio."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Object.freeze congela objetos aninhados?",
+      "answer": "Não. Só o próprio objeto. Para congelar os aninhados, é preciso percorrê-los e congelar cada um."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie uma propriedade id que seja listada, mas não possa ser alterada.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst item = {}\n\nObject.defineProperty(item, \"id\", {\n  value: 1,\n  enumerable: true,\n  writable: false,\n})\n\nconsole.log(Object.keys(item)) // [ 'id' ]\nCritérios: enumerable true e writable false."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie um objeto pessoa com nome e sobrenome e uma propriedade nomeCompleto com get e set.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst pessoa = {\n  nome: \"Ana\",\n  sobrenome: \"Lima\",\n  get nomeCompleto() {\n    return this.nome + \" \" + this.sobrenome\n  },\n  set nomeCompleto(valor) {\n    const [nome, ...resto] = valor.split(\" \")\n    this.nome = nome\n    this.sobrenome = resto.join(\" \")\n  },\n}\n\npessoa.nomeCompleto = \"Bia Souza Reis\"\nconsole.log(pessoa.sobrenome) // Souza Reis\nCritérios: get monta o nome e set atualiza os dois campos, sem perder sobrenomes compostos."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva congelarTudo, que congela um objeto e os objetos aninhados (sem referências circulares).",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction congelarTudo(obj) {\n  for (const valor of Object.values(obj)) {\n    if (typeof valor === \"object\" && valor !== null) congelarTudo(valor)\n  }\n  return Object.freeze(obj)\n}\nCritérios: percorre os valores, ignora null, usa recursão e devolve o objeto congelado."
+    }
+  ],
+  "M07-0-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que é o alvo de um Proxy?\n(a) A função que intercepta a leitura\n(b) O objeto que o Proxy envolve\n(c) O valor devolvido pela armadilha\n(d) A cópia criada pelo Proxy",
+      "answer": "Resposta: (b). O objeto que o Proxy envolve"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst p = new Proxy({ a: 1 }, {\n  get: (alvo, chave) => chave in alvo ? alvo[chave] : \"nada\"\n})\nconsole.log(p.a, p.b)\n(a) nada nada\n(b) 1 undefined\n(c) undefined nada\n(d) 1 nada",
+      "answer": "Resposta: (d). 1 nada"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que acontece em modo estrito se a armadilha set devolver false?\n(a) Lança TypeError na atribuição\n(b) Grava o valor no alvo mesmo assim\n(c) Grava undefined na propriedade\n(d) Apaga a propriedade do alvo",
+      "answer": "Resposta: (a). Lança TypeError na atribuição"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que acontece quando o alvo é alterado diretamente?",
+      "answer": "O Proxy não intercepta. Ele só observa o que passa por ele."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Ler p.endereco.rua num Proxy dispara a armadilha get para rua?",
+      "answer": "Não. A armadilha roda para endereco, mas o objeto aninhado não é envolvido sozinho."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Quando não vale a pena usar um Proxy?",
+      "answer": "Quando a interceptação não traz ganho real, como numa verificação que uma função simples resolve. O Proxy tem custo de desempenho."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie um Proxy que registre o nome de cada propriedade lida.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst alvo = { nome: \"San\", cidade: \"Recife\" }\n\nconst observado = new Proxy(alvo, {\n  get(obj, chave, receiver) {\n    console.log(\"leu \" + String(chave))\n    return Reflect.get(obj, chave, receiver)\n  },\n})\n\nobservado.nome // leu nome\nCritérios: usa a armadilha get e devolve o valor original."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie um Proxy que só aceite números na escrita de qualquer propriedade.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst numeros = new Proxy({}, {\n  set(alvo, chave, valor) {\n    if (typeof valor !== \"number\") {\n      throw new TypeError(\"Só números\")\n    }\n    alvo[chave] = valor\n    return true\n  },\n})\n\nnumeros.a = 1\nCritérios: valida o tipo, grava no alvo e devolve true."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie somenteLeitura(obj), um Proxy que recusa alterar e apagar propriedades.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction somenteLeitura(obj) {\n  const recusar = () => {\n    throw new TypeError(\"Somente leitura\")\n  }\n  return new Proxy(obj, {\n    set: recusar,\n    deleteProperty: recusar,\n    defineProperty: recusar,\n  })\n}\nCritérios: bloqueia set, deleteProperty e defineProperty sem modificar o alvo."
+    }
+  ],
+  "M07-0-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "Qual a relação entre Reflect e Proxy?\n(a) Reflect cria os Proxies usados pelo programa\n(b) Reflect tem um método para cada armadilha do Proxy\n(c) Reflect substitui o alvo dentro do Proxy\n(d) Reflect desliga as armadilhas do Proxy",
+      "answer": "Resposta: (b). Reflect tem um método para cada armadilha do Proxy"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst o = Object.freeze({ a: 1 })\nconsole.log(Reflect.set(o, \"a\", 2), o.a)\n(a) true 2\n(b) true 1\n(c) false 1\n(d) false 2",
+      "answer": "Resposta: (c). false 1"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que Reflect.ownKeys lista?\n(a) Todas as chaves próprias, inclusive símbolos\n(b) Só as chaves próprias que são enumeráveis\n(c) As chaves próprias e as herdadas do protótipo\n(d) Só as chaves próprias que são símbolos",
+      "answer": "Resposta: (a). Todas as chaves próprias, inclusive símbolos"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que usar Reflect dentro de uma armadilha?",
+      "answer": "Para executar o comportamento padrão sem reescrevê-lo e repassar o resultado correto."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Quando o receiver faz diferença?",
+      "answer": "Quando há getters, setters ou herança: ele define qual objeto será o this."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que Reflect.set e Reflect.defineProperty devolvem?",
+      "answer": "true quando a operação dá certo e false quando falha."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Reescreva uma armadilha set que valida idade negativa usando Reflect.set.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst pessoa = new Proxy({}, {\n  set(alvo, chave, valor, receiver) {\n    if (chave === \"idade\" && valor < 0) {\n      throw new RangeError(\"Idade inválida\")\n    }\n    return Reflect.set(alvo, chave, valor, receiver)\n  },\n})\n\npessoa.idade = 20\nCritérios: valida antes, repassa o receiver e devolve o resultado de Reflect.set."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie um Proxy de auditoria que anote num array só as escritas que derem certo.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst historico = []\n\nconst conta = new Proxy({ saldo: 0 }, {\n  set(alvo, chave, valor, receiver) {\n    const ok = Reflect.set(alvo, chave, valor, receiver)\n    if (ok) historico.push({ chave, valor })\n    return ok\n  },\n})\n\nconta.saldo = 50\nCritérios: só registra quando Reflect.set devolve true e devolve esse resultado."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva contarChaves(obj), que conta todas as chaves próprias, inclusive símbolos e não enumeráveis.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction contarChaves(obj) {\n  return Reflect.ownKeys(obj).length\n}\nCritérios: usa Reflect.ownKeys em vez de Object.keys."
+    }
   ]
 }
