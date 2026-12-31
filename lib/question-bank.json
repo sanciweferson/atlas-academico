@@ -13864,5 +13864,193 @@
       "prompt": "Escreva paraTexto, que recebe unknown: devolve o próprio texto, converte número em texto e, nos outros casos, devolve desconhecido.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction paraTexto(valor: unknown): string {\n  if (typeof valor === \"string\") return valor\n  if (typeof valor === \"number\") return String(valor)\n  return \"desconhecido\"\n}\nconsole.log(paraTexto(\"a\"), paraTexto(2), paraTexto(true)) // a 2 desconhecido\nCritérios: conferir com typeof antes de usar o valor."
     }
+  ],
+  "M17-1-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "Com const aluno: [string, number] = [\"Ana\", 20] e depois aluno.push(\"extra\"), qual é a saída de console.log(aluno.length)?\n(a) 2\n(b) 3\n(c) \"extra\"\n(d) undefined",
+      "answer": "Resposta: (b). 3"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual tipo descreve uma tupla com nome e idade, nessa ordem?\n(a) Array<string | number>\n(b) [string][number]\n(c) string[] | number[]\n(d) [string, number]",
+      "answer": "Resposta: (d). [string, number]"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que readonly faz numa tupla?\n(a) Impede o push e também a troca dos itens.\n(b) Permite o push, mas impede a troca dos itens.\n(c) Impede o push, mas permite a troca dos itens.\n(d) Permite o push e também a troca dos itens.",
+      "answer": "Resposta: (a). Impede o push e também a troca dos itens."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual é a diferença entre string[] e [string, number]?",
+      "answer": "string[] é uma lista de textos de qualquer tamanho. [string, number] é uma tupla: a primeira posição é um texto e a segunda é um número."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que o push numa tupla comum não dá erro?",
+      "answer": "No JavaScript a tupla é um array comum, e o TypeScript ainda aceita os métodos de array nela. Para recusar o push, declare a tupla como readonly."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que anotar o tipo de uma lista que começa vazia?",
+      "answer": "Sem itens, a declaração não diz o que a lista vai guardar. A anotação, como number[], faz o compilador recusar valores de outro tipo desde o começo."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie uma lista de nomes de produtos, acrescente um item e mostre a quantidade.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst produtos: string[] = []\nprodutos.push(\"Caneta\")\nprodutos.push(\"Caderno\")\nconsole.log(produtos.length) // 2\nCritérios: anotar string[] na lista vazia."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Declare uma coordenada que não possa ser alterada e mostre os dois valores.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst ponto: readonly [number, number] = [-3.7, -38.5]\nconsole.log(ponto[0], ponto[1])\nCritérios: usar readonly com uma tupla de dois números."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva somar, que recebe uma lista de números e devolve o total.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction somar(valores: number[]): number {\n  return valores.reduce((total, v) => total + v, 0)\n}\nconsole.log(somar([2, 3, 5])) // 10\nCritérios: parâmetro number[] e valor inicial 0, para a lista vazia devolver 0."
+    }
+  ],
+  "M17-1-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "A função devolve \"Olá, \" + (apelido ?? nome).toUpperCase(). Qual é a saída quando recebe só { nome: \"Ana\" }?\n(a) \"Olá, undefined\"\n(b) \"Olá, Ana\"\n(c) \"Olá, ANA\"\n(d) \"Olá, \"",
+      "answer": "Resposta: (c). \"Olá, ANA\""
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Em { nome: string; apelido?: string }, qual é o tipo ao ler apelido com o strict ligado?\n(a) string | undefined\n(b) string | null\n(c) string | false\n(d) string",
+      "answer": "Resposta: (a). string | undefined"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Uma função recebe { nome: string; idade?: number }. Qual objeto escrito direto na chamada é recusado?\n(a) { nome: \"Ana\" }\n(b) { nome: \"Ana\", idade: 20 }\n(c) { nome: \"Bia\", idade: 30 }\n(d) { nome: \"Ana\", cidade: \"Recife\" }",
+      "answer": "Resposta: (d). { nome: \"Ana\", cidade: \"Recife\" }"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que o ? muda numa propriedade?",
+      "answer": "A propriedade passa a ser opcional: o objeto pode ser criado sem ela. Ao ler, é preciso considerar que o valor pode ser undefined."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que chamar usuario.apelido.toUpperCase() dá erro quando apelido é opcional?",
+      "answer": "Porque apelido pode ser undefined, e undefined não tem toUpperCase. É preciso conferir com if ou usar um valor padrão com ??."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Como a recusa de propriedade a mais ajuda a achar um erro de digitação?",
+      "answer": "Se você escrever apelidoo no lugar de apelido, direto na chamada, o compilador avisa que essa propriedade não existe no tipo, em vez de ignorar o valor."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva precoFinal, que recebe um produto com preço e desconto opcional.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction precoFinal(produto: { preco: number; desconto?: number }): number {\n  return produto.preco - (produto.desconto ?? 0)\n}\nconsole.log(precoFinal({ preco: 50 })) // 50\nconsole.log(precoFinal({ preco: 50, desconto: 5 })) // 45\nCritérios: marcar desconto com ? e tratar a ausência com ??."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva descrever, que recebe um filme com título e ano opcional e devolve um texto.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction descrever(filme: { titulo: string; ano?: number }): string {\n  if (filme.ano === undefined) return filme.titulo\n  return `${filme.titulo} (${filme.ano})`\n}\nconsole.log(descrever({ titulo: \"Central do Brasil\", ano: 1998 }))\nCritérios: conferir a propriedade opcional antes de usar."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Mostre a cidade de um cliente cujo endereço é opcional, com um texto padrão.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst cliente: { nome: string; endereco?: { cidade: string } } = { nome: \"Ana\" }\nconsole.log(cliente.endereco?.cidade ?? \"sem cidade\") // sem cidade\nCritérios: usar ?. para acessar e ?? para o texto padrão."
+    }
+  ],
+  "M17-1-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "Uma caneta tem nome \"Caneta\", preco 2.5 e estoque 10. Qual é a saída de console.log(caneta.nome, caneta.preco * caneta.estoque)?\n(a) \"Caneta 25\"\n(b) \"Caneta 2.5\"\n(c) \"Caneta 12.5\"\n(d) \"Caneta 10\"",
+      "answer": "Resposta: (a). \"Caneta 25\""
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual palavra permite dar um nome à union string | number?\n(a) interface\n(b) class\n(c) type\n(d) extends",
+      "answer": "Resposta: (c). type"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que acontece com duas interface de mesmo nome no mesmo arquivo?\n(a) O compilador recusa a segunda declaração.\n(b) O compilador junta as duas declarações.\n(c) A segunda substitui a primeira por inteiro.\n(d) A primeira é mantida e a segunda é ignorada.",
+      "answer": "Resposta: (b). O compilador junta as duas declarações."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Como se reaproveita um formato com interface e com type?",
+      "answer": "A interface é estendida com extends. O type é combinado com outro usando &."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que a junção de interfaces pode ser uma armadilha?",
+      "answer": "Ao repetir um nome sem querer, o TypeScript junta as duas sem avisar e passa a exigir as propriedades de ambas. O erro aparece em outro lugar, onde o objeto é criado."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "type e interface existem no JavaScript gerado?",
+      "answer": "Não. Eles servem só para a conferência e são apagados. Por isso não dá para usá-los em execução, como em um instanceof."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie a interface Pessoa e uma interface Aluno que a estenda com o curso.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ninterface Pessoa {\n  nome: string\n}\ninterface Aluno extends Pessoa {\n  curso: string\n}\nconst aluno: Aluno = { nome: \"Ana\", curso: \"TypeScript\" }\nconsole.log(aluno.nome, aluno.curso)\nCritérios: usar extends sem repetir a propriedade nome."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie um type para o status de um pedido e outro para o pedido.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Status = \"aberto\" | \"pago\"\ntype Pedido = { id: number; status: Status }\nconst pedido: Pedido = { id: 1, status: \"aberto\" }\nconsole.log(pedido.id, pedido.status)\nCritérios: dar nome à union com type e reaproveitar em Pedido."
+    },
+    {
+      "kind": "Código",
+      "prompt": "A partir do type Produto, crie ProdutoSalvo, que também tem um id numérico.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Produto = { nome: string; preco: number }\ntype ProdutoSalvo = Produto & { id: number }\nconst item: ProdutoSalvo = { id: 7, nome: \"Caderno\", preco: 12 }\nconsole.log(item.id, item.nome, item.preco)\nCritérios: combinar os tipos com &."
+    }
+  ],
+  "M17-1-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "formatar(valor, moeda = \"R$\") devolve moeda + \" \" + valor.toFixed(2). Qual é a saída de console.log(formatar(10))?\n(a) \"10 R$\"\n(b) \"R$ 10\"\n(c) \"undefined 10.00\"\n(d) \"R$ 10.00\"",
+      "answer": "Resposta: (d). \"R$ 10.00\""
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que o retorno void indica numa função?\n(a) A função sempre termina lançando um erro.\n(b) O resultado da função não é para ser usado.\n(c) A função não pode receber nenhum parâmetro.\n(d) O retorno da função pode ter qualquer tipo.",
+      "answer": "Resposta: (b). O resultado da função não é para ser usado."
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual assinatura permite chamar apresentar(\"Ana\") e apresentar(\"Ana\", \"dev\")?\n(a) apresentar(nome: string, cargo: string)\n(b) apresentar(cargo?: string, nome: string)\n(c) apresentar(nome: string, cargo?: string)\n(d) apresentar(nome: string)",
+      "answer": "Resposta: (c). apresentar(nome: string, cargo?: string)"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual é a diferença entre parâmetro opcional e parâmetro com valor padrão?",
+      "answer": "O opcional pode ser omitido e, nesse caso, vale undefined. O com valor padrão também pode ser omitido, mas já recebe o valor definido."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Em precos.map((p) => formatar(p)), por que p não precisa de tipo?",
+      "answer": "O TypeScript sabe que precos é uma lista de números e descobre o tipo de p pelo contexto."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Se o retorno costuma ser inferido, por que escrevê-lo?",
+      "answer": "Para o compilador apontar o engano dentro da própria função quando ela devolver algo diferente do combinado, e para quem lê saber o que esperar."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva calcularTotal, em que a quantidade vale 1 quando não é informada.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction calcularTotal(preco: number, quantidade = 1): number {\n  return preco * quantidade\n}\nconsole.log(calcularTotal(10), calcularTotal(10, 3)) // 10 30\nCritérios: usar valor padrão no segundo parâmetro."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva saudar, com um nome obrigatório e um título opcional.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction saudar(nome: string, titulo?: string): string {\n  return titulo ? `Olá, ${titulo} ${nome}` : `Olá, ${nome}`\n}\nconsole.log(saudar(\"Ana\"))\nconsole.log(saudar(\"Ana\", \"Dra.\"))\nCritérios: o opcional vem depois do obrigatório e é conferido antes do uso."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva registrar, que só mostra uma mensagem, e use o map para dobrar uma lista.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction registrar(mensagem: string): void {\n  console.log(\"[log] \" + mensagem)\n}\nconst dobros = [1, 2, 3].map((n) => n * 2)\nregistrar(dobros.join(\", \")) // [log] 2, 4, 6\nCritérios: retorno void em registrar e nenhum tipo repetido dentro do map."
+    }
   ]
 }
