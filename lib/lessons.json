@@ -5243,5 +5243,61 @@
       "Quando um truque de desempenho não vale a pena?"
     ],
     "reading": "V8 — Elements kinds in V8 (https://v8.dev/blog/elements-kinds)."
+  },
+  "M08-3-0": {
+    "definition": "Stack é a pilha que organiza as chamadas de função. Heap é a área onde ficam os objetos.",
+    "deep": "Cada chamada empilha um quadro com o que ela precisa, e o quadro sai quando a função termina. Objetos podem continuar vivos depois disso, se algo ainda apontar para eles. Uma variável que guarda um objeto guarda uma referência, então duas variáveis podem apontar para o mesmo objeto. Dizer que primitivos ficam na stack e objetos no heap é um modelo simplificado: o lugar exato é decisão do motor. Recursão sem fim estoura a pilha e lança RangeError.",
+    "example": "Uma função cria um pedido e o devolve. A chamada termina, mas o pedido continua existindo.",
+    "pitfall": "Achar que passar um objeto para uma função cria uma cópia dele.",
+    "exercise": "Antes de rodar, preveja o que aparece. Depois mude a função para devolver uma cópia.",
+    "code": "function marcar(pedido) {\n  pedido.pago = true // mesma referência de quem chamou\n}\n\nconst meu = { pago: false }\nmarcar(meu)\nconsole.log(meu.pago) // true\n\nfunction semFim() { semFim() }\ntry { semFim() } catch (e) { console.log(e.name) } // RangeError",
+    "questions": [
+      "O que é empilhado a cada chamada?",
+      "O que uma variável guarda quando recebe um objeto?",
+      "O que acontece numa recursão sem fim?"
+    ],
+    "reading": "MDN — Memory management (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_management)."
+  },
+  "M08-3-1": {
+    "definition": "Um objeto é alcançável quando existe um caminho de referências das raízes até ele.",
+    "deep": "Raízes são pontos de partida, como o objeto global e as variáveis das funções em execução. O coletor de lixo segue as referências a partir delas e marca o que encontra. O que ficou sem marca pode ser liberado. Por isso dois objetos que apontam um para o outro são coletados se nada de fora os alcança. Colocar null numa variável remove uma referência, não apaga o objeto. Você não controla o momento da coleta.",
+    "example": "Um usuário sai do sistema, mas continua guardado numa lista global. Ele segue alcançável.",
+    "pitfall": "Achar que variavel = null libera o objeto mesmo havendo outras referências.",
+    "exercise": "Desenhe as referências do código antes e depois de atribuir null.",
+    "code": "let usuario = { nome: \"San\" }\nconst historico = [usuario]\n\nusuario = null\nconsole.log(historico[0].nome) // San: ainda alcançável pelo array\n\nhistorico.pop() // agora nada aponta para o objeto\nconsole.log(historico.length) // 0",
+    "questions": [
+      "O que são raízes?",
+      "Um ciclo de referências impede a coleta?",
+      "O que null faz com o objeto?"
+    ],
+    "reading": "MDN — Memory management (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_management)."
+  },
+  "M08-3-2": {
+    "definition": "Coleta geracional separa objetos novos e antigos, porque a maioria dos objetos vive pouco.",
+    "deep": "No V8, os objetos costumam nascer na geração jovem, que é pequena e coletada com frequência. A coleta jovem, chamada Scavenge, copia os sobreviventes. Quem sobrevive a coletas é promovido para a geração antiga, coletada com menos frequência por um processo que marca, libera e às vezes compacta a memória. Parte do trabalho é feita em paralelo para reduzir pausas. São detalhes do V8 que podem mudar.",
+    "example": "Objetos temporários de um laço morrem cedo. Um cache do programa tende a ir para a geração antiga.",
+    "pitfall": "Evitar criar qualquer objeto por medo do coletor, sem ter medido.",
+    "exercise": "Rode node --trace-gc lixo.js e procure linhas com Scavenge. Os números mudam a cada máquina.",
+    "code": "let ultimo\nfor (let i = 0; i < 1_000_000; i++) {\n  ultimo = { id: i, texto: \"item \" + i } // quase todos morrem cedo\n}\nconsole.log(ultimo.id) // 999999",
+    "questions": [
+      "Por que separar em gerações?",
+      "O que acontece com quem sobrevive a coletas?",
+      "Qual geração é coletada com mais frequência?"
+    ],
+    "reading": "V8 — Trash talk: the Orinoco garbage collector (https://v8.dev/blog/trash-talk)."
+  },
+  "M08-3-3": {
+    "definition": "Vazamento de memória é manter alcançável algo que o programa não precisa mais.",
+    "deep": "O coletor só libera o que é inalcançável, então ele não adivinha o que você esqueceu. Causas comuns: cache que só cresce, ouvintes de eventos nunca removidos, timers nunca cancelados e elementos fora da página ainda guardados em variáveis. Limite o tamanho do cache, remova ouvintes e use clearInterval. WeakMap ajuda a associar dados a um objeto sem, por si só, mantê-lo vivo. O sinal típico é a memória que sobe a cada repetição e não volta.",
+    "example": "Cada abertura de uma tela registra um novo ouvinte e nenhum é removido.",
+    "pitfall": "Chamar de vazamento qualquer subida de memória. O coletor pode simplesmente ainda não ter rodado.",
+    "exercise": "Limite o cache do exemplo a 100 itens, apagando o mais antigo.",
+    "code": "const cache = new Map()\n\nfunction buscar(id) {\n  if (!cache.has(id)) cache.set(id, { id }) // só cresce\n  return cache.get(id)\n}\n\nfor (let i = 0; i < 1000; i++) buscar(i)\nconsole.log(cache.size) // 1000",
+    "questions": [
+      "Por que o coletor não resolve um vazamento?",
+      "Cite duas causas comuns.",
+      "Que sinal sugere um vazamento?"
+    ],
+    "reading": "Chrome DevTools — Fix memory problems (https://developer.chrome.com/docs/devtools/memory-problems)."
   }
 }
