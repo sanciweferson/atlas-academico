@@ -14052,5 +14052,193 @@
       "prompt": "Escreva registrar, que só mostra uma mensagem, e use o map para dobrar uma lista.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction registrar(mensagem: string): void {\n  console.log(\"[log] \" + mensagem)\n}\nconst dobros = [1, 2, 3].map((n) => n * 2)\nregistrar(dobros.join(\", \")) // [log] 2, 4, 6\nCritérios: retorno void em registrar e nenhum tipo repetido dentro do map."
     }
+  ],
+  "M17-2-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "Com let codigo: string | number = \"A10\" e depois codigo = 42, qual é a saída de console.log(codigo)?\n(a) \"A10\"\n(b) \"A1042\"\n(c) \"42\"\n(d) undefined",
+      "answer": "Resposta: (c). \"42\""
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual é o tipo de solto em let solto = \"aberto\", sem anotação?\n(a) string\n(b) \"aberto\"\n(c) Status\n(d) any",
+      "answer": "Resposta: (a). string"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Com valor: string | number, o que dá para usar sem conferir o tipo antes?\n(a) valor.toUpperCase()\n(b) valor.toFixed(2)\n(c) valor.length\n(d) valor.toString()",
+      "answer": "Resposta: (d). valor.toString()"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que uma union permite e o que ela exige?",
+      "answer": "Permite que o valor seja de um entre vários tipos. Para usar algo que só um deles tem, é preciso conferir o tipo antes."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que const e let recebem tipos diferentes para o mesmo texto?",
+      "answer": "A const não muda, então o tipo é o literal do texto. O let pode receber outro valor, então o tipo é o geral, string."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual é a vantagem de \"aberto\" | \"pago\" no lugar de string?",
+      "answer": "Cria uma lista fechada de opções: um valor fora dela, como um erro de digitação, é recusado pelo compilador."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie o type Tamanho com P, M e G e uma função que devolva o preço de cada um.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Tamanho = \"P\" | \"M\" | \"G\"\nfunction preco(tamanho: Tamanho): number {\n  if (tamanho === \"P\") return 10\n  if (tamanho === \"M\") return 15\n  return 20\n}\nconsole.log(preco(\"M\")) // 15\nCritérios: usar union de literais no parâmetro, em vez de string."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva formatarId, que aceita um id em texto ou número e devolve com # na frente.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction formatarId(id: string | number): string {\n  return `#${id}`\n}\nconsole.log(formatarId(\"A10\"), formatarId(42)) // #A10 #42\nCritérios: parâmetro com union e retorno string."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Uma função pagar aceita \"pix\" ou \"cartao\". Guarde a forma numa variável let e passe para ela sem erro.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Forma = \"pix\" | \"cartao\"\nfunction pagar(forma: Forma) {\n  console.log(\"Pagando com \" + forma)\n}\nlet escolhida: Forma = \"pix\"\npagar(escolhida)\nCritérios: anotar o let com o type, para ele não virar string."
+    }
+  ],
+  "M17-2-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "Qual é a saída de console.log(typeof null, typeof [1, 2])?\n(a) \"null array\"\n(b) \"object object\"\n(c) \"null object\"\n(d) \"object array\"",
+      "answer": "Resposta: (b). \"object object\""
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual conferência serve para saber se valor é uma data do tipo Date?\n(a) typeof valor === \"Date\"\n(b) \"Date\" in valor\n(c) valor instanceof Date\n(d) valor === Date",
+      "answer": "Resposta: (c). valor instanceof Date"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Com animal: Gato | Cao, em que só Gato tem miar, qual conferência estreita para Gato?\n(a) \"miar\" in animal\n(b) typeof animal === \"Gato\"\n(c) animal instanceof Gato\n(d) animal === \"miar\"",
+      "answer": "Resposta: (a). \"miar\" in animal"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Quando usar typeof, in e instanceof?",
+      "answer": "typeof para tipos primitivos, in para saber se um objeto tem uma propriedade e instanceof para instâncias de uma classe, como Date."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que typeof não serve para reconhecer null?",
+      "answer": "Porque typeof null devolve \"object\", o mesmo de um objeto. Para null, compare com === null."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que instanceof não funciona com uma interface?",
+      "answer": "A interface é apagada no JavaScript gerado. instanceof precisa de algo que exista em execução, como uma classe."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva dobrar: se receber número, devolva o dobro; se receber texto, repita o texto duas vezes.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction dobrar(valor: string | number): string | number {\n  if (typeof valor === \"number\") return valor * 2\n  return valor + valor\n}\nconsole.log(dobrar(4), dobrar(\"ha\")) // 8 haha\nCritérios: estreitar com typeof antes de calcular."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva contar, que aceita um texto ou uma lista de textos e devolve quantos textos recebeu.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction contar(valor: string | string[]): number {\n  if (Array.isArray(valor)) return valor.length\n  return 1\n}\nconsole.log(contar(\"a\"), contar([\"a\", \"b\"])) // 1 2\nCritérios: usar Array.isArray, porque typeof devolve object para listas."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva tamanho, que aceita texto ou null e devolve a quantidade de letras.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction tamanho(valor: string | null): number {\n  if (valor === null) return 0\n  return valor.length\n}\nconsole.log(tamanho(\"oi\"), tamanho(null)) // 2 0\nCritérios: tratar o null antes de acessar length."
+    }
+  ],
+  "M17-2-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "A área do círculo é 3.14 * raio ** 2. Qual é a saída de console.log(area({ tipo: \"circulo\", raio: 2 }))?\n(a) 6.28\n(b) 4\n(c) 12\n(d) 12.56",
+      "answer": "Resposta: (d). 12.56"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Como deve ser o campo discriminante de uma união?\n(a) Do tipo string em todos os objetos da união.\n(b) Com um valor literal diferente em cada objeto.\n(c) Com um valor opcional em cada um dos objetos.\n(d) Com um nome diferente em cada um dos objetos.",
+      "answer": "Resposta: (b). Com um valor literal diferente em cada objeto."
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Com never no default, o que acontece ao acrescentar uma forma nova sem criar o case?\n(a) O programa ignora a forma nova em silêncio.\n(b) O erro só aparece quando o programa roda.\n(c) O compilador aponta um erro no default.\n(d) O compilador cria sozinho o case que falta.",
+      "answer": "Resposta: (c). O compilador aponta um erro no default."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que é o campo discriminante?",
+      "answer": "É o campo que todos os formatos têm, com um valor literal diferente em cada um. Testando esse campo, o TypeScript sabe qual formato é."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que uma união discriminada é melhor que vários campos opcionais?",
+      "answer": "Ela impede combinações que não existem, como sucesso com mensagem de erro, e garante que cada estado tenha os dados dele."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Para que serve a variável never no default do switch?",
+      "answer": "Para o compilador avisar quando algum caso ficar sem tratamento. Com todos tratados, não sobra valor e o código compila."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Modele uma busca que está carregando, deu certo com itens ou falhou com mensagem, e escreva uma função que descreva o estado.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Busca =\n  | { estado: \"carregando\" }\n  | { estado: \"sucesso\"; itens: string[] }\n  | { estado: \"erro\"; mensagem: string }\nfunction descrever(busca: Busca): string {\n  if (busca.estado === \"sucesso\") return `${busca.itens.length} itens`\n  if (busca.estado === \"erro\") return busca.mensagem\n  return \"carregando...\"\n}\nconsole.log(descrever({ estado: \"sucesso\", itens: [\"a\", \"b\"] })) // 2 itens\nCritérios: um campo discriminante e só os dados de cada estado."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Modele um pagamento por pix, com chave, ou por cartão, com número de parcelas, e mostre um resumo.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Pagamento =\n  | { tipo: \"pix\"; chave: string }\n  | { tipo: \"cartao\"; parcelas: number }\nfunction resumo(p: Pagamento): string {\n  return p.tipo === \"pix\" ? \"Pix: \" + p.chave : `Cartão em ${p.parcelas}x`\n}\nconsole.log(resumo({ tipo: \"cartao\", parcelas: 3 })) // Cartão em 3x\nCritérios: testar o campo tipo antes de acessar os dados."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva area para um quadrado ou um círculo, com switch e conferência de never.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Figura =\n  | { tipo: \"quadrado\"; lado: number }\n  | { tipo: \"circulo\"; raio: number }\nfunction area(f: Figura): number {\n  switch (f.tipo) {\n    case \"quadrado\":\n      return f.lado * f.lado\n    case \"circulo\":\n      return 3.14 * f.raio ** 2\n    default: {\n      const faltou: never = f\n      return faltou\n    }\n  }\n}\nconsole.log(area({ tipo: \"quadrado\", lado: 3 })) // 9\nCritérios: um case para cada forma e never no default."
+    }
+  ],
+  "M17-2-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "ehProduto exige nome em texto e preco em número. Qual é a saída de console.log(ehProduto({ nome: \"Lápis\", preco: \"1\" }))?\n(a) false\n(b) true\n(c) \"1\"\n(d) undefined",
+      "answer": "Resposta: (a). false"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que significa o retorno valor is Produto?\n(a) A função converte o valor recebido em um Produto.\n(b) A função lança um erro se o valor não for Produto.\n(c) A função cria um Produto novo a partir do valor.\n(d) Se devolver true, o valor é tratado como Produto.",
+      "answer": "Resposta: (d). Se devolver true, o valor é tratado como Produto."
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O type guard devolve sempre true e recebe { nome: \"Caneta\" }. O que acontece em dados.preco.toFixed(2)?\n(a) O compilador recusa, e nada chega a executar.\n(b) O compilador aceita, e a execução falha.\n(c) O compilador aceita, e a execução funciona.\n(d) O compilador recusa, mas a execução funciona.",
+      "answer": "Resposta: (b). O compilador aceita, e a execução falha."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que o resultado de JSON.parse deve começar como unknown?",
+      "answer": "Porque não há garantia sobre o formato. Como unknown, o compilador obriga a conferir antes de usar qualquer propriedade."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que um type guard de objeto precisa conferir?",
+      "answer": "Que o valor é um objeto, que não é null e que cada propriedade prometida existe com o tipo certo."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que um type guard mal escrito é perigoso?",
+      "answer": "O TypeScript acredita no retorno sem verificar a lógica. Se a checagem estiver errada, o erro só aparece em execução."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva o type guard ehTexto e use-o antes de mostrar em maiúsculas.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction ehTexto(valor: unknown): valor is string {\n  return typeof valor === \"string\"\n}\nconst dado: unknown = \"oi\"\nif (ehTexto(dado)) console.log(dado.toUpperCase()) // OI\nCritérios: retorno valor is string e uso dentro do if."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Use um type guard com filter para ficar só com os números de uma lista mista.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction ehNumero(valor: unknown): valor is number {\n  return typeof valor === \"number\"\n}\nconst mista: (string | number)[] = [1, \"a\", 2]\nconst numeros: number[] = mista.filter(ehNumero)\nconsole.log(numeros.join(\", \")) // 1, 2\nCritérios: o filter com type guard devolve uma lista number[]."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva ehUsuario para conferir um objeto com nome em texto.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\ntype Usuario = { nome: string }\nfunction ehUsuario(valor: unknown): valor is Usuario {\n  return (\n    typeof valor === \"object\" &&\n    valor !== null &&\n    \"nome\" in valor &&\n    typeof valor.nome === \"string\"\n  )\n}\nconsole.log(ehUsuario({ nome: \"Ana\" }), ehUsuario(null)) // true false\nCritérios: conferir objeto, null, existência e tipo da propriedade."
+    }
   ]
 }
