@@ -16120,5 +16120,193 @@
       "prompt": "Escreva pagar(pedido, forma), que devolve um pedido novo sem acrescentar campos.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst pagar = (pedido, forma) => ({ ...pedido, pagamento: forma })\n\nconst antes = { id: 1, pagamento: null }\nconsole.log(pagar(antes, \"pix\").pagamento, antes.pagamento) // pix null\nCritérios: o campo já existia e o original não muda."
     }
+  ],
+  "M08-3-0": [
+    {
+      "kind": "Marcação",
+      "prompt": "Onde ficam os objetos, no modelo da aula?\n(a) Na stack\n(b) No heap\n(c) No bytecode\n(d) Na AST",
+      "answer": "Resposta: (b). No heap"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst a = { n: 1 }\nconst b = a\nb.n = 2\nconsole.log(a.n, a === b)\n(a) 1 false\n(b) 1 true\n(c) 2 true\n(d) 2 false",
+      "answer": "Resposta: (c). 2 true"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual erro uma recursão sem fim lança?\n(a) RangeError\n(b) TypeError\n(c) SyntaxError\n(d) ReferenceError",
+      "answer": "Resposta: (a). RangeError"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que é empilhado a cada chamada de função?",
+      "answer": "Um quadro com o que a chamada precisa. Ele sai quando a função termina."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Passar um objeto para uma função cria uma cópia?",
+      "answer": "Não. A função recebe uma referência para o mesmo objeto."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que \"primitivos na stack, objetos no heap\" é um modelo simplificado?",
+      "answer": "Porque o lugar exato de cada valor é decisão do motor."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva marcarPago(pedido), que devolve uma cópia sem alterar o original.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst marcarPago = (pedido) => ({ ...pedido, pago: true })\n\nconst meu = { pago: false }\nconsole.log(marcarPago(meu).pago, meu.pago) // true false\nCritérios: devolve um objeto novo e mantém o original."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva uma soma recursiva de 1 até n com caso base.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction somarAte(n) {\n  if (n <= 0) return 0\n  return n + somarAte(n - 1)\n}\n\nconsole.log(somarAte(4)) // 10\nCritérios: tem caso base e cada chamada se aproxima dele; n muito grande ainda estoura a pilha."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Reescreva a soma de 1 até n sem recursão.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction somarAte(n) {\n  let total = 0\n  for (let i = 1; i <= n; i++) total += i\n  return total\n}\n\nconsole.log(somarAte(100000)) // 5000050000\nCritérios: usa um laço e não cresce a pilha de chamadas."
+    }
+  ],
+  "M08-3-1": [
+    {
+      "kind": "Marcação",
+      "prompt": "Quando um objeto é alcançável?\n(a) Quando foi criado há pouco tempo\n(b) Quando há um caminho das raízes até ele\n(c) Quando tem pelo menos uma propriedade\n(d) Quando foi declarado com const",
+      "answer": "Resposta: (b). Quando há um caminho das raízes até ele"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Dois objetos apontam um para o outro e nada de fora os alcança. O que acontece?\n(a) Ficam presos para sempre\n(b) Geram um erro de memória\n(c) Podem ser coletados\n(d) São copiados para a stack",
+      "answer": "Resposta: (c). Podem ser coletados"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nlet u = { nome: \"A\" }\nconst lista = [u]\nu = null\nconsole.log(u, lista[0].nome)\n(a) null A\n(b) null null\n(c) undefined A\n(d) A A",
+      "answer": "Resposta: (a). null A"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que são raízes?",
+      "answer": "Os pontos de partida do coletor, como o objeto global e as variáveis das funções em execução."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que atribuir null a uma variável faz com o objeto?",
+      "answer": "Remove uma referência. O objeto só pode ser liberado se não houver outro caminho até ele."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Você controla o momento da coleta?",
+      "answer": "Não. O motor decide quando coletar."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie dois objetos que apontem um para o outro e depois remova as referências externas.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nlet a = {}\nlet b = {}\na.par = b\nb.par = a\n\na = null\nb = null // o ciclo fica inalcançável\nconsole.log(a, b) // null null\nCritérios: forma o ciclo e remove os dois caminhos de fora."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Remova um usuário de uma lista global quando ele sair.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nlet logados = [{ id: 1 }, { id: 2 }]\n\nconst sair = (id) => {\n  logados = logados.filter((u) => u.id !== id)\n}\n\nsair(1)\nconsole.log(logados.length) // 1\nCritérios: a lista deixa de referenciar o usuário removido."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Use um WeakMap para guardar dados extras de um objeto.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst extras = new WeakMap()\nconst usuario = { nome: \"San\" }\n\nextras.set(usuario, { visitas: 1 })\nconsole.log(extras.get(usuario).visitas) // 1\nCritérios: usa o objeto como chave; o WeakMap não o mantém vivo sozinho."
+    }
+  ],
+  "M08-3-2": [
+    {
+      "kind": "Marcação",
+      "prompt": "Por que separar a memória em gerações?\n(a) Porque a maioria dos objetos vive pouco\n(b) Porque os objetos antigos são menores\n(c) Porque cada função tem a sua geração\n(d) Porque o heap não aceita objetos novos",
+      "answer": "Resposta: (a). Porque a maioria dos objetos vive pouco"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual o nome da coleta da geração jovem no V8?\n(a) Mark-Compact\n(b) Scavenge\n(c) Ignition\n(d) Sparkplug",
+      "answer": "Resposta: (b). Scavenge"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nlet ultimo\nfor (let i = 0; i < 3; i++) ultimo = { id: i }\nconsole.log(ultimo.id)\n(a) 0\n(b) 3\n(c) 2\n(d) undefined",
+      "answer": "Resposta: (c). 2"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "O que acontece com quem sobrevive a coletas?",
+      "answer": "É promovido para a geração antiga."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Qual geração é coletada com mais frequência?",
+      "answer": "A jovem, que é pequena."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que parte do trabalho do coletor é feita em paralelo?",
+      "answer": "Para reduzir as pausas no programa."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva um laço que crie muitos objetos temporários e indique o comando para ver as coletas.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\n// node --trace-gc lixo.js\nlet ultimo\nfor (let i = 0; i < 1_000_000; i++) ultimo = { id: i }\nconsole.log(ultimo.id) // 999999\nCritérios: cria objetos que logo ficam sem referência."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Mostre o heap usado antes e depois de criar uma lista grande, no Node.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst mb = () => Math.round(process.memoryUsage().heapUsed / 1024 / 1024)\n\nconst antes = mb()\nconst lista = Array.from({ length: 100000 }, (_, id) => ({ id }))\nconsole.log(lista.length, antes, mb())\nCritérios: usa process.memoryUsage e mantém a lista referenciada durante a medição."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Some os preços sem criar um array intermediário.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction total(itens) {\n  let soma = 0\n  for (const item of itens) soma += item.preco\n  return soma\n}\n\nconsole.log(total([{ preco: 2 }, { preco: 3 }])) // 5\nCritérios: é uma alternativa; o ganho só se justifica se uma medição mostrar problema."
+    }
+  ],
+  "M08-3-3": [
+    {
+      "kind": "Marcação",
+      "prompt": "O que é um vazamento de memória?\n(a) Apagar um objeto que ainda é usado\n(b) Manter alcançável o que não é mais preciso\n(c) Criar muitos objetos de vida curta\n(d) Chamar o coletor várias vezes",
+      "answer": "Resposta: (b). Manter alcançável o que não é mais preciso"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "Qual destas é uma causa comum de vazamento?\n(a) Variável local numa função que terminou\n(b) Ciclo de objetos sem referência externa\n(c) Timer que nunca é cancelado\n(d) Texto criado e logo descartado",
+      "answer": "Resposta: (c). Timer que nunca é cancelado"
+    },
+    {
+      "kind": "Marcação",
+      "prompt": "O que este código mostra?\nconst cache = new Map()\nfor (const id of [1, 2, 1]) cache.set(id, {})\nconsole.log(cache.size)\n(a) 2\n(b) 3\n(c) 1\n(d) 0",
+      "answer": "Resposta: (a). 2"
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Por que o coletor não resolve um vazamento?",
+      "answer": "Porque o objeto continua alcançável, e o coletor só libera o inalcançável."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Que sinal sugere um vazamento?",
+      "answer": "A memória sobe a cada repetição da mesma ação e não volta."
+    },
+    {
+      "kind": "Texto",
+      "prompt": "Toda subida de memória é vazamento?",
+      "answer": "Não. O coletor pode ainda não ter rodado."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Limite um cache a 100 itens, apagando o mais antigo.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nconst cache = new Map()\n\nfunction guardar(id, valor) {\n  cache.set(id, valor)\n  if (cache.size > 100) cache.delete(cache.keys().next().value)\n}\n\nfor (let i = 0; i < 150; i++) guardar(i, { i })\nconsole.log(cache.size, cache.has(0)) // 100 false\nCritérios: o tamanho não passa de 100 e sai o item inserido há mais tempo."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Crie um timer e uma função para cancelá-lo.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction iniciarRelogio(aoPassar) {\n  const id = setInterval(aoPassar, 1000)\n  return () => clearInterval(id)\n}\n\nconst parar = iniciarRelogio(() => console.log(\"tique\"))\nparar()\nCritérios: guarda o id e usa clearInterval."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Inscreva um ouvinte e devolva a função que o remove.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction ouvir(alvo, fn) {\n  alvo.addEventListener(\"mudou\", fn)\n  return () => alvo.removeEventListener(\"mudou\", fn)\n}\n\nconst remover = ouvir(new EventTarget(), () => {})\nremover()\nCritérios: usa a mesma referência de função para remover."
+    }
   ]
 }
