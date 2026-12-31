@@ -4851,5 +4851,61 @@
       "Por que testar numa cópia limpa?"
     ],
     "reading": "JSDoc — Getting Started (https://jsdoc.app/about-getting-started)."
+  },
+  "M17-1-0": {
+    "definition": "Um array tipado é uma lista em que os itens seguem o tipo declarado, como string[] ou number[]. Uma tupla é um array com posições definidas, cada uma com o seu tipo, como [string, number].",
+    "deep": "Use array quando a lista pode crescer e todos os itens têm o mesmo papel. Use tupla quando a posição tem significado, por exemplo nome na primeira e idade na segunda. Se a lista começa vazia, anote o tipo: const notas: number[] = []. No JavaScript gerado, a tupla é um array comum. Por isso o push ainda é aceito numa tupla. Com readonly, o TypeScript recusa o push e a troca de itens.",
+    "example": "Uma loja guarda os nomes dos produtos do carrinho em um string[], porque a quantidade varia. Já a posição de um ponto no mapa cabe em [number, number]: sempre latitude e longitude, nessa ordem.",
+    "pitfall": "Achar que a tupla trava o tamanho da lista. O push passa sem erro. Se a lista não pode mudar, declare como readonly.",
+    "exercise": "Antes de rodar, escreva o que a última linha imprime. Depois tire o // de uma linha de erro por vez, num arquivo .ts, e leia a mensagem.",
+    "code": "const notas: number[] = [7, 8.5]\nnotas.push(10)\n// notas.push(\"dez\") // erro: string não é number\n\nconst aluno: [string, number] = [\"Ana\", 20]\naluno.push(\"extra\") // o TypeScript aceita!\n\nconst ponto: readonly [number, number] = [3, 4]\n// ponto.push(5) // erro: tupla readonly não tem push\n\nconsole.log(notas.length, aluno.length, ponto[0])",
+    "questions": [
+      "Qual é a diferença entre string[] e [string, number]?",
+      "Por que o push numa tupla comum não dá erro?",
+      "Quando vale a pena usar readonly?"
+    ],
+    "reading": "TypeScript Handbook — Object Types, parte de Tuple Types (https://www.typescriptlang.org/docs/handbook/2/objects.html)."
+  },
+  "M17-1-1": {
+    "definition": "O tipo de um objeto lista as propriedades que ele tem e o tipo de cada uma. Uma propriedade marcada com ? é opcional: pode ficar de fora.",
+    "deep": "Com o modo strict, ler uma propriedade opcional de texto dá string | undefined. Antes de usar como texto, confira com if ou defina um valor padrão com ??. O TypeScript também recusa propriedade a mais quando o objeto é escrito direto na chamada, o que ajuda a achar nome digitado errado.",
+    "example": "Num cadastro, o nome é obrigatório e o apelido é opcional. A saudação usa o apelido quando existe e o nome quando não existe.",
+    "pitfall": "Usar a propriedade opcional como se ela sempre existisse. Chamar toUpperCase em um apelido ausente quebra o programa.",
+    "exercise": "Antes de rodar, escreva o que as duas chamadas imprimem. Depois troque usuario.apelido ?? usuario.nome por usuario.apelido e leia o erro, com o strict ligado.",
+    "code": "function saudacao(usuario: { nome: string; apelido?: string }) {\n  const chamado = usuario.apelido ?? usuario.nome\n  return \"Olá, \" + chamado.toUpperCase()\n}\n\nconsole.log(saudacao({ nome: \"Ana\" }))\nconsole.log(saudacao({ nome: \"Bruno\", apelido: \"Bru\" }))\n// saudacao({ apelido: \"Bia\" }) // erro: falta nome\n// saudacao({ nome: \"Caio\", idade: 30 }) // erro: idade não existe no tipo",
+    "questions": [
+      "O que o ? muda numa propriedade?",
+      "Qual é o tipo de usuario.apelido dentro da função?",
+      "Para que serve o operador ?? nesse exemplo?"
+    ],
+    "reading": "TypeScript Handbook — Object Types, parte de Property Modifiers (https://www.typescriptlang.org/docs/handbook/2/objects.html)."
+  },
+  "M17-1-2": {
+    "definition": "type e interface dão um nome a um formato, para você reaproveitar em vários lugares sem repetir.",
+    "deep": "Os dois descrevem objetos. A interface se estende com extends, e o type se combina com &. Só o type pode dar nome a uma union, como string | number, ou a uma tupla. Duas interfaces com o mesmo nome se juntam em uma só, enquanto repetir um type dá erro. Nenhum dos dois existe no JavaScript gerado. No projeto, escolha um padrão e siga.",
+    "example": "Uma loja cria o formato Produto uma vez e usa no carrinho, na busca e no pedido. Se o formato mudar, o compilador aponta os lugares que ficaram incompatíveis.",
+    "pitfall": "Repetir o nome de uma interface sem querer. O TypeScript junta as duas sem avisar e passa a exigir todas as propriedades.",
+    "exercise": "Antes de rodar, escreva o que a última linha imprime. Depois apague estoque: 10, leia o erro e explique por que essa propriedade é exigida.",
+    "code": "interface Produto {\n  nome: string\n  preco: number\n}\n\ninterface Produto {\n  estoque: number // junta com a declaração de cima\n}\n\ntype Id = string | number\ntype ProdutoComId = Produto & { id: Id }\n// type Id = boolean // erro: nome duplicado\n\nconst caneta: ProdutoComId = { id: 1, nome: \"Caneta\", preco: 2.5, estoque: 10 }\nconsole.log(caneta.nome, caneta.preco * caneta.estoque)",
+    "questions": [
+      "O que type e interface têm em comum?",
+      "O que acontece com duas interfaces de mesmo nome?",
+      "Qual dos dois usar para nomear string | number?"
+    ],
+    "reading": "TypeScript Handbook — Everyday Types, parte sobre type aliases e interfaces (https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)."
+  },
+  "M17-1-3": {
+    "definition": "Tipar uma função é dizer o que ela recebe e o que ela devolve: os tipos dos parâmetros e o tipo do retorno.",
+    "deep": "O retorno costuma ser inferido, mas escrevê-lo ajuda a pegar engano dentro da própria função. Um parâmetro opcional leva ? e vem depois dos obrigatórios. Um parâmetro com valor padrão também pode ser omitido. O retorno void indica que o resultado da função não é para ser usado. Em funções passadas para map ou filter, o TypeScript geralmente descobre o tipo do parâmetro pelo contexto.",
+    "example": "Uma função de formatar preço recebe um número e, se quiser, a moeda. Quando a moeda não é informada, ela usa R$ e sempre devolve um texto.",
+    "pitfall": "Deixar um parâmetro sem tipo. Com o strict, isso dá erro quando o TypeScript não consegue inferir, porque o valor viraria any.",
+    "exercise": "Antes de rodar, escreva as três saídas. Depois apague o : number do parâmetro valor e leia o erro, com o strict ligado.",
+    "code": "function formatar(valor: number, moeda: string = \"R$\"): string {\n  return moeda + \" \" + valor.toFixed(2)\n}\n\nfunction apresentar(nome: string, cargo?: string): void {\n  console.log(cargo ? nome + \" - \" + cargo : nome)\n}\n\nconst precos = [10, 5.5]\nconsole.log(precos.map((p) => formatar(p))) // p já é number\napresentar(\"Ana\")\napresentar(\"Bruno\", \"dev\")\n// formatar(\"10\") // erro: string não é number",
+    "questions": [
+      "Qual é a diferença entre parâmetro opcional e parâmetro com valor padrão?",
+      "O que significa o retorno void?",
+      "Por que p não precisou de tipo dentro do map?"
+    ],
+    "reading": "TypeScript Handbook — More on Functions (https://www.typescriptlang.org/docs/handbook/2/functions.html)."
   }
 }
