@@ -9852,5 +9852,145 @@
       "Observe o exemplo “Projeto integrador sem gabarito pronto” (Projeto modular testado). Qual é a saída completa esperada? Em strings, \\n representa quebra de linha."
     ],
     "atlasMigration": "atlas-m06-javascript-profundo-v1"
+  },
+  "M08-0-0": {
+    "title": "O motor: quem executa o seu código",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "O arquivo .js que você escreve é só texto. O processador não entende esse texto: ele executa instruções de máquina. Quem faz a ponte é o motor JavaScript, um programa (o V8, por exemplo, é escrito principalmente em C++) que lê o texto, entende a estrutura e executa o que foi pedido. Quando você digita node app.js, o Node entrega o conteúdo do arquivo ao V8. Quando abre uma página no Firefox, quem recebe os scripts é o SpiderMonkey."
+      },
+      {
+        "title": "Linguagem, motor e ambiente",
+        "body": "São três camadas diferentes. A linguagem é o conjunto de regras descrito na especificação ECMAScript: o que é uma função, como funciona um array, o que faz o operador +. O motor é uma implementação dessas regras. O ambiente de execução é o programa que hospeda o motor e oferece ferramentas extras. O navegador oferece document, window e localStorage. O Node oferece fs, process e http. Array, Map, Promise e JSON vêm da linguagem, por isso existem nos dois lados. Já setTimeout e console não são definidos pela ECMAScript: cada ambiente os fornece, e por serem tão comuns parecem parte da linguagem."
+      },
+      {
+        "title": "Por que isso importa no dia a dia",
+        "body": "Esse mapa explica erros reais. Em um projeto Next.js, parte do código roda no servidor, onde não há página. Usar window ou localStorage nesse trecho gera ReferenceError, porque o motor é capaz de entender o código, mas o ambiente não fornece o nome. A solução não é mudar a sintaxe, e sim mover o código para o lado do cliente ou conferir o ambiente antes. O mesmo vale para uma biblioteca que usa fs: ela não funciona no navegador."
+      },
+      {
+        "title": "O caminho do texto até o resultado",
+        "body": "De forma simplificada, o motor passa por etapas. A análise léxica divide o texto em tokens. O parsing confere a gramática e monta uma árvore. A partir dela, o motor gera bytecode, que um interpretador executa. Trechos muito usados podem ser compilados para código de máquina. Os próximos capítulos detalham cada etapa. O ponto de agora é que executar não é ler linha por linha e obedecer: existe preparação antes."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "O primeiro é dizer que o Node é uma linguagem: ele é um ambiente que usa o V8. O segundo é achar que um código que funciona no navegador funciona em qualquer lugar. O terceiro é supor que todos os motores têm o mesmo desempenho ou as mesmas novidades ao mesmo tempo. Eles seguem a mesma especificação, mas são projetos diferentes, com versões diferentes."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Antes de rodar o código, faça uma tabela com duas colunas, Node e navegador, e preencha o que typeof vai mostrar para cada nome. Depois rode nos dois lugares e compare. Para cada diferença, escreva de onde vem o nome: da linguagem ou do ambiente."
+      }
+    ],
+    "code": "const nomes = [\"Array\", \"Promise\", \"setTimeout\", \"document\", \"process\"]\n\n// globalThis é o objeto global em qualquer ambiente\nfor (const nome of nomes) {\n  console.log(nome, typeof globalThis[nome])\n}",
+    "questions": [
+      "Explique com um exemplo a diferença entre linguagem, motor e ambiente.",
+      "Por que localStorage pode falhar num código que roda no servidor?",
+      "Qual nome do exemplo muda de resultado entre Node e navegador, e por quê?"
+    ]
+  },
+  "M08-0-1": {
+    "title": "Análise léxica: do texto aos tokens",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Para o motor, o código chega como uma sequência de caracteres. A análise léxica agrupa esses caracteres em unidades com significado, os tokens. É parecido com ler uma frase: antes de entender o sentido, você separa as letras em palavras e pontuação. Nesta etapa o motor ainda não sabe se a frase faz sentido, só quais são as peças."
+      },
+      {
+        "title": "Tipos de peça",
+        "body": "Há palavras reservadas, como const, return e if; identificadores, que são os nomes que você cria; literais, como 10, \"pizza\" e true; e pontuadores, como =, +, ( e {. Em const total = preco * 2 aparecem seis tokens: const, total, =, preco, * e 2. Espaços e comentários separam as peças e depois são descartados. Por isso total=preco*2 e total = preco * 2 significam a mesma coisa."
+      },
+      {
+        "title": "A regra do maior pedaço",
+        "body": "Quando há mais de uma leitura possível, o analisador costuma pegar a maior sequência que forma um token. Em a+++b ele lê ++ antes de +, resultando em a, ++, + e b: soma o valor atual de a com b e só depois o a aumenta. O motor não adivinha a sua intenção. Se você queria a + (++b), escreva com espaços e parênteses."
+      },
+      {
+        "title": "Quebra de linha e ponto e vírgula",
+        "body": "JavaScript insere ponto e vírgula automaticamente em algumas situações. Depois de return, uma quebra de linha encerra a instrução, e a função devolve undefined. O problema contrário também existe: quando uma linha começa com [ ou (, o motor pode juntá-la com a anterior, porque a junção ainda forma um código válido. Quem escreve sem ponto e vírgula precisa conhecer esses casos."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Colocar o valor do return na linha de baixo. Nomear uma variável começando com número, como 2total, que não forma um identificador. Usar palavra reservada como nome, como const class = 1. Os dois últimos são rejeitados antes de o programa rodar."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Separe à mão os tokens de if (preco >= 10) total += preco // soma. Primeiro ignore o comentário. Depois repare que >= e += são um token cada. Por fim, rode o código deste capítulo, anotando antes o que cada console.log mostra. Se errar, descubra qual regra explica a diferença."
+      }
+    ],
+    "code": "let a = 1\nlet b = 2\nconsole.log(a+++b) // 3\nconsole.log(a)     // 2\n\nfunction semValor() {\n  return\n  10\n}\n\nfunction comValor() {\n  return (\n    10\n  )\n}\n\nconsole.log(semValor()) // undefined\nconsole.log(comValor()) // 10",
+    "questions": [
+      "Quais são os tokens de total += preco?",
+      "Por que o parêntese em comValor muda o resultado?",
+      "Dê um exemplo em que a falta de ponto e vírgula pode juntar duas linhas."
+    ]
+  },
+  "M08-0-2": {
+    "title": "Parsing e AST: a estrutura do programa",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Com os tokens em mãos, o parser confere se eles aparecem numa ordem permitida pela gramática e monta a árvore sintática abstrata, a AST. Cada nó representa uma parte do programa: uma declaração, uma chamada, uma operação. A árvore guarda quem está dentro de quem, que é o que o texto corrido esconde."
+      },
+      {
+        "title": "Lendo uma árvore",
+        "body": "Em 1 + 2 * 3, a raiz é a soma. Seu lado esquerdo é o número 1 e o direito é outra operação, a multiplicação de 2 por 3. Para calcular a raiz, é preciso antes resolver os filhos, por isso a multiplicação acontece primeiro. Em (1 + 2) * 3 a raiz passa a ser a multiplicação. Os parênteses não precisam virar um nó: o efeito deles está no formato da árvore. Por isso ela se chama abstrata."
+      },
+      {
+        "title": "Quem mais usa árvores assim",
+        "body": "O ESLint percorre a AST para achar problemas, como uma variável que nunca é usada. O Prettier a usa para reescrever o código com outra formatação sem mudar o sentido. O Babel transforma sintaxe nova em sintaxe antiga. Compiladores como o do TypeScript também trabalham com árvores. Entender a AST ajuda a entender o que essas ferramentas conseguem ou não enxergar."
+      },
+      {
+        "title": "Análise preguiçosa",
+        "body": "Analisar por completo um arquivo grande custa tempo, e muitas funções nem serão chamadas no começo. O V8 pode fazer uma pré-análise de uma função, conferindo a sintaxe e coletando o necessário, e deixar a árvore completa para quando ela for usada. É uma decisão interna de desempenho: o comportamento do programa não muda."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Confundir tokens com árvore: tokens são uma lista, a árvore tem hierarquia. Confundir a AST com o DOM: a AST representa o código, o DOM representa a página. Achar que escrever tudo em uma linha deixa o programa mais rápido: espaços não viram nós."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Desenhe no papel a árvore de 2 * (3 + 4) - 1. Comece pela última operação a ser feita, que será a raiz. Depois represente a árvore como um objeto, no formato do código deste capítulo, e confira se o resultado é 13. Você também pode colar uma expressão no site astexplorer.net e comparar os nomes dos nós."
+      }
+    ],
+    "code": "// 2 * (3 + 4) - 1\nconst arvore = {\n  op: \"-\",\n  esquerda: { op: \"*\", esquerda: 2, direita: { op: \"+\", esquerda: 3, direita: 4 } },\n  direita: 1,\n}\n\nconst operacoes = {\n  \"+\": (a, b) => a + b,\n  \"-\": (a, b) => a - b,\n  \"*\": (a, b) => a * b,\n}\n\nfunction avaliar(no) {\n  if (typeof no === \"number\") return no // folha da árvore\n  return operacoes[no.op](avaliar(no.esquerda), avaliar(no.direita))\n}\n\nconsole.log(avaliar(arvore)) // 13",
+    "questions": [
+      "Por que a subtração é a raiz da árvore do exemplo?",
+      "Onde ficam os parênteses numa AST?",
+      "Cite uma ferramenta que você usa e o que ela faz com a árvore."
+    ]
+  },
+  "M08-0-3": {
+    "title": "Erros: antes de rodar e durante a execução",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Os erros aparecem em momentos diferentes. Se o texto não respeita a gramática, o motor nem consegue montar a árvore e lança SyntaxError antes de executar qualquer linha daquele script. Se o texto é válido, a execução começa, e os problemas só aparecem quando a linha problemática roda."
+      },
+      {
+        "title": "Os tipos que você mais vai ver",
+        "body": "SyntaxError: chave não fechada, palavra reservada como nome, a mesma variável declarada duas vezes com let no mesmo escopo. ReferenceError: usar um nome que não existe, ou uma variável de let ou const antes da linha em que é declarada. TypeError: o valor existe, mas não permite a operação, como ler uma propriedade de undefined ou chamar algo que não é função. RangeError: um valor fora do intervalo aceito, como numa recursão sem fim."
+      },
+      {
+        "title": "O que o try/catch alcança",
+        "body": "O try/catch trata erros lançados enquanto o código roda. Ele não protege um erro de sintaxe do próprio arquivo, porque o arquivo nem chega a rodar. Há casos em que um texto é analisado durante a execução, como em JSON.parse: o SyntaxError acontece em tempo de execução e pode ser capturado. O catch também não alcança sozinho um erro lançado depois, dentro de um setTimeout, porque aquele try já terminou."
+      },
+      {
+        "title": "Como ler a mensagem",
+        "body": "Leia primeiro o nome do erro, que diz a categoria. Depois a mensagem, que diz o que houve. Por último a pilha de chamadas, procurando a primeira linha que é de um arquivo seu. Em um TypeError sobre undefined, a pergunta útil não é qual linha quebrou, mas de onde deveria ter vindo o valor."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Envolver tudo num try/catch vazio, o que esconde o defeito. Capturar qualquer erro e tratar como se fosse o esperado: confira o tipo com instanceof e relance o resto. Ignorar o número da linha e mudar código por tentativa."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Para cada linha do código deste capítulo, preveja o nome do erro antes de rodar. Depois apague o try de um dos casos e observe o que acontece com as linhas seguintes. Por fim, escreva no fim do arquivo const = 1 e rode de novo: repare que nem a primeira linha é executada."
+      }
+    ],
+    "code": "const casos = [\n  () => naoExiste,          // ReferenceError\n  () => null.nome,          // TypeError\n  () => JSON.parse(\"{\"),    // SyntaxError durante a execução\n  () => new Array(-1),      // RangeError\n]\n\nfor (const caso of casos) {\n  try {\n    caso()\n  } catch (erro) {\n    console.log(erro.name)\n  }\n}",
+    "questions": [
+      "Por que o erro de JSON.parse pode ser capturado?",
+      "Qual a diferença entre ReferenceError e TypeError?",
+      "O que acontece com a primeira linha de um script que tem erro de sintaxe no fim?"
+    ]
   }
 }
