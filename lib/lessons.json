@@ -4795,5 +4795,61 @@
       "O formato válido garante que a data existe?"
     ],
     "reading": "MDN — RegExp.lastIndex (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex)."
+  },
+  "M07-4-0": {
+    "definition": "Planejar é decidir o que a biblioteca faz, o que não faz e como será usada, antes de implementar.",
+    "deep": "O projeto é uma biblioteca de validação de formulários. Comece pelo exemplo de uso que você gostaria de escrever e derive dele as funções. Regras da primeira versão: cada validador é uma função pura que recebe um valor e devolve null quando está tudo certo, ou uma mensagem; um esquema liga cada campo a uma lista de validadores; o resultado informa todos os campos com erro. Fica de fora, por enquanto, validação assíncrona e objetos aninhados. Anote os casos-limite antes de programar: campo ausente, texto só com espaços e campo sem regra.",
+    "example": "validar(esquema, { nome: \"\" }) deve devolver que o campo nome é obrigatório.",
+    "pitfall": "Querer cobrir todos os casos na primeira versão e nunca terminar.",
+    "exercise": "Escreva num arquivo PLANO.md o exemplo de uso, três validadores e cinco casos-limite.",
+    "code": "// Uso desejado\n// const esquema = { nome: [obrigatorio], senha: [obrigatorio, minimo(8)] }\n// validar(esquema, dados)\n// => { valido: false, erros: { senha: \"Mínimo de 8 caracteres\" } }\nconsole.log(\"Plano definido\")",
+    "questions": [
+      "Por que começar pelo exemplo de uso?",
+      "O que ficou fora da primeira versão?",
+      "Cite dois casos-limite."
+    ],
+    "reading": "MDN — Validação de formulários (https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Extensions/Forms/Form_validation)."
+  },
+  "M07-4-1": {
+    "definition": "Implementar é transformar o plano em código, em passos pequenos que possam ser conferidos um a um.",
+    "deep": "Faça primeiro um validador, depois a função validar com um campo e só então vários campos. O código reúne ideias da disciplina: validadores puros, uma factory para minimo e o resultado montado sem alterar os dados recebidos. Em cada campo, vale o primeiro erro encontrado. Antes de separar em arquivos, confirme que o comportamento está certo.",
+    "example": "minimo(8) é uma função que cria um validador já configurado para oito caracteres.",
+    "pitfall": "Escrever tudo de uma vez e não saber qual parte causou o erro.",
+    "exercise": "Crie os validadores maximo(n) e formatoEmail usando a mesma assinatura.",
+    "code": "const obrigatorio = (v) => String(v ?? \"\").trim() ? null : \"Campo obrigatório\"\nconst minimo = (n) => (v) => String(v ?? \"\").length >= n ? null : `Mínimo de ${n} caracteres`\n\nfunction validar(esquema, dados) {\n  const erros = {}\n  for (const [campo, regras] of Object.entries(esquema)) {\n    for (const regra of regras) {\n      const mensagem = regra(dados[campo])\n      if (mensagem) { erros[campo] = mensagem; break }\n    }\n  }\n  return { valido: Object.keys(erros).length === 0, erros }\n}\n\nconsole.log(validar({ senha: [obrigatorio, minimo(8)] }, { senha: \"123\" }))",
+    "questions": [
+      "Que padrão minimo(n) usa?",
+      "Por que validar não altera os dados?",
+      "O que acontece com um campo que não está no esquema?"
+    ],
+    "reading": "MDN — Object.entries (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Object/entries)."
+  },
+  "M07-4-2": {
+    "definition": "Testar é executar o código com entradas conhecidas e comparar o resultado com o esperado, de forma automática e repetível.",
+    "deep": "O Node traz o módulo node:test e o node:assert, sem instalar nada. Cada teste verifica um comportamento e tem um nome que explica qual é. Cubra o caso comum, os limites e o erro. Para minimo(3), teste dois e três caracteres. Use strictEqual para valores simples e deepStrictEqual para objetos. Salve como validar.test.mjs e rode node --test. Ao achar um bug, escreva primeiro um teste que falha e depois corrija.",
+    "example": "Um texto só com espaços deve ser recusado por obrigatorio. Sem esse teste, uma mudança futura poderia aceitá-lo sem ninguém notar.",
+    "pitfall": "Testar apenas o caminho feliz.",
+    "exercise": "Escreva testes para minimo(3) com undefined, \"ab\" e \"abc\".",
+    "code": "import test from \"node:test\"\nimport assert from \"node:assert/strict\"\n\nconst obrigatorio = (v) => String(v ?? \"\").trim() ? null : \"Campo obrigatório\"\n\ntest(\"recusa texto só com espaços\", () => {\n  assert.strictEqual(obrigatorio(\"   \"), \"Campo obrigatório\")\n})\n\ntest(\"aceita o número zero\", () => {\n  assert.strictEqual(obrigatorio(0), null)\n})",
+    "questions": [
+      "Por que testar valores no limite?",
+      "Quando usar deepStrictEqual?",
+      "O que fazer antes de corrigir um bug?"
+    ],
+    "reading": "Node.js — Test runner (https://nodejs.org/api/test.html)."
+  },
+  "M07-4-3": {
+    "definition": "Documentar é explicar como usar o projeto. Revisar é procurar problemas antes que outra pessoa os encontre.",
+    "deep": "Um README curto diz o que a biblioteca faz, como instalar, um exemplo que funciona, a lista de validadores e as limitações. Comentários JSDoc descrevem parâmetros e retorno, e o editor mostra essa ajuda ao usar a função. Na revisão, confira nomes, casos-limite, mensagens e se os testes passam numa cópia limpa do projeto. Escreva o que ficou para depois, em vez de esconder.",
+    "example": "Seguir o próprio README numa pasta vazia costuma revelar um passo que faltava.",
+    "pitfall": "Deixar no README um exemplo antigo que já não funciona.",
+    "exercise": "Escreva o README da biblioteca e peça para alguém usar só com ele.",
+    "code": "/**\n * Cria um validador de tamanho mínimo.\n * @param {number} n quantidade mínima de caracteres\n * @returns {(valor: unknown) => string | null}\n */\nconst minimo = (n) => (v) => String(v ?? \"\").length >= n ? null : `Mínimo de ${n} caracteres`\n\nconsole.log(minimo(3)(\"oi\")) // Mínimo de 3 caracteres",
+    "questions": [
+      "O que um README precisa ter?",
+      "Para que serve o JSDoc?",
+      "Por que testar numa cópia limpa?"
+    ],
+    "reading": "JSDoc — Getting Started (https://jsdoc.app/about-getting-started)."
   }
 }
