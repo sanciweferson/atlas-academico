@@ -4683,5 +4683,61 @@
       "O que soma(2, 3) devolve no exemplo?"
     ],
     "reading": "MDN — Function.prototype.bind (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Function/bind); Closures (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Closures)."
+  },
+  "M07-2-0": {
+    "definition": "Factory é uma função que cria e devolve objetos, concentrando num só lugar as decisões sobre como montá-los.",
+    "deep": "Um padrão de projeto é uma solução conhecida para um problema que se repete, não um código pronto para copiar. A factory ajuda quando a criação tem regras: validar dados, preencher valores padrão ou escolher o tipo de objeto. Quem usa não precisa conhecer esses detalhes. Em JavaScript, uma função comum resolve, sem precisar de classe nem de new. Como cada chamada pode criar métodos novos, uma classe pode ser melhor quando há muitíssimas instâncias.",
+    "example": "Um sistema cria notificações por e-mail ou por tela. Em vez de repetir if em vários lugares, uma função recebe o tipo e devolve o objeto certo.",
+    "pitfall": "Criar uma factory para um objeto simples que não tem regra nenhuma.",
+    "exercise": "Crie criarProduto(nome, preco) que recuse preço negativo e preencha disponivel com true.",
+    "code": "function criarUsuario(nome, papel = \"aluno\") {\n  if (!nome.trim()) throw new Error(\"Nome obrigatório\")\n  return {\n    nome: nome.trim(),\n    papel,\n    apresentar() { return `${this.nome} (${this.papel})` }\n  }\n}\n\nconsole.log(criarUsuario(\" San \").apresentar()) // San (aluno)",
+    "questions": [
+      "Que problema a factory resolve?",
+      "Quando uma classe pode ser melhor?",
+      "Um padrão de projeto é um código pronto?"
+    ],
+    "reading": "MDN — Funções (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Functions)."
+  },
+  "M07-2-1": {
+    "definition": "Observer é o padrão em que um objeto avisa vários interessados quando algo acontece, sem precisar saber o que cada um fará.",
+    "deep": "Os interessados se inscrevem passando uma função e recebem o aviso quando o evento é emitido. Isso separa quem produz o evento de quem reage a ele. Devolver uma função para cancelar a inscrição evita avisos para partes que já não existem e referências que impedem a coleta de lixo. No navegador, addEventListener segue essa ideia. O custo é que o fluxo fica menos visível: nem sempre é fácil descobrir quem reagiu.",
+    "example": "Quando um item entra no carrinho, o contador do topo e o resumo do pedido se atualizam, e o carrinho não conhece nenhum dos dois.",
+    "pitfall": "Inscrever a cada abertura de tela e nunca cancelar: o mesmo aviso passa a ser tratado várias vezes.",
+    "exercise": "Acrescente um método once, que executa a função só na primeira emissão.",
+    "code": "function criarEmissor() {\n  const ouvintes = new Set()\n  return {\n    inscrever(fn) {\n      ouvintes.add(fn)\n      return () => ouvintes.delete(fn)\n    },\n    emitir(dado) { ouvintes.forEach((fn) => fn(dado)) }\n  }\n}\n\nconst carrinho = criarEmissor()\nconst cancelar = carrinho.inscrever((item) => console.log(\"Entrou:\", item))\ncarrinho.emitir(\"pizza\") // Entrou: pizza\ncancelar()\ncarrinho.emitir(\"suco\")  // nada acontece",
+    "questions": [
+      "O que o emissor precisa saber sobre os ouvintes?",
+      "Por que cancelar a inscrição importa?",
+      "Cite um uso do padrão no navegador."
+    ],
+    "reading": "MDN — EventTarget.addEventListener (https://developer.mozilla.org/pt-BR/docs/Web/API/EventTarget/addEventListener)."
+  },
+  "M07-2-2": {
+    "definition": "Strategy separa as variações de um comportamento em funções intercambiáveis e escolhe qual usar na hora da execução.",
+    "deep": "Quando um if ou switch cresce a cada regra nova, as regras podem virar entradas de um objeto. Quem usa apenas busca a estratégia e chama. Incluir uma regra nova não exige mexer no restante, e cada uma pode ser testada sozinha. Trate a chave desconhecida com um erro claro. Para duas opções simples e estáveis, um if continua sendo mais legível.",
+    "example": "O frete muda conforme a forma de entrega: retirada, moto ou correio. Cada cálculo é uma função separada.",
+    "pitfall": "Acessar fretes[tipo]() sem conferir se o tipo existe e receber um TypeError difícil de entender.",
+    "exercise": "Acrescente a estratégia agendada sem alterar a função calcular.",
+    "code": "const fretes = {\n  retirada: () => 0,\n  moto: (km) => 5 + km * 2\n}\n\nfunction calcular(tipo, km) {\n  if (!Object.hasOwn(fretes, tipo)) throw new Error(`Frete desconhecido: ${tipo}`)\n  return fretes[tipo](km)\n}\n\nconsole.log(calcular(\"moto\", 3))     // 11\nconsole.log(calcular(\"retirada\", 3)) // 0",
+    "questions": [
+      "Que sinal no código sugere usar Strategy?",
+      "Por que conferir a chave com Object.hasOwn?",
+      "Quando um if é preferível?"
+    ],
+    "reading": "MDN — Object.hasOwn (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn)."
+  },
+  "M07-2-3": {
+    "definition": "Um padrão só vale a pena quando o problema que ele resolve existe de verdade no seu código. Fora disso, ele é complexidade a mais.",
+    "deep": "Cada camada nova é mais um lugar para ler, testar e manter. Antes de aplicar um padrão, pergunte: que dor concreta ele elimina? Essa mudança já aconteceu ou é só imaginada? O princípio KISS recomenda a solução mais simples que funcione, e YAGNI lembra de não construir o que ainda não é necessário. Um bom caminho é escrever o simples e refatorar quando a repetição ficar clara, com testes garantindo o comportamento.",
+    "example": "Uma calculadora de duas operações não precisa de factory, strategy e observer. Duas funções resolvem.",
+    "pitfall": "Usar padrão para o código parecer profissional.",
+    "exercise": "Procure no seu projeto uma abstração usada em um único lugar e avalie se o código ficaria mais claro sem ela.",
+    "code": "// Suficiente para duas operações\nconst somar = (a, b) => a + b\nconst subtrair = (a, b) => a - b\n\nconsole.log(somar(5, 2), subtrair(5, 2)) // 7 3",
+    "questions": [
+      "Que perguntas fazer antes de usar um padrão?",
+      "O que dizem KISS e YAGNI?",
+      "Por que testes ajudam a refatorar depois?"
+    ],
+    "reading": "Refactoring Guru — Padrões de projeto (https://refactoring.guru/pt-br/design-patterns)."
   }
 }
