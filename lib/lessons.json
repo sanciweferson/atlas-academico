@@ -5075,5 +5075,61 @@
       "Quais casos de borda essa função esquece?"
     ],
     "reading": "TypeScript Handbook (https://www.typescriptlang.org/docs/handbook/intro.html)."
+  },
+  "M08-0-0": {
+    "definition": "Motor (engine) JavaScript é o programa que lê o seu código e o executa.",
+    "deep": "A linguagem é descrita pela especificação ECMAScript, e cada motor a implementa. V8 é usado no Chrome, no Edge e no Node.js; SpiderMonkey, no Firefox; JavaScriptCore, no Safari. O motor não é o ambiente inteiro: document vem do navegador e o módulo fs vem do Node. Quem hospeda o motor acrescenta essas ferramentas. Por isso o mesmo Array funciona em todo lugar, mas document não existe no Node.",
+    "example": "Um código que soma preços roda no navegador e no servidor. Um código que usa document só funciona onde há uma página.",
+    "pitfall": "Achar que tudo que você usa em JavaScript vem da linguagem.",
+    "exercise": "Rode o código no Node e no console do navegador. Antes, anote o que você acha que muda.",
+    "code": "console.log(typeof Array)      // function: faz parte da linguagem\nconsole.log(typeof setTimeout) // function: fornecido pelo ambiente\nconsole.log(typeof document)   // undefined no Node, object no navegador",
+    "questions": [
+      "Qual a diferença entre motor e ambiente de execução?",
+      "Cite dois motores e onde são usados.",
+      "Por que document não existe no Node?"
+    ],
+    "reading": "MDN — JavaScript engine (https://developer.mozilla.org/en-US/docs/Glossary/Engine/JavaScript)."
+  },
+  "M08-0-1": {
+    "definition": "Análise léxica é a etapa que divide o texto do código em pequenas peças chamadas tokens.",
+    "deep": "Palavras reservadas, nomes, números, textos e operadores são tokens. Espaços e comentários servem para separar e depois são descartados. O analisador costuma pegar o maior token possível: a+++b é lido como a, ++, +, b. A quebra de linha às vezes importa, por causa da inserção automática de ponto e vírgula: um return sozinho na linha termina ali.",
+    "example": "Em const total = 10 os tokens são const, total, = e 10.",
+    "pitfall": "Colocar o valor do return na linha de baixo e receber undefined.",
+    "exercise": "Separe à mão os tokens de let nome = \"San\" // usuário.",
+    "code": "let a = 1\nlet b = 2\nconsole.log(a+++b) // 3, lido como (a++) + b\nconsole.log(a)     // 2\n\nfunction valor() {\n  return\n  10\n}\nconsole.log(valor()) // undefined",
+    "questions": [
+      "O que é um token?",
+      "Como a+++b é dividido?",
+      "Por que valor() devolve undefined?"
+    ],
+    "reading": "MDN — Lexical grammar (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar)."
+  },
+  "M08-0-2": {
+    "definition": "Parsing é a etapa que confere a gramática dos tokens e monta a árvore sintática abstrata, a AST.",
+    "deep": "A AST representa a estrutura do programa, sem detalhes como espaços. Em 1 + 2 * 3, a multiplicação fica num galho mais fundo que a soma, por isso é calculada antes. Ferramentas como ESLint e Babel também trabalham com AST. Para começar mais rápido, motores como o V8 fazem uma pré-análise de parte das funções e deixam a análise completa para quando forem necessárias.",
+    "example": "O ESLint percorre a árvore para encontrar uma variável declarada e nunca usada.",
+    "pitfall": "Achar que o motor executa o texto linha por linha, sem antes entender a estrutura.",
+    "exercise": "Desenhe a árvore de (1 + 2) * 3 e mude o objeto do código para representá-la.",
+    "code": "// uma AST simplificada de 1 + 2 * 3\nconst arvore = {\n  op: \"+\",\n  esquerda: 1,\n  direita: { op: \"*\", esquerda: 2, direita: 3 },\n}\n\nfunction avaliar(no) {\n  if (typeof no === \"number\") return no\n  const a = avaliar(no.esquerda)\n  const b = avaliar(no.direita)\n  return no.op === \"+\" ? a + b : a * b\n}\n\nconsole.log(avaliar(arvore)) // 7",
+    "questions": [
+      "O que a AST representa?",
+      "Por que a multiplicação fica mais funda na árvore?",
+      "Cite uma ferramenta que usa AST."
+    ],
+    "reading": "V8 — Blazingly fast parsing, part 2: lazy parsing (https://v8.dev/blog/preparser)."
+  },
+  "M08-0-3": {
+    "definition": "Erro de sintaxe é um texto que não segue a gramática. Erro de execução acontece quando um código válido falha ao rodar.",
+    "deep": "Um erro de sintaxe num script é encontrado antes da execução, então nenhuma linha daquele script roda, e um try/catch escrito nele não ajuda. Erros de execução, como ReferenceError e TypeError, acontecem quando a linha é executada e podem ser capturados. O que vem antes deles já rodou. JSON.parse e new Function analisam texto durante a execução, por isso o SyntaxError deles pode ser capturado.",
+    "example": "Uma chave que falta derruba o arquivo inteiro. Chamar um método de undefined só falha quando aquele trecho roda.",
+    "pitfall": "Tentar capturar com try/catch um erro de sintaxe do próprio arquivo.",
+    "exercise": "Coloque um console.log na primeira linha e um erro de sintaxe na última. Preveja a saída antes de rodar.",
+    "code": "try {\n  new Function(\"const = 1\") // o texto é analisado agora\n} catch (erro) {\n  console.log(erro.name) // SyntaxError\n}\n\nconsole.log(\"antes\") // antes\ntry {\n  naoExiste()\n} catch (erro) {\n  console.log(erro.name) // ReferenceError\n}",
+    "questions": [
+      "Por que um erro de sintaxe impede o script todo de rodar?",
+      "Qual a diferença entre ReferenceError e SyntaxError?",
+      "Por que o erro de JSON.parse pode ser capturado?"
+    ],
+    "reading": "MDN — SyntaxError (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError)."
   }
 }
