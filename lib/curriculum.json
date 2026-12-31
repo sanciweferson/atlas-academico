@@ -1458,104 +1458,104 @@
   },
   {
     "code": "M07",
-    "title": "JavaScript Avançado e",
+    "title": "JavaScript Avançado",
     "requirements": "M06                        Evidência: Ler trechos ECMA-262 e testar casos de iteradores, proxies e",
     "modules": [
       {
-        "title": "Fundamentos de JavaScript Avançado e",
+        "title": "Metaprogramação",
         "topics": [
-          "Definições e terminologia",
-          "Contexto histórico e aplicações",
-          "Conceitos fundamentais e exemplos",
-          "Limites e erros conceituais"
+          "Symbol",
+          "Descritores de propriedades",
+          "Proxy",
+          "Reflect"
         ]
       },
       {
-        "title": "Teoria e modelos",
+        "title": "Programação funcional",
         "topics": [
-          "Modelos formais e pressupostos",
-          "Raciocínio e justificativas",
-          "Análise de casos e contraexemplos",
-          "Relação com pré-requisitos"
+          "Funções puras",
+          "Imutabilidade",
+          "Composição de funções",
+          "Currying e aplicação parcial"
         ]
       },
       {
-        "title": "Métodos e ferramentas",
+        "title": "Padrões de projeto",
         "topics": [
-          "Técnicas e procedimentos",
-          "Leitura de documentação e fontes primárias",
-          "Exercícios graduais",
-          "Diagnóstico de erros"
+          "Factory",
+          "Observer",
+          "Strategy",
+          "Quando não usar um padrão"
         ]
       },
       {
-        "title": "Aplicações e projeto",
+        "title": "Erros, validação e expressões regulares",
         "topics": [
-          "Problema integrador",
-          "Implementação ou demonstração conforme a disciplina",
-          "Testes e documentação",
-          "Comparação de alternativas"
+          "Erros personalizados",
+          "Validação de dados",
+          "Expressões regulares",
+          "Grupos e armadilhas em regex"
         ]
       },
       {
-        "title": "Avaliação de domínio",
+        "title": "Projeto integrador",
         "topics": [
-          "Prova teórica inédita",
-          "Explicação oral ou escrita",
-          "Transferência para novo problema",
-          "Revisão após 7 e 30 dias"
+          "Planejar a biblioteca",
+          "Implementar",
+          "Testar",
+          "Documentar e revisar"
         ]
       }
     ]
   },
   {
     "code": "M08",
-    "title": "JavaScript Engines e",
+    "title": "JavaScript Engines",
     "requirements": "M07                        Evidência: Comparar perfis de CPU/memória, localizar vazamento e",
     "modules": [
       {
-        "title": "Fundamentos de JavaScript Engines e",
+        "title": "Como o motor lê o código",
         "topics": [
-          "Definições e terminologia",
-          "Contexto histórico e aplicações",
-          "Conceitos fundamentais e exemplos",
-          "Limites e erros conceituais"
+          "O que é um motor",
+          "Análise léxica",
+          "Parsing e AST",
+          "Erros de sintaxe e de execução"
         ]
       },
       {
-        "title": "Teoria e modelos",
+        "title": "Interpretador e compilação JIT",
         "topics": [
-          "Modelos formais e pressupostos",
-          "Raciocínio e justificativas",
-          "Análise de casos e contraexemplos",
-          "Relação com pré-requisitos"
+          "Bytecode",
+          "Interpretação",
+          "Compilação JIT",
+          "Desotimização"
         ]
       },
       {
-        "title": "Métodos e ferramentas",
+        "title": "Otimização",
         "topics": [
-          "Técnicas e procedimentos",
-          "Leitura de documentação e fontes primárias",
-          "Exercícios graduais",
-          "Diagnóstico de erros"
+          "Hidden classes",
+          "Inline caches",
+          "Formas de arrays",
+          "Código previsível"
         ]
       },
       {
-        "title": "Aplicações e projeto",
+        "title": "Memória no motor",
         "topics": [
-          "Problema integrador",
-          "Implementação ou demonstração conforme a disciplina",
-          "Testes e documentação",
-          "Comparação de alternativas"
+          "Stack e heap",
+          "Alcançabilidade",
+          "Coleta de lixo geracional",
+          "Vazamentos"
         ]
       },
       {
-        "title": "Avaliação de domínio",
+        "title": "Performance na prática",
         "topics": [
-          "Prova teórica inédita",
-          "Explicação oral ou escrita",
-          "Transferência para novo problema",
-          "Revisão após 7 e 30 dias"
+          "Medir antes de otimizar",
+          "Profiler do navegador",
+          "Benchmarks confiáveis",
+          "Estudo de caso"
         ]
       }
     ]

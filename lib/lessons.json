@@ -4571,5 +4571,61 @@
       "Quando uma função tem retorno never?"
     ],
     "reading": "TypeScript Handbook — More on Functions (https://www.typescriptlang.org/docs/handbook/2/functions.html); Narrowing (https://www.typescriptlang.org/docs/handbook/2/narrowing.html)."
+  },
+  "M07-0-0": {
+    "definition": "Symbol é um tipo primitivo cujo valor é único. Ele serve principalmente como chave de propriedade que não colide com outras.",
+    "deep": "Cada chamada de Symbol() cria um valor diferente, mesmo com a mesma descrição, que serve só para identificar o símbolo na depuração. Propriedades com chave Symbol não aparecem em for...in, Object.keys nem JSON.stringify, mas não são privadas: Object.getOwnPropertySymbols as encontra. Há também símbolos conhecidos, usados pela própria linguagem: Symbol.iterator, por exemplo, define como um objeto é percorrido por for...of. Já Symbol.for(chave) consulta um registro global e devolve sempre o mesmo símbolo para a mesma chave.",
+    "example": "Uma biblioteca quer guardar um identificador interno num objeto do usuário sem sobrescrever uma propriedade chamada id que já exista.",
+    "pitfall": "Usar Symbol para esconder dados sigilosos. Para privacidade de verdade em classes, use campos privados com #.",
+    "exercise": "Crie um objeto intervalo com as propriedades de e ate e faça o for...of percorrer os números entre elas usando Symbol.iterator.",
+    "code": "const id = Symbol(\"id\")\nconst usuario = { nome: \"San\", [id]: 7 }\n\nconsole.log(Symbol(\"id\") === Symbol(\"id\")) // false\nconsole.log(Object.keys(usuario))           // [ 'nome' ]\nconsole.log(usuario[id])                    // 7",
+    "questions": [
+      "Por que dois símbolos com a mesma descrição são diferentes?",
+      "Uma propriedade Symbol é privada? Justifique.",
+      "Para que serve Symbol.iterator?"
+    ],
+    "reading": "MDN — Symbol (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Symbol)."
+  },
+  "M07-0-1": {
+    "definition": "Todo campo de um objeto tem um descritor que diz como ele se comporta: se pode ser alterado, listado ou reconfigurado, ou quais funções são chamadas na leitura e na escrita.",
+    "deep": "Um descritor de dados tem value e writable. Um descritor de acesso tem get e set. Os dois têm enumerable e configurable. Numa propriedade criada por atribuição comum, as três opções booleanas são true. Com Object.defineProperty, o que você omitir vale false. Escrever numa propriedade não gravável lança TypeError em modo estrito e é ignorado em silêncio fora dele. Object.freeze impede alterações no próprio objeto, mas não nos objetos aninhados.",
+    "example": "Uma configuração precisa expor a versão para leitura, sem permitir que outra parte do programa a troque por engano.",
+    "pitfall": "Esquecer que defineProperty usa false como padrão e depois não entender por que a propriedade sumiu do Object.keys.",
+    "exercise": "Crie um objeto pessoa com nome e sobrenome e uma propriedade nomeCompleto feita com get e set.",
+    "code": "const config = {}\nObject.defineProperty(config, \"versao\", { value: \"3.1\" })\n\nconsole.log(config.versao)       // 3.1\nconsole.log(Object.keys(config)) // []\nconsole.log(Object.getOwnPropertyDescriptor(config, \"versao\").writable) // false",
+    "questions": [
+      "Qual a diferença entre descritor de dados e de acesso?",
+      "O que acontece com as opções omitidas em defineProperty?",
+      "Object.freeze congela objetos aninhados?"
+    ],
+    "reading": "MDN — Object.defineProperty (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty)."
+  },
+  "M07-0-2": {
+    "definition": "Proxy é um objeto que envolve outro, chamado alvo, e intercepta operações como ler, escrever ou apagar propriedades.",
+    "deep": "Você passa o alvo e um objeto com armadilhas (traps), como get, set, has e deleteProperty. O que não tiver armadilha segue para o alvo. A armadilha set deve devolver true quando a escrita der certo: devolver false causa TypeError em modo estrito. O Proxy só observa o que passa por ele: quem tiver a referência do alvo altera sem ser interceptado, e objetos aninhados não são envolvidos sozinhos. Há custo de desempenho, então use quando a interceptação trouxer ganho real.",
+    "example": "Um formulário quer recusar uma idade negativa no momento da atribuição, sem espalhar a mesma verificação pelo código.",
+    "pitfall": "Esquecer o return true na armadilha set.",
+    "exercise": "Crie um Proxy que registre no console o nome de cada propriedade lida de um objeto.",
+    "code": "const pessoa = new Proxy({}, {\n  set(alvo, chave, valor) {\n    if (chave === \"idade\" && valor < 0) {\n      throw new RangeError(\"Idade inválida\")\n    }\n    alvo[chave] = valor\n    return true\n  }\n})\n\npessoa.idade = 30\nconsole.log(pessoa.idade) // 30\ntry { pessoa.idade = -1 } catch (e) { console.log(e.message) }",
+    "questions": [
+      "O que é uma armadilha num Proxy?",
+      "O que acontece quando o alvo é alterado diretamente?",
+      "Por que set precisa devolver true?"
+    ],
+    "reading": "MDN — Proxy (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Proxy)."
+  },
+  "M07-0-3": {
+    "definition": "Reflect é um objeto com métodos que executam as operações internas sobre objetos, como ler, escrever e apagar propriedades. Há um método para cada armadilha do Proxy.",
+    "deep": "Dentro de uma armadilha, Reflect faz o comportamento padrão sem você reescrevê-lo. Reflect.set e Reflect.defineProperty devolvem true ou false em vez de depender de exceção para indicar falha. Repassar o receiver em Reflect.get e Reflect.set mantém o this correto quando há getters, setters ou herança. Reflect.ownKeys lista todas as chaves próprias, inclusive as não enumeráveis e os símbolos.",
+    "example": "Um Proxy de auditoria anota cada escrita e depois deixa o Reflect.set concluir a operação normalmente.",
+    "pitfall": "Escrever alvo[chave] dentro de get quando há getters herdados: o this pode apontar para o objeto errado.",
+    "exercise": "Reescreva o Proxy da aula anterior usando Reflect.set no lugar de alvo[chave] = valor.",
+    "code": "const produto = new Proxy({ preco: 10 }, {\n  set(alvo, chave, valor, receiver) {\n    console.log(`mudou ${String(chave)} para ${valor}`)\n    return Reflect.set(alvo, chave, valor, receiver)\n  }\n})\n\nproduto.preco = 12\nconsole.log(Reflect.ownKeys(produto)) // [ 'preco' ]",
+    "questions": [
+      "Qual a relação entre Reflect e Proxy?",
+      "O que Reflect.set devolve?",
+      "Quando o receiver faz diferença?"
+    ],
+    "reading": "MDN — Reflect (https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Reflect)."
   }
 }
