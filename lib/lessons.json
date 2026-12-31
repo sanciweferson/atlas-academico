@@ -4515,5 +4515,61 @@
     ],
     "reading": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript",
     "atlasMigration": "atlas-m06-javascript-profundo-v1"
+  },
+  "M17-0-0": {
+    "definition": "TypeScript é uma linguagem que acrescenta tipos ao JavaScript. Um tipo descreve que valores algo pode ter e o que dá para fazer com eles. O compilador confere o código antes da execução e depois gera JavaScript comum.",
+    "deep": "No JavaScript, muitos enganos só aparecem quando o programa roda, às vezes sem mensagem de erro: somar um número com um texto, por exemplo, junta os dois. O TypeScript analisa o código sem executá-lo e avisa quando um valor é usado de um jeito que o tipo não permite. Os tipos são apagados na geração do JavaScript, então eles não conferem nada enquanto o programa roda: um dado que vem de uma API ou de um formulário ainda precisa ser validado. TypeScript reduz uma família de erros, mas não substitui testes: uma conta errada entre dois números continua passando.",
+    "example": "Uma loja soma o preço com o frete. Se o frete vier de um campo de formulário, ele é um texto: 50 + \"10\" resulta em \"5010\". Declarando que a função recebe dois números, a chamada com texto é recusada antes de o site ir ao ar.",
+    "pitfall": "Achar que o TypeScript protege o programa em execução. Ele confere o código que você escreveu, não os dados que chegam de fora.",
+    "exercise": "Leia a função do código de exemplo. Antes de rodar, escreva o que a última linha imprime em JavaScript. Depois tire o // dela num arquivo .ts e leia o erro.",
+    "code": "function total(preco: number, frete: number) {\n  return preco + frete\n}\n\nconsole.log(total(50, 10)) // 60\n// console.log(total(50, \"10\")) // erro: \"10\" é string, não number",
+    "questions": [
+      "O que o TypeScript confere que o JavaScript não confere antes de rodar?",
+      "Os tipos continuam existindo no JavaScript gerado? Explique a consequência.",
+      "Dê um exemplo de erro que o TypeScript não pega."
+    ],
+    "reading": "TypeScript Handbook — The Basics (https://www.typescriptlang.org/docs/handbook/2/basic-types.html)."
+  },
+  "M17-0-1": {
+    "definition": "tsc é o compilador do TypeScript. Ele lê arquivos .ts, confere os tipos e gera arquivos .js. O arquivo tsconfig.json guarda as opções do projeto.",
+    "deep": "Instale o TypeScript dentro de cada projeto, como dependência de desenvolvimento, para que todos usem a mesma versão. Numa pasta nova: npm init -y, depois npm pkg set type=module, npm install --save-dev typescript e npx tsc --init. Com o tsconfig.json criado, rode npx tsc para conferir o projeto e gerar o JavaScript, ou npx tsc --noEmit para apenas conferir. Por padrão, o compilador pode gerar o .js mesmo havendo erros de tipo; a opção noEmitOnError impede isso. Alguns projetos usam outra ferramenta para gerar o JavaScript e deixam o tsc só para a checagem.",
+    "example": "No projeto Next.js, o script lint pode ser tsc --noEmit: ele aponta erros de tipo sem criar nenhum arquivo, porque quem gera o site é o next build.",
+    "pitfall": "Editar o arquivo .js gerado. Na próxima compilação sua alteração é sobrescrita: edite sempre o .ts.",
+    "exercise": "Crie a pasta estudo-ts, siga os comandos do aprofundamento, salve o código de exemplo como ola.ts, rode npx tsc e depois node ola.js. Compare ola.ts com ola.js e anote o que sumiu.",
+    "code": "const nome: string = \"San\"\nconsole.log(`Olá, ${nome}!`)",
+    "questions": [
+      "Qual a diferença entre npx tsc e npx tsc --noEmit?",
+      "Para que serve o tsconfig.json?",
+      "Por que instalar o TypeScript no projeto e não depender de uma instalação global?"
+    ],
+    "reading": "TypeScript — Download (https://www.typescriptlang.org/download/); TSConfig Reference (https://www.typescriptlang.org/tsconfig/)."
+  },
+  "M17-0-2": {
+    "definition": "Os tipos primitivos mais usados são string, number e boolean. Inferência é a capacidade do TypeScript de descobrir o tipo a partir do valor, sem você precisar escrevê-lo.",
+    "deep": "Em let idade = 30, o tipo já é number e escrever a anotação seria repetição. Anote quando o valor não deixa o tipo claro, como nos parâmetros de uma função ou numa variável declarada sem valor. Com const, o TypeScript infere um tipo mais estreito: const cor = \"azul\" tem o tipo literal \"azul\", porque a variável não pode ser reatribuída. Use os nomes em minúsculas: string, e não String. Os demais primitivos são bigint, symbol, null e undefined.",
+    "example": "Num carrinho, let quantidade = 1 vira number. Se alguém tentar quantidade = \"2\", o erro aparece na hora, sem nenhuma anotação escrita.",
+    "pitfall": "Anotar tudo por segurança. O código fica poluído e a anotação não acrescenta proteção onde a inferência já acerta.",
+    "exercise": "Declare produto, preco e disponivel sem anotações. Passe o mouse sobre cada um no VS Code e anote o tipo. Troque let por const e observe o que muda.",
+    "code": "let idade = 30          // number\nlet ativo = true        // boolean\nconst cor = \"azul\"      // tipo literal \"azul\"\nlet apelido: string     // sem valor inicial: anote\n\napelido = \"San\"\n// idade = \"trinta\"     // erro: string não é number\nconsole.log(idade, ativo, cor, apelido)",
+    "questions": [
+      "Quando vale a pena escrever a anotação de tipo?",
+      "Por que const e let podem gerar tipos diferentes para o mesmo texto?",
+      "Qual a diferença entre usar string e String?"
+    ],
+    "reading": "TypeScript Handbook — Everyday Types (https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)."
+  },
+  "M17-0-3": {
+    "definition": "any desliga a checagem sobre um valor. unknown aceita qualquer valor, mas exige conferir o tipo antes de usar. never representa o que não acontece: nenhum valor possível.",
+    "deep": "Com any, o compilador aceita qualquer operação, inclusive as que vão quebrar, e esse descuido se espalha para o que receber o valor. Prefira unknown para dados de origem incerta, como o resultado de JSON.parse: você só consegue usá-lo depois de um teste como typeof, o que se chama narrowing. never aparece no retorno de uma função que sempre lança erro ou nunca termina, e também quando todas as possibilidades de um tipo já foram descartadas.",
+    "example": "Um valor lido do armazenamento do navegador pode ser qualquer coisa. Tratando-o como unknown, o compilador obriga você a conferir se é um texto antes de chamar toUpperCase.",
+    "pitfall": "Usar any para calar um erro. O aviso some, mas o defeito continua e passa a aparecer só na execução.",
+    "exercise": "Escreva uma função dobro que receba unknown. Se o valor for number, devolva o dobro; caso contrário, chame a função falhar.",
+    "code": "function falhar(mensagem: string): never {\n  throw new Error(mensagem)\n}\n\nfunction gritar(valor: unknown) {\n  if (typeof valor === \"string\") {\n    return valor.toUpperCase()\n  }\n  return falhar(\"Esperava um texto\")\n}\n\nconsole.log(gritar(\"oi\")) // OI",
+    "questions": [
+      "Qual a diferença prática entre any e unknown?",
+      "Por que JSON.parse pede cuidado?",
+      "Quando uma função tem retorno never?"
+    ],
+    "reading": "TypeScript Handbook — More on Functions (https://www.typescriptlang.org/docs/handbook/2/functions.html); Narrowing (https://www.typescriptlang.org/docs/handbook/2/narrowing.html)."
   }
 }
