@@ -13689,6 +13689,11 @@
       "answer": "Resposta: (c). Chamar a função com preço e frete em ordem trocada."
     },
     {
+      "kind": "Marcação",
+      "prompt": "A função total devolve preco + frete. Qual é a saída de console.log(total(50, 10))?\n(a) \"5010\"\n(b) 60\n(c) \"50 10\"\n(d) NaN",
+      "answer": "Resposta: (b). 60"
+    },
+    {
       "kind": "Texto",
       "prompt": "Por que os tipos não protegem contra um valor digitado em um formulário?",
       "answer": "Os tipos são conferidos antes da execução e apagados no JavaScript gerado. O valor digitado só existe quando o programa roda, então precisa ser convertido e validado pelo código."
@@ -13699,6 +13704,11 @@
       "answer": "Compilar só mostra que os tipos combinam. Somar preço com desconto em vez de subtrair usa dois números e passa sem erro. Number(\"dez\") também passa, porque NaN é do tipo number."
     },
     {
+      "kind": "Texto",
+      "prompt": "Em total(preco: number, frete: number), qual é a diferença entre a tipagem e a chamada?",
+      "answer": "A tipagem diz o que a função aceita: dois números. A chamada é o uso da função com valores, como total(50, 10). O erro aparece quando a chamada não respeita a tipagem."
+    },
+    {
       "kind": "Código",
       "prompt": "Escreva a função subtotal, que recebe preço e quantidade e devolve a multiplicação. Mostre também uma chamada que o compilador recusa.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction subtotal(preco: number, quantidade: number): number {\n  return preco * quantidade\n}\nconsole.log(subtotal(10, 3)) // 30\n// subtotal(10, \"3\") // erro: string não é number\nCritérios: os dois parâmetros anotados como number e a chamada recusada explicada."
@@ -13707,6 +13717,11 @@
       "kind": "Código",
       "prompt": "Um formulário entrega o frete como texto. Sem mudar a função total, some 50 ao frete e trate o caso de o texto não ser um número.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction total(preco: number, frete: number) {\n  return preco + frete\n}\nconst frete = Number(\"10\")\nconsole.log(Number.isNaN(frete) ? \"frete inválido\" : total(50, frete)) // 60\nCritérios: converter com Number antes da chamada e conferir com Number.isNaN. Texto vazio vira 0 e, se não for aceitável, precisa de outra conferência."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva aplicarDesconto, que recebe preço e desconto em reais e devolve o valor final.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction aplicarDesconto(preco: number, desconto: number): number {\n  return preco - desconto\n}\nconsole.log(aplicarDesconto(50, 5)) // 45\nCritérios: parâmetros e retorno anotados como number."
     }
   ],
   "M17-0-1": [
@@ -13721,6 +13736,11 @@
       "answer": "Resposta: (d). O erro é mostrado e o arquivo .js é gerado mesmo assim."
     },
     {
+      "kind": "Marcação",
+      "prompt": "Um arquivo tem const nome: string = \"San\" e console.log(`Olá, ${nome}!`). Qual é a saída do .js gerado?\n(a) \"Olá, ${nome}!\"\n(b) \"Olá, string!\"\n(c) \"Olá, San!\"\n(d) \"Olá, nome!\"",
+      "answer": "Resposta: (c). \"Olá, San!\""
+    },
+    {
       "kind": "Texto",
       "prompt": "Por que instalar o TypeScript dentro do projeto, como dependência de desenvolvimento?",
       "answer": "Para a versão ficar registrada no package.json e todos usarem a mesma. Com uma instalação global, cada máquina pode ter uma versão diferente e dar resultados diferentes."
@@ -13731,6 +13751,11 @@
       "answer": "O ola.js é gerado a partir do ola.ts e é sobrescrito a cada compilação. A correção deve ser feita no ola.ts."
     },
     {
+      "kind": "Texto",
+      "prompt": "Qual é a diferença entre npx tsc e npx tsc --noEmit?",
+      "answer": "Os dois conferem os tipos. O npx tsc também gera os arquivos .js, conforme o tsconfig.json. Com --noEmit, ele só confere e não grava nada."
+    },
+    {
       "kind": "Código",
       "prompt": "Escreva os comandos para criar uma pasta de estudo com TypeScript instalado e um tsconfig.json.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nmkdir estudo-ts && cd estudo-ts\nnpm init -y\nnpm pkg set type=module\nnpm install --save-dev typescript\nnpx tsc --init\nCritérios: criar o package.json antes de instalar e usar --save-dev."
@@ -13739,6 +13764,11 @@
       "kind": "Código",
       "prompt": "Escreva um tsconfig.json que não gere JavaScript quando houver erro de tipo.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\n{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"noEmitOnError\": true\n  }\n}\nCritérios: usar noEmitOnError. A opção noEmit é diferente: ela nunca gera arquivos."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva um ola.ts com uma função saudacao tipada e indique em comentário como compilar e executar.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction saudacao(nome: string): string {\n  return `Olá, ${nome}!`\n}\nconsole.log(saudacao(\"San\"))\n// no terminal: npx tsc && node ola.js\nCritérios: anotar o parâmetro e o retorno, compilar antes de executar o .js."
     }
   ],
   "M17-0-2": [
@@ -13753,6 +13783,11 @@
       "answer": "Resposta: (b). let apelido, que começa sem valor nenhum."
     },
     {
+      "kind": "Marcação",
+      "prompt": "Com let idade = 30 e const cor = \"azul\", qual é a saída de console.log(idade, cor)?\n(a) \"30 azul\"\n(b) \"30,azul\"\n(c) \"number string\"\n(d) \"idade cor\"",
+      "answer": "Resposta: (a). \"30 azul\""
+    },
+    {
       "kind": "Texto",
       "prompt": "Em let idade = 30, por que idade = \"trinta\" dá erro se não há anotação?",
       "answer": "O TypeScript infere number a partir do valor inicial, e a variável continua com esse tipo. Um texto não pode ser atribuído a ela."
@@ -13763,6 +13798,11 @@
       "answer": "A const não pode ser reatribuída, então o tipo é o literal \"azul\". O let pode receber outro texto depois, então o tipo é string."
     },
     {
+      "kind": "Texto",
+      "prompt": "Qual é a diferença entre usar string e String numa anotação?",
+      "answer": "string é o tipo primitivo e é o que se usa em anotações. String, com maiúscula, se refere ao objeto do JavaScript e deve ser evitado como tipo."
+    },
+    {
       "kind": "Código",
       "prompt": "Declare o nome, o preço e a disponibilidade de um produto sem anotações e indique em comentário o tipo de cada um.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nlet produto = \"Caneta\"  // string\nlet preco = 2.5          // number\nlet disponivel = true    // boolean\nconsole.log(produto, preco, disponivel)\nCritérios: usar let e não repetir anotações que a inferência já resolve."
@@ -13771,6 +13811,11 @@
       "kind": "Código",
       "prompt": "Escreva apresentar, que recebe um nome e uma idade e devolve um texto.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction apresentar(nome: string, idade: number): string {\n  return `${nome} tem ${idade} anos`\n}\nconsole.log(apresentar(\"Ana\", 20))\nCritérios: anotar os parâmetros com string e number em minúsculas."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Declare apelido sem valor inicial, atribua um texto depois e mostre em maiúsculas.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nlet apelido: string\napelido = \"San\"\nconsole.log(apelido.toUpperCase()) // SAN\nCritérios: anotar o tipo, porque sem valor inicial não há o que inferir na declaração."
     }
   ],
   "M17-0-3": [
@@ -13785,6 +13830,11 @@
       "answer": "Resposta: (c). O compilador não acusa nada, e a execução falha."
     },
     {
+      "kind": "Marcação",
+      "prompt": "A função gritar devolve valor.toUpperCase() quando recebe texto. Qual é a saída de console.log(gritar(\"oi\"))?\n(a) \"oi\"\n(b) \"Oi\"\n(c) \"undefined\"\n(d) \"OI\"",
+      "answer": "Resposta: (d). \"OI\""
+    },
+    {
       "kind": "Texto",
       "prompt": "Por que guardar o resultado de JSON.parse como unknown?",
       "answer": "JSON.parse devolve any, que deixa passar qualquer uso. Como unknown, o compilador obriga a conferir o formato antes de usar o dado."
@@ -13795,6 +13845,11 @@
       "answer": "Quando ela nunca chega a devolver o controle: sempre lança um erro ou fica em um laço sem fim."
     },
     {
+      "kind": "Texto",
+      "prompt": "Qual é a diferença prática entre any e unknown?",
+      "answer": "Com any, o compilador deixa fazer qualquer operação sem conferir. Com unknown, ele exige conferir o tipo antes de usar o valor."
+    },
+    {
       "kind": "Código",
       "prompt": "Escreva dobro, que recebe unknown. Se for número, devolva o dobro; senão, chame uma função falhar.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction falhar(mensagem: string): never {\n  throw new Error(mensagem)\n}\nfunction dobro(valor: unknown): number {\n  if (typeof valor === \"number\") return valor * 2\n  return falhar(\"Esperava um número\")\n}\nconsole.log(dobro(21)) // 42\nCritérios: conferir com typeof antes de calcular e declarar falhar como never."
@@ -13803,6 +13858,11 @@
       "kind": "Código",
       "prompt": "Corrija function tamanho(valor: any) { return valor.length } para que um número não passe despercebido.",
       "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction tamanho(valor: unknown): number {\n  if (typeof valor === \"string\" || Array.isArray(valor)) return valor.length\n  return 0\n}\nconsole.log(tamanho(\"abc\"), tamanho(5)) // 3 0\nCritérios: trocar any por unknown e conferir o tipo. Devolver 0 ou lançar erro são escolhas válidas, desde que explicadas."
+    },
+    {
+      "kind": "Código",
+      "prompt": "Escreva paraTexto, que recebe unknown: devolve o próprio texto, converte número em texto e, nos outros casos, devolve desconhecido.",
+      "answer": "Exemplo de implementação (outra solução correta pode existir):\nfunction paraTexto(valor: unknown): string {\n  if (typeof valor === \"string\") return valor\n  if (typeof valor === \"number\") return String(valor)\n  return \"desconhecido\"\n}\nconsole.log(paraTexto(\"a\"), paraTexto(2), paraTexto(true)) // a 2 desconhecido\nCritérios: conferir com typeof antes de usar o valor."
     }
   ]
 }
