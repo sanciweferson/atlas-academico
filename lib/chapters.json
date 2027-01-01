@@ -9992,5 +9992,145 @@
       "Qual a diferença entre ReferenceError e TypeError?",
       "O que acontece com a primeira linha de um script que tem erro de sintaxe no fim?"
     ]
+  },
+  "M08-1-0": {
+    "title": "Bytecode: o meio do caminho",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "O processador não entende JavaScript. Ele só executa código de máquina, que muda de um tipo de processador para outro. Em vez de traduzir tudo direto para esse nível, o V8 cria primeiro uma forma intermediária: o bytecode. São instruções pequenas e simples, mais fáceis de executar do que a árvore sintática e independentes do computador onde o programa roda."
+      },
+      {
+        "title": "Do texto ao bytecode",
+        "body": "O caminho começa no código que você escreveu. O parser separa os tokens e monta a AST. Depois, um gerador percorre essa árvore e escreve as instruções, na ordem em que precisam acontecer. O interpretador do V8, chamado Ignition, executa essas instruções. O bytecode de uma função costuma ser gerado só quando ela é necessária, o que economiza tempo e memória na largada do programa."
+      },
+      {
+        "title": "Lendo quatro instruções",
+        "body": "O código deste capítulo calcula preco * quantidade + 5. No bytecode, Ldar a1 carrega o segundo argumento no acumulador, um espaço que guarda o resultado em andamento. Mul a0 multiplica o primeiro argumento por esse valor. AddSmi [5] soma o número 5, um inteiro pequeno. Return devolve o que está no acumulador. Os outros números entre colchetes indicam onde o motor anota o que observou naquela operação."
+      },
+      {
+        "title": "Um detalhe que muda",
+        "body": "Os nomes das instruções não fazem parte da linguagem JavaScript. Eles pertencem ao V8 e podem mudar de uma versão para outra, e outros motores usam instruções diferentes. Olhar o bytecode serve para entender como o motor trabalha, não para criar regras sobre como escrever seu código. Dois trechos com menos instruções não são necessariamente mais rápidos, porque as próximas etapas ainda podem transformar tudo."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Achar que bytecode é o mesmo que código de máquina: o processador não o executa direto. Achar que o TypeScript gera bytecode: ele gera JavaScript, e o motor faz o resto. Rodar a opção de impressão sem filtro e se perder no meio de milhares de linhas das funções internas do Node."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como calc.js e rode node --print-bytecode --print-bytecode-filter=calcular calc.js. Ache as quatro instruções explicadas acima. Depois troque o + 5 por - 5, preveja qual instrução vai mudar e rode de novo para conferir. Por fim, apague a chamada da função e observe que o bytecode dela deixa de aparecer."
+      }
+    ],
+    "code": "// rode: node --print-bytecode --print-bytecode-filter=calcular calc.js\nfunction calcular(preco, quantidade) {\n  return preco * quantidade + 5\n}\n\nconsole.log(calcular(10, 3)) // 35",
+    "questions": [
+      "Por que o V8 não executa o texto do código diretamente?",
+      "O que a instrução Ldar a1 faz no exemplo?",
+      "Por que os nomes das instruções não devem virar regra no seu código?"
+    ]
+  },
+  "M08-1-1": {
+    "title": "Interpretação: começar logo e observar",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Interpretar é ler cada instrução do bytecode e fazer a ação correspondente, uma depois da outra. A grande vantagem é começar quase imediatamente: não há espera para compilar uma versão otimizada. A desvantagem é que o trabalho de decodificar a instrução se repete toda vez que ela roda, e isso pesa em um laço com milhões de voltas."
+      },
+      {
+        "title": "O ciclo do interpretador",
+        "body": "Pense em um ciclo com três passos: pegar a próxima instrução, descobrir o que ela pede e executar. O resultado em andamento fica no acumulador ou em registradores, que são pequenos espaços numerados de trabalho. Desvios, como os de um if ou de um laço, apenas mudam qual será a próxima instrução. No Ignition, cada tipo de instrução tem um pequeno trecho pronto que faz o serviço."
+      },
+      {
+        "title": "Observar enquanto executa",
+        "body": "JavaScript não declara tipos, então o motor não sabe de antemão se a + b vai somar números ou juntar textos. Enquanto interpreta, o V8 anota o que realmente apareceu em cada operação. Essas anotações se chamam feedback. Se um ponto do código sempre recebe números, um compilador pode depois gerar código especializado para números. O código deste capítulo imita a ideia com um conjunto de tipos vistos."
+      },
+      {
+        "title": "Quando interpretar basta",
+        "body": "Boa parte de um programa roda poucas vezes: configurar a página, ler uma opção, montar um menu. Compilar e otimizar esses trechos gastaria mais do que economizaria. Por isso o interpretador não é um modo ruim ou antigo. Ele é a base do motor, e só os trechos muito usados precisam ir além."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Dizer que JavaScript é apenas interpretado: o V8 também compila durante a execução. Achar que o feedback muda o resultado do programa: ele só orienta o motor. Confundir o feedback com o TypeScript: os tipos do TypeScript somem antes de o código rodar, e o motor observa os valores reais."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Rode o código e leia as duas linhas impressas. Depois chame somar com dois textos e preveja o novo item da lista antes de rodar. Repita mil chamadas com números e confira que o conjunto não cresce, porque o tipo é o mesmo. Por último, rode com node --jitless, que desliga a geração de código de máquina, e veja que o resultado não muda."
+      }
+    ],
+    "code": "// modelo didático: o feedback real do V8 é bem mais detalhado\nconst feedback = new Set()\n\nfunction somar(a, b) {\n  feedback.add(typeof a + \" + \" + typeof b) // anota os tipos vistos\n  return a + b\n}\n\nsomar(1, 2)\nsomar(3, 4)\nconsole.log([...feedback]) // [ 'number + number' ]\n\nsomar(\"a\", 1)\nconsole.log([...feedback]) // [ 'number + number', 'string + number' ]",
+    "questions": [
+      "Qual é a vantagem e qual é o custo de interpretar?",
+      "Por que o motor precisa observar os tipos em tempo de execução?",
+      "Dê um exemplo de código seu que provavelmente roda poucas vezes."
+    ]
+  },
+  "M08-1-2": {
+    "title": "Compilação JIT: gastar onde compensa",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "JIT vem de just-in-time, na hora. Em vez de compilar o programa inteiro antes de começar, o motor compila durante a execução as partes que estão sendo muito usadas. Compilar também custa tempo e memória. A aposta é simples: vale pagar esse custo quando o código vai rodar tantas vezes que a economia cobre o investimento."
+      },
+      {
+        "title": "Os quatro níveis",
+        "body": "No V8 atual, o Ignition interpreta. O Sparkplug transforma o bytecode em código de máquina muito depressa, quase sem otimizar. O Maglev gasta um pouco mais para gerar um código melhor. O TurboFan investe ainda mais nos trechos mais quentes. Uma função não é obrigada a passar por todos do mesmo jeito, e os limites de uso que disparam cada nível mudam entre versões."
+      },
+      {
+        "title": "De onde vem a velocidade",
+        "body": "Os compiladores otimizadores usam o feedback coletado. Se uma soma sempre recebeu inteiros pequenos, eles geram instruções para somar inteiros, sem repetir toda a checagem geral da linguagem. Podem também colocar o corpo de uma função pequena dentro de quem a chama, técnica chamada inlining, que elimina o custo da chamada. Isso é feito em segundo plano sempre que possível, sem parar o programa."
+      },
+      {
+        "title": "Aquecimento",
+        "body": "Como o motor muda de nível enquanto roda, a mesma função pode ter tempos diferentes no começo e depois. Esse período inicial é chamado de aquecimento. Uma medição muito curta mede principalmente a largada. Para um comando de terminal que termina em milissegundos, a largada importa. Para um servidor que fica dias no ar, importa o comportamento depois de aquecido."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Achar que todo código vira código otimizado. Escrever laços artificiais para forçar o motor, deixando o programa difícil de ler. Comparar dois trechos com uma única execução e declarar um vencedor. Concluir que um resultado visto no Node vale igual para todos os navegadores."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como quente.js e rode normalmente, anotando o tempo de cada rodada. Depois rode node --jitless quente.js, que impede a geração de código de máquina, e compare. Se surgir um aviso sobre wasm, pode ignorar. Os números variam de computador para computador; olhe a diferença geral, não as casas decimais. Por fim, rode com --trace-opt e procure o nome somarQuadrados."
+      }
+    ],
+    "code": "// rode: node quente.js  e depois  node --jitless quente.js\nfunction somarQuadrados(n) {\n  let total = 0\n  for (let i = 0; i < n; i++) total += i * i\n  return total\n}\n\nlet soma = 0 // usar o resultado evita medir trabalho descartado\nfor (let rodada = 1; rodada <= 5; rodada++) {\n  const inicio = performance.now()\n  for (let i = 0; i < 5000; i++) soma += somarQuadrados(1000)\n  const tempo = (performance.now() - inicio).toFixed(1)\n  console.log(\"rodada \" + rodada + \": \" + tempo + \" ms\")\n}\nconsole.log(soma > 0) // true",
+    "questions": [
+      "Por que o motor não otimiza todo o programa antes de começar?",
+      "O que é aquecimento e por que ele atrapalha medições?",
+      "O que o teste com --jitless permite comparar?"
+    ]
+  },
+  "M08-1-3": {
+    "title": "Desotimização: quando a aposta falha",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "O código otimizado é rápido porque parte de suposições: este valor é um número, este objeto tem aquele formato. Como JavaScript permite mudar isso a qualquer momento, o código confere as suposições antes de confiar nelas. Quando uma conferência falha, o motor abandona a versão otimizada e continua em um nível mais simples. Isso é a desotimização."
+      },
+      {
+        "title": "O que acontece na prática",
+        "body": "Imagine uma função que leu produto.preco milhares de vezes em objetos do mesmo formato. O motor pode guardar em que posição fica o preço. Se chegar um objeto montado de outro jeito, essa posição deixa de ser garantida. A execução volta para um caminho geral, que procura a propriedade corretamente. O resultado continua certo; o que muda é o custo."
+      },
+      {
+        "title": "Tentar de novo",
+        "body": "Depois de desotimizar, o motor registra o caso novo e pode otimizar outra vez, agora considerando mais possibilidades. Alguns poucos formatos ainda são tratados com eficiência. Quando um mesmo ponto recebe muitos formatos diferentes, o motor passa a usar uma busca mais genérica. Uma ou outra desotimização durante o aquecimento é esperada e não indica defeito."
+      },
+      {
+        "title": "Quando se preocupar",
+        "body": "Só faz sentido agir se uma parte importante do programa estiver lenta e a medição apontar para ela. Nesse caso, ajuda criar objetos do mesmo tipo sempre com as mesmas propriedades, na mesma ordem, e não misturar tipos na mesma variável. Essas práticas também deixam o código mais fácil de entender. Legibilidade continua vindo antes de truques de motor."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Achar que desotimização é um erro do programa ou que gera uma exceção. Caçar toda linha com a palavra bailout, mesmo em código que roda uma vez. Trocar um código claro por um confuso sem medir antes e depois. Depender de um comportamento interno que pode mudar na próxima versão."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como formato.js e rode node --trace-deopt formato.js. Procure a linha de bailout que cita pegarPreco; o motivo é wrong map, e map é o nome interno do formato do objeto. Podem aparecer outras linhas, vindas do laço principal. Depois faça o último objeto ter só a propriedade preco, igual aos anteriores, rode de novo e confira se a linha de pegarPreco sumiu. As mensagens exatas mudam entre versões, então anote o que apareceu na sua."
+      }
+    ],
+    "code": "// rode: node --trace-deopt formato.js\nfunction pegarPreco(produto) {\n  return produto.preco\n}\n\nlet total = 0\nfor (let i = 0; i < 1_000_000; i++) {\n  total += pegarPreco({ preco: 1 }) // sempre o mesmo formato\n}\nconsole.log(total) // 1000000\n\n// formato diferente: outra propriedade veio antes de preco\nconsole.log(pegarPreco({ nome: \"caneta\", preco: 2 })) // 2",
+    "questions": [
+      "Por que o código otimizado precisa conferir suas suposições?",
+      "Um objeto de formato diferente muda o resultado da função? Explique.",
+      "Quando vale a pena investigar uma desotimização?"
+    ]
   }
 }
