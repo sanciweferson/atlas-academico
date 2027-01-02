@@ -10536,5 +10536,145 @@
       "Que troca o Map faz para ganhar tempo?",
       "Em que caso você manteria a versão com find?"
     ]
+  },
+  "M07-0-0": {
+    "title": "Symbol: chaves que não colidem",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Quase toda chave de objeto é um texto, e textos iguais são a mesma chave. Se duas partes de um programa escrevem em id, a segunda apaga o que a primeira guardou. O Symbol resolve isso: é um valor primitivo que nunca é igual a outro criado por Symbol(). Usado como chave, ele abre um espaço que ninguém ocupa por acidente. Isso ajuda principalmente quando um código seu acrescenta informação a um objeto criado por outra parte."
+      },
+      {
+        "title": "Criar e usar",
+        "body": "Chame Symbol() sem a palavra new e, se quiser, passe uma descrição. Ela ajuda a reconhecer o símbolo no console, mas não define sua identidade. Para usar como chave em um objeto literal, coloque a variável entre colchetes. Sem os colchetes, o JavaScript criaria uma chave de texto com o nome da variável. Para ler, use os mesmos colchetes e o mesmo símbolo. Por isso o símbolo costuma ficar em uma constante, exportada se outro módulo precisar dele."
+      },
+      {
+        "title": "Fora das listagens comuns",
+        "body": "Chaves Symbol não aparecem em Object.keys, em for...in nem em JSON.stringify. Isso é útil para dados internos que não devem ir junto quando o objeto é enviado. Mas não é segredo: Object.getOwnPropertySymbols encontra todos. Se você precisa que um dado de uma classe seja realmente privado, use um campo com # no começo do nome. O campo privado é barrado pela própria linguagem fora da classe."
+      },
+      {
+        "title": "Símbolos com função na linguagem",
+        "body": "Alguns símbolos já vêm prontos e mudam como um objeto se comporta. O mais usado é Symbol.iterator: um objeto que tem esse método pode ser percorrido por for...of e pelo espalhamento com três pontos. Já Symbol.for consulta um registro compartilhado e devolve o mesmo símbolo para a mesma chave, útil quando partes separadas precisam combinar um nome."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Escrever new Symbol(), que lança um erro. Achar que a descrição igual torna dois símbolos iguais. Perder a referência do símbolo e não conseguir mais ler a propriedade de forma direta. Guardar senha ou chave de acesso em uma propriedade Symbol imaginando que ninguém vai ver."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como simbolos.js e rode node simbolos.js. Antes, preveja cada linha. Depois retire o método [Symbol.iterator] e veja qual erro o for...of mostra. Reponha o método e use [...playlist] para transformar o objeto em array. Por último, troque Symbol.for por Symbol nas duas criações e explique por que a comparação mudou."
+      }
+    ],
+    "code": "// rode: node simbolos.js\nconst interno = Symbol(\"interno\")\n\nconst playlist = {\n  nome: \"estudo\",\n  musicas: [\"A\", \"B\"],\n  [interno]: 42, // não aparece nas listagens comuns\n  [Symbol.iterator]() {\n    return this.musicas[Symbol.iterator]() // reaproveita o percurso do array\n  },\n}\n\nconsole.log(JSON.stringify(playlist))          // {\"nome\":\"estudo\",\"musicas\":[\"A\",\"B\"]}\nconsole.log(Object.getOwnPropertySymbols(playlist).length) // 2\n\nfor (const musica of playlist) console.log(musica) // A e depois B\n\nconsole.log(Symbol.for(\"app.id\") === Symbol.for(\"app.id\")) // true",
+    "questions": [
+      "Que problema de nomes de propriedades o Symbol resolve?",
+      "Por que uma chave Symbol não serve para proteger um dado sigiloso?",
+      "O que um objeto precisa ter para funcionar com for...of?"
+    ]
+  },
+  "M07-0-1": {
+    "title": "Descritores: as regras de cada propriedade",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Uma propriedade é mais do que nome e valor. Junto dela o JavaScript guarda um descritor, uma ficha que diz se o valor pode mudar, se o nome aparece nas listagens e se a própria ficha pode ser alterada. Conhecer essa ficha explica por que algumas propriedades se recusam a mudar ou parecem invisíveis. Você usa descritores mesmo sem perceber: cada propriedade criada ganha o seu."
+      },
+      {
+        "title": "As três chaves",
+        "body": "writable permite trocar o valor. enumerable faz a propriedade aparecer em Object.keys e for...in. configurable permite apagar a propriedade ou redefinir suas regras. Numa atribuição comum, como obj.nome = valor, as três são verdadeiras. Com Object.defineProperty, tudo o que você não informar fica falso. Para conferir, use Object.getOwnPropertyDescriptor. Essa função devolve a ficha como um objeto, então dá para imprimir e comparar."
+      },
+      {
+        "title": "Dados ou acesso",
+        "body": "Um descritor de dados guarda um value. Um descritor de acesso troca o valor por funções: get roda na leitura e set roda na escrita. Por fora, o uso continua igual ao de um campo, sem parênteses. Isso permite calcular um valor na hora e validar o que está sendo gravado. Um mesmo descritor não pode ter value e get ao mesmo tempo. Se você criar só o get, a propriedade fica, na prática, apenas para leitura."
+      },
+      {
+        "title": "Congelar",
+        "body": "Object.freeze impede acrescentar, remover e alterar as propriedades de um objeto. Ele vale só para o primeiro nível: um objeto guardado dentro continua podendo mudar. Em modo estrito, usado em módulos e classes, escrever em algo não gravável lança TypeError. Fora dele, a escrita é ignorada em silêncio, o que esconde o problema. Para proteger vários níveis, seria preciso congelar cada objeto interno, um por um."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Usar defineProperty sem informar enumerable e achar que a propriedade sumiu. Criar um set que grava na própria propriedade e entra em recursão sem fim. Confiar que freeze protege objetos aninhados. Usar getter para uma conta muito pesada, que parece um campo simples para quem lê."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como descritores.js e rode node descritores.js. Preveja as saídas primeiro. Depois mude graus pela propriedade fahrenheit e confira se celsius acompanhou. Apague a primeira linha, 'use strict', e observe o que muda na tentativa de escrita. Por fim, crie uma propriedade somente para leitura que apareça em Object.keys."
+      }
+    ],
+    "code": "'use strict'\n// rode: node descritores.js\nconst temperatura = {\n  celsius: 25,\n  get fahrenheit() { return this.celsius * 1.8 + 32 }, // calculado na leitura\n  set fahrenheit(valor) { this.celsius = (valor - 32) / 1.8 },\n}\n\nconsole.log(temperatura.fahrenheit) // 77\n\nconst config = Object.freeze({ nome: \"Atlas\", tema: { escuro: false } })\nconfig.tema.escuro = true // o freeze não alcança o objeto de dentro\nconsole.log(config.tema.escuro) // true\n\ntry {\n  config.nome = \"Outro\"\n} catch (erro) {\n  console.log(erro.name) // TypeError\n}",
+    "questions": [
+      "Quais valores defineProperty usa para as opções que você omite?",
+      "Por que o set deve gravar em outro campo, e não nele mesmo?",
+      "O que Object.freeze protege e o que ele deixa livre?"
+    ]
+  },
+  "M07-0-2": {
+    "title": "Proxy: um porteiro para o objeto",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Um Proxy é um objeto que fica na frente de outro, chamado alvo. Quem usa o Proxy acha que está mexendo em um objeto comum, mas cada operação pode passar primeiro por uma função sua. É como um porteiro: confere, anota ou barra, e depois deixa a operação seguir até o destino. Assim uma regra fica em um só lugar, em vez de repetida em cada ponto que usa o objeto."
+      },
+      {
+        "title": "Alvo e armadilhas",
+        "body": "Você cria com new Proxy(alvo, tratador). O tratador é um objeto com funções chamadas armadilhas, ou traps. get intercepta a leitura, set a escrita, has o operador in e deleteProperty o delete. Para tudo o que não tiver armadilha, a operação vai direto ao alvo. Você só escreve as que realmente precisa. Essas funções rodam automaticamente, sem que quem usa o objeto precise chamar nada."
+      },
+      {
+        "title": "Validar na escrita",
+        "body": "A armadilha set recebe o alvo, o nome e o novo valor. Dá para recusar um valor inválido lançando um erro com uma mensagem clara, antes de qualquer gravação. Quando tudo está certo, grave e devolva true. Esse retorno avisa que a escrita funcionou. Em modo estrito, devolver false faz o JavaScript lançar TypeError."
+      },
+      {
+        "title": "Os limites",
+        "body": "O Proxy só enxerga o que passa por ele. Quem ainda tem a variável do alvo altera o objeto sem nenhuma checagem, então o costume é não guardar essa referência em outro lugar. Objetos aninhados também não são envolvidos sozinhos. E há um custo: cada operação interceptada faz mais trabalho que um acesso direto."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Esquecer o return em set. Ler o próprio Proxy dentro da armadilha get e cair em recursão sem fim. Achar que o Proxy copia o alvo: os dois trabalham sobre os mesmos dados. Usar Proxy onde uma função simples de validação deixaria o código mais fácil de entender."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como porteiro.js e rode node porteiro.js. Preveja as quatro saídas. Depois adicione uma armadilha deleteProperty que recuse apagar quantidade. Acrescente também uma checagem para só aceitar números inteiros. Por fim, altere o alvo diretamente com um valor negativo e leia pelo Proxy, explicando por que nenhuma validação aconteceu."
+      }
+    ],
+    "code": "// rode: node porteiro.js\nconst alvo = { quantidade: 1 }\n\nconst item = new Proxy(alvo, {\n  set(obj, chave, valor) {\n    if (chave === \"quantidade\" && valor < 0) {\n      throw new RangeError(\"Quantidade não pode ser negativa\")\n    }\n    obj[chave] = valor\n    return true // avisa que a escrita deu certo\n  },\n})\n\nitem.quantidade = 3\nconsole.log(alvo.quantidade) // 3: os dados são os mesmos\n\ntry { item.quantidade = -1 } catch (erro) { console.log(erro.message) }\nconsole.log(item.quantidade) // 3\n\nalvo.quantidade = -5 // direto no alvo: ninguém confere\nconsole.log(item.quantidade) // -5",
+    "questions": [
+      "O que acontece com uma operação que não tem armadilha?",
+      "Por que a validação do exemplo não impediu o valor -5?",
+      "Em que caso uma função simples seria melhor que um Proxy?"
+    ]
+  },
+  "M07-0-3": {
+    "title": "Reflect: fazer o comportamento padrão",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Dentro de um Proxy, depois de conferir ou anotar algo, quase sempre você quer que a operação aconteça do jeito normal. O Reflect oferece essas operações como funções: ler, escrever, apagar, listar chaves. Os nomes e os parâmetros combinam com os das armadilhas, o que torna o repasse direto e evita reescrever regras da linguagem. Você continua decidindo o que acontece antes e depois; o miolo fica por conta dele."
+      },
+      {
+        "title": "Respostas em vez de surpresas",
+        "body": "Reflect.set, Reflect.defineProperty e Reflect.deleteProperty devolvem true ou false para dizer se conseguiram. Assim uma armadilha set pode simplesmente retornar o resultado. Se o alvo estiver congelado, a resposta false sobe corretamente, em vez de a armadilha afirmar que deu certo. Já Reflect.ownKeys lista chaves próprias de todos os tipos, inclusive símbolos."
+      },
+      {
+        "title": "O papel do receiver",
+        "body": "As armadilhas get e set recebem um último parâmetro, o receiver: normalmente o objeto em que a operação começou. Ele importa quando existe um getter e herança. Repassando o receiver, o this dentro do getter aponta para o objeto que o código realmente usou. Lendo alvo[chave], o this vira o alvo, e a resposta pode sair errada."
+      },
+      {
+        "title": "Fora do Proxy",
+        "body": "O Reflect também pode ser usado sozinho, mas em código comum os operadores de sempre costumam ser mais claros: obj.nome é melhor que Reflect.get para um acesso simples. Ele ganha utilidade quando você escreve ferramentas genéricas, que não sabem de antemão quais objetos e chaves vão receber."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Chamar Reflect.set e esquecer de devolver o resultado da armadilha. Omitir o receiver quando há getters herdados. Achar que Reflect cria um Proxy ou intercepta algo: ele apenas executa a operação. Antes de copiar um padrão com Proxy e Reflect, confirme que um objeto com métodos comuns não resolveria. Trocar todo acesso do projeto por Reflect sem nenhum ganho de clareza."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como repasse.js e rode node repasse.js. Antes, explique por que as duas primeiras linhas são diferentes. Depois retire o receiver da segunda versão e rode de novo. Em seguida, crie um Proxy com set que anote a mudança e devolva Reflect.set, e teste em um objeto congelado, lendo o valor ao final."
+      }
+    ],
+    "code": "// rode: node repasse.js\nconst molde = {\n  nome: \"molde\",\n  get saudacao() { return \"Oi, \" + this.nome },\n}\n\nconst semReceiver = new Proxy(molde, {\n  get: (alvo, chave) => alvo[chave], // o this vira o alvo\n})\nconst comReceiver = new Proxy(molde, {\n  get: (alvo, chave, receiver) => Reflect.get(alvo, chave, receiver),\n})\n\nconst a = Object.create(semReceiver)\na.nome = \"San\"\nconst b = Object.create(comReceiver)\nb.nome = \"San\"\n\nconsole.log(a.saudacao) // Oi, molde\nconsole.log(b.saudacao) // Oi, San\n\nconst travado = Object.freeze({ preco: 10 })\nconsole.log(Reflect.set(travado, \"preco\", 12)) // false, sem erro",
+    "questions": [
+      "Por que usar Reflect.set no fim de uma armadilha set?",
+      "Quando ler alvo[chave] dá um resultado diferente de Reflect.get com receiver?",
+      "O que Reflect.set devolve quando o objeto está congelado?"
+    ]
   }
 }
