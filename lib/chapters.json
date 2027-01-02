@@ -10396,5 +10396,145 @@
       "Por que fechar precisa usar a mesma função registrada?",
       "Que teste ajuda a distinguir um vazamento de uma subida normal?"
     ]
+  },
+  "M08-4-0": {
+    "title": "Medir antes de otimizar",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Quando algo parece lento, a vontade é sair mudando o código. Só que a intuição sobre onde está o gasto erra com frequência. Medir primeiro mostra se existe mesmo um problema, onde ele está e, depois da mudança, se ela ajudou. Sem essa comparação, você pode deixar o código mais difícil de ler e não ganhar nada. O objetivo é trocar uma impressão por um número que outra pessoa também consiga obter."
+      },
+      {
+        "title": "Definir o problema",
+        "body": "Troque a frase a tela está lenta por algo que dê para conferir: a busca leva 2 segundos com 10 mil itens. Escolha também uma meta, como responder em menos de 200 milissegundos. Anote a máquina, a versão e os dados usados. A meta diz quando parar, porque sempre existe mais um ajuste possível. Sem esse combinado, é comum passar horas melhorando algo que já estava bom o bastante."
+      },
+      {
+        "title": "Encontrar o maior pedaço",
+        "body": "Meça cada etapa da ação separadamente: buscar os dados, transformar e mostrar na tela. No exemplo, a espera que imita a rede é muito maior que o laço. Se o laço ficasse duas vezes mais rápido, a pessoa quase não perceberia. Comece pela parte que representa a maior fatia do tempo total. Aqui, isso significaria olhar para a resposta do servidor: pedir menos dados ou guardar o que já veio."
+      },
+      {
+        "title": "Mudar uma coisa",
+        "body": "Faça uma alteração por vez e meça de novo nas mesmas condições. Se você mudar três coisas juntas e melhorar, não saberá qual funcionou, nem se alguma piorou. Guarde os números de antes e depois, de preferência na descrição do commit, e desfaça o que não trouxe ganho."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Medir uma única vez e confiar no número. Comparar o antes em um computador com o depois em outro. Otimizar o trecho que você acha feio, e não o que demora. Continuar ajustando depois de alcançar a meta. Confundir o tempo de esperar por uma resposta com o tempo de calcular."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como medir.js e rode node medir.js três vezes, anotando os dois tempos. Antes de mexer, diga qual parte você atacaria. Depois mude a espera de 300 para 5 e o laço de cem mil para cem milhões, preveja qual vira o gargalo e confira. Por fim, escreva a meta de uma ação do seu projeto em uma frase com número."
+      }
+    ],
+    "code": "// rode: node medir.js\nconst esperar = (ms) => new Promise((ok) => setTimeout(ok, ms))\n\nasync function carregarTela() {\n  console.time(\"rede\")\n  await esperar(300) // imita a resposta de um servidor\n  console.timeEnd(\"rede\")\n\n  console.time(\"laço\")\n  let total = 0\n  for (let i = 0; i < 100_000; i++) total += i\n  console.timeEnd(\"laço\")\n\n  return total\n}\n\ncarregarTela().then((total) => console.log(total)) // 4999950000",
+    "questions": [
+      "Como transformar a frase o site está lento em um problema que dá para conferir?",
+      "Por que começar pela maior fatia do tempo?",
+      "O que você perde ao fazer três mudanças antes de medir de novo?"
+    ]
+  },
+  "M08-4-1": {
+    "title": "Profiler: ver onde o tempo é gasto",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Colocar cronômetros no código exige que você já desconfie de um lugar. O profiler faz o contrário: ele observa o programa rodando e mostra quais funções ocuparam o processador. Assim você parte de evidências e descobre gastos que não esperava, inclusive dentro de bibliotecas. Ele não diz como consertar, mas mostra onde vale a pena olhar primeiro."
+      },
+      {
+        "title": "Gravar uma ação",
+        "body": "No Chrome, abra as ferramentas de desenvolvedor e vá ao painel Performance. Clique em gravar, faça uma única ação e pare. Uma gravação curta é mais fácil de ler. Prefira uma janela anônima, para extensões não misturarem trabalho delas com o seu. As marcas criadas com performance.measure aparecem na faixa Timings e ajudam a achar o trecho. Dar um nome claro a cada marca facilita a leitura depois."
+      },
+      {
+        "title": "Self time e total time",
+        "body": "No gráfico de chamas, cada barra é uma função, a largura representa tempo e o que está embaixo foi chamado por quem está em cima. A aba Bottom-up ajuda a ordenar. Self time é o tempo gasto na própria função. Total time inclui o que ela chamou. Uma função com total alto e self baixo está principalmente esperando o trabalho das outras terminar."
+      },
+      {
+        "title": "Memória",
+        "body": "Para memória, use o painel Memory. Tire um retrato do heap, repita a ação algumas vezes e tire outro. Na visão de comparação, procure tipos de objeto cuja quantidade só aumenta e veja quem os está segurando. Um crescimento isolado não prova vazamento: repita o ciclo para confirmar a tendência. Faça a mesma sequência de passos em todas as repetições, para a comparação ter sentido."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Gravar muitas ações juntas e não saber o que causou cada pico. Olhar só o total time e mexer na função de cima, que apenas chama as outras. Comparar perfis gravados em condições diferentes. Esquecer que gravar também tem um custo, então os tempos não são iguais aos do uso normal."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Cole o código no console, inicie a gravação, digite trabalho() e pare. Ache as três funções e compare self time e total time. Qual delas ocupa mais? Depois diminua dez vezes o número da chamada maior, grave de novo e veja como as larguras mudam. Anote em uma frase o que o perfil mostrou e que você não saberia apenas lendo o código."
+      }
+    ],
+    "code": "// cole no console do Chrome com o painel Performance gravando\nfunction somarRaizes(quantidade) {\n  let total = 0\n  for (let i = 0; i < quantidade; i++) total += Math.sqrt(i)\n  return total\n}\n\nfunction somarSenos(quantidade) {\n  let total = 0\n  for (let i = 0; i < quantidade; i++) total += Math.sin(i)\n  return total\n}\n\nfunction trabalho() {\n  performance.mark(\"inicio\")\n  const total = somarRaizes(100_000_000) + somarSenos(2_000_000)\n  performance.measure(\"trabalho\", \"inicio\") // aparece em Timings\n  return total // quase todo o tempo está nas funções chamadas\n}\n\nconsole.log(trabalho() > 0) // true",
+    "questions": [
+      "Por que trabalho tem total time alto e self time baixo?",
+      "Que informação a largura de uma barra representa?",
+      "Como você confirmaria que um objeto está se acumulando na memória?"
+    ]
+  },
+  "M08-4-2": {
+    "title": "Benchmarks: comparar sem se enganar",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Um benchmark é uma medição feita para comparar alternativas. Ele parece simples, mas é fácil medir a coisa errada. Aquecimento do motor, coleta de lixo e outros programas abertos mudam o resultado. Por isso a comparação precisa das mesmas entradas, de várias repetições e de uma pergunta clara sobre o que está sendo medido. Por exemplo: qual forma de procurar é mais rápida quando faço mil buscas em uma lista grande?"
+      },
+      {
+        "title": "Várias rodadas e mediana",
+        "body": "Execute algumas vezes antes de cronometrar, como aquecimento. Depois faça várias medições e use a mediana, o valor do meio quando os tempos estão ordenados. Uma única rodada atrapalhada quase não a altera, enquanto puxaria bastante a média. Olhe também a distância entre os tempos: se variam demais, a diferença encontrada pode ser apenas ruído. Nesse caso, feche outros programas e repita antes de concluir qualquer coisa."
+      },
+      {
+        "title": "Dados e resultado",
+        "body": "Use tamanhos parecidos com os do seu projeto, e teste mais de um, porque a alternativa vencedora pode mudar. Inclua buscas que encontram e que não encontram o item, já que o caminho percorrido é diferente. Confira que as duas versões devolvem a mesma resposta e use essa resposta para algo. Quando ninguém usa o resultado, o motor pode eliminar parte do trabalho, e o cronômetro passa a medir quase nada."
+      },
+      {
+        "title": "O que fica de fora",
+        "body": "No exemplo, o Set é criado antes da medição. Isso é justo se ele for montado uma vez e consultado muitas. Se no seu programa ele for criado a cada busca, o custo de criar precisa entrar na conta. Decida o que medir olhando como o código será usado de verdade."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Rodar cada alternativa uma vez e escolher a menor. Testar só com dez itens e concluir para cem mil. Medir com o console.log dentro do trecho cronometrado. Tratar uma diferença de microssegundos, em código raro, como motivo para reescrever. Achar que o resultado vale para todo navegador e versão."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como comparar.js e rode node comparar.js. As colunas mostram tamanho, se as respostas são iguais, o tempo com array e o tempo com Set, em milissegundos. Antes de ler os tempos, preveja em qual tamanho a diferença fica grande. Depois mova a criação do Set para dentro de comSet, rode de novo e explique o que mudou."
+      }
+    ],
+    "code": "// rode: node comparar.js\nfunction mediana(valores) {\n  const v = valores.toSorted((a, b) => a - b)\n  return v[Math.floor(v.length / 2)] // quantidade ímpar de rodadas\n}\n\nfunction medir(fn) {\n  for (let i = 0; i < 5; i++) fn() // aquecimento\n  const tempos = []\n  for (let i = 0; i < 15; i++) {\n    const inicio = performance.now()\n    fn()\n    tempos.push(performance.now() - inicio)\n  }\n  return mediana(tempos).toFixed(3)\n}\n\nfor (const tamanho of [10, 1_000, 100_000]) {\n  const lista = Array.from({ length: tamanho }, (_, i) => i)\n  const conjunto = new Set(lista)\n  const buscas = Array.from({ length: 1_000 }, (_, i) => (i * 7) % (tamanho * 2))\n  const comArray = () => buscas.filter((n) => lista.includes(n)).length\n  const comSet = () => buscas.filter((n) => conjunto.has(n)).length\n  console.log(tamanho, comArray() === comSet(), medir(comArray), medir(comSet))\n}",
+    "questions": [
+      "Por que a mediana resiste melhor a uma rodada atrapalhada do que a média?",
+      "O que pode acontecer quando o resultado calculado não é usado?",
+      "Quando o tempo de criar o Set deve entrar na medição?"
+    ]
+  },
+  "M08-4-3": {
+    "title": "Estudo de caso: juntar pedidos e clientes",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Este caso junta o que a disciplina mostrou sobre desempenho. Há uma lista de pedidos e outra de clientes, e cada pedido precisa do nome do seu cliente. Com poucos dados tudo parece instantâneo. Com muitos, a tela demora. Em vez de adivinhar, vamos seguir o caminho: medir, explicar, mudar e medir de novo. O exemplo é pequeno de propósito, para cada passo ficar visível."
+      },
+      {
+        "title": "Achar o gargalo",
+        "body": "A primeira versão usa find para cada pedido. O find olha os clientes um por um até achar o certo. O exemplo conta essas comparações, um número que não depende da velocidade do computador. Ao dobrar as duas listas, as comparações ficam perto de quatro vezes maiores. O problema está na forma de buscar, não em detalhes do motor. Nomeie isso antes de propor a solução: é trabalho repetido para cada pedido."
+      },
+      {
+        "title": "Hipótese e mudança",
+        "body": "A hipótese é: se os clientes forem organizados por id uma única vez, cada pedido não precisará percorrer a lista. Um Map faz isso. Monta-se o índice em uma passagem pelos clientes e depois cada pedido faz uma consulta direta com get. Nenhuma outra parte muda, assim o efeito observado tem uma causa clara. O resultado precisa ter a mesma ordem e os mesmos nomes de antes."
+      },
+      {
+        "title": "Conferir e registrar",
+        "body": "Primeiro compare as respostas das duas versões. Depois meça os tempos com os mesmos dados e várias rodadas. Registre o problema, o antes, o depois e o custo: o Map ocupa memória e precisa ser refeito ou atualizado quando os clientes mudam. Se as listas do seu projeto têm dez itens, manter o find pode ser a melhor escolha."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Montar o Map dentro do laço dos pedidos, repetindo o trabalho que se queria evitar. Comparar ids de tipos diferentes, como texto e número, e não encontrar nada. Esquecer o pedido cujo cliente não existe. Comemorar o tempo menor sem conferir se a resposta continua correta."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como pedidos.js e rode node pedidos.js. Antes, calcule à mão quantas comparações seriam feitas com três clientes e três pedidos na mesma ordem. Depois acrescente 8000 à lista de tamanhos e preveja o número. Por fim, faça um pedido apontar para um cliente que não existe e decida o que as duas versões devem devolver."
+      }
+    ],
+    "code": "// rode: node pedidos.js\nfor (const tamanho of [1_000, 2_000, 4_000]) {\n  const clientes = Array.from({ length: tamanho }, (_, id) => ({ id, nome: \"c\" + id }))\n  const pedidos = clientes.map((c) => ({ clienteId: c.id }))\n\n  let comparacoes = 0\n  const comFind = pedidos.map((p) => clientes.find((c) => {\n    comparacoes++ // conta cada cliente olhado\n    return c.id === p.clienteId\n  })?.nome)\n\n  // o índice é montado uma vez, fora do laço dos pedidos\n  const porId = new Map(clientes.map((c) => [c.id, c]))\n  const comMap = pedidos.map((p) => porId.get(p.clienteId)?.nome)\n\n  console.log(tamanho, comparacoes, comFind.join() === comMap.join())\n}",
+    "questions": [
+      "Por que dobrar os dados quase quadruplica as comparações com find?",
+      "Que troca o Map faz para ganhar tempo?",
+      "Em que caso você manteria a versão com find?"
+    ]
   }
 }
