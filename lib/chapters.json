@@ -10256,5 +10256,145 @@
       "Qual é a diferença entre mudar o valor de um campo e acrescentar outro?",
       "Em que situação você deixaria o código como está, mesmo com formatos diferentes?"
     ]
+  },
+  "M08-3-0": {
+    "title": "Stack e heap: chamadas e objetos",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Enquanto o programa roda, o motor precisa lembrar duas coisas: quais funções estão em andamento e quais dados ainda existem. A stack, ou pilha, organiza as chamadas. O heap é a área onde ficam os objetos. Essa divisão é um modelo para entender o comportamento do programa; onde cada valor fica de verdade é decisão do motor."
+      },
+      {
+        "title": "A pilha de chamadas",
+        "body": "Quando uma função é chamada, um quadro entra no topo da pilha com o que aquela execução precisa: parâmetros, variáveis locais e o ponto para onde voltar. Se ela chama outra, o novo quadro vai por cima. Quem entrou por último sai primeiro. Quando você lê a pilha de um erro no terminal, está vendo justamente o caminho de chamadas que levou até o problema."
+      },
+      {
+        "title": "Referências",
+        "body": "Uma variável que recebe um objeto não guarda o objeto inteiro: guarda uma referência, um jeito de chegar até ele. Ao passar essa variável para uma função, o parâmetro aponta para o mesmo objeto. Por isso mudar uma propriedade dentro da função aparece do lado de fora. O espalhamento com três pontos cria uma cópia rasa: objetos que estão dentro continuam compartilhados."
+      },
+      {
+        "title": "Quando a chamada termina",
+        "body": "O quadro sai da pilha, mas isso não apaga tudo o que a função criou. Um objeto devolvido, guardado em uma lista ou usado por um closure continua existindo, porque ainda há um caminho até ele. Já uma recursão sem condição de parada empilha quadros até faltar espaço, e o JavaScript lança um RangeError."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Achar que passar um objeto para uma função cria uma cópia. Confundir trocar o valor do parâmetro com alterar o objeto: atribuir outro objeto ao parâmetro não muda a variável de quem chamou. Decorar que todo primitivo mora na pilha. Usar recursão sem definir primeiro quando ela deve parar."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como pilha.js e, antes de rodar, escreva o que cada console.log vai mostrar. Rode com node pilha.js e compare. Depois, dentro de marcar, troque a linha por pedido = { pago: true } e preveja a saída de novo. Por fim, crie uma recursão que conta de 5 até 0 e identifique a condição de parada."
+      }
+    ],
+    "code": "// rode: node pilha.js\nfunction marcarCopia(pedido) {\n  return { ...pedido, pago: true } // cópia rasa: o original não muda\n}\n\nfunction marcar(pedido) {\n  pedido.pago = true // mesmo objeto de quem chamou\n}\n\nconst meu = { pago: false }\nconst copia = marcarCopia(meu)\nconsole.log(meu.pago, copia.pago) // false true\n\nmarcar(meu)\nconsole.log(meu.pago) // true\n\nfunction semFim() { semFim() } // falta a condição de parada\ntry { semFim() } catch (erro) { console.log(erro.name) } // RangeError",
+    "questions": [
+      "O que entra na pilha quando uma função é chamada?",
+      "Por que marcar altera o objeto e marcarCopia não?",
+      "Como um objeto continua existindo depois que a função termina?"
+    ]
+  },
+  "M08-3-1": {
+    "title": "Alcançabilidade: o que ainda pode ser usado",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Em JavaScript você não libera memória manualmente. Quem faz isso é o coletor de lixo. Para decidir o que pode sair, ele faz uma pergunta: existe algum caminho até este objeto a partir do que o programa está usando? Se existe, o objeto é alcançável e fica. Se não existe, o espaço pode ser reaproveitado. Repare na palavra pode: ficar sem caminho torna o objeto candidato à coleta, sem marcar uma hora para ela."
+      },
+      {
+        "title": "Raízes e caminhos",
+        "body": "Os pontos de partida se chamam raízes: o objeto global e as variáveis das funções em execução, entre outros que o motor controla. O coletor parte delas, segue cada referência e marca o que encontra. Um objeto dentro de um array, que está dentro de outro objeto global, é alcançável mesmo que nenhuma variável aponte direto para ele."
+      },
+      {
+        "title": "Ciclos e null",
+        "body": "Dois objetos podem apontar um para o outro e ainda assim ser coletados, desde que nada de fora chegue a eles. O que importa é o caminho a partir das raízes, não a quantidade de referências. Atribuir null a uma variável não apaga o objeto: apenas remove um dos caminhos. Se sobrar outro, ele continua vivo."
+      },
+      {
+        "title": "Observando com WeakRef",
+        "body": "Uma WeakRef aponta para um objeto sem segurá-lo, e o método deref devolve o objeto enquanto ele existir. O exemplo usa isso, junto com a opção --expose-gc, para pedir uma coleta e ver o resultado. Cada conferência fica em um setTimeout porque a WeakRef segura o alvo até o fim do trecho que está rodando. É uma ferramenta de estudo: em um programa comum, não conte com o momento da coleta. Fora desse teste, o programa funciona sem que você precise chamar nada."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Achar que variavel = null libera o objeto mesmo com outras referências. Acreditar que a coleta acontece no mesmo instante em que o último caminho some. Esquecer que listas, Maps e closures também seguram objetos. Chamar gc no código de um projeto para tentar resolver lentidão."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como alcance.js e rode node --expose-gc alcance.js. Antes, desenhe setas entre usuario, historico e o objeto. Apague uma seta a cada passo do código. Depois troque a linha historico.pop() por console.log(historico.length), preveja as saídas e rode de novo. Apenas apagar a linha não serve: sem nenhum uso posterior da lista, o V8 pode descartá-la junto com o objeto. Explique com suas palavras qual caminho manteve o objeto vivo."
+      }
+    ],
+    "code": "// rode: node --expose-gc alcance.js\nlet usuario = { nome: \"San\" }\nconst historico = [usuario]\nconst observador = new WeakRef(usuario) // observa sem segurar\n\nusuario = null // remove só um dos caminhos\n\nsetTimeout(() => {\n  globalThis.gc() // pede a coleta, apenas para estudo\n  console.log(observador.deref()?.nome) // San: o array ainda segura\n\n  historico.pop() // remove o último caminho\n\n  setTimeout(() => {\n    globalThis.gc()\n    console.log(observador.deref()) // undefined: foi coletado\n  }, 0)\n}, 0)",
+    "questions": [
+      "O que torna um objeto alcançável?",
+      "Por que um ciclo de referências não impede a coleta?",
+      "No exemplo, por que o objeto sobrevive depois de usuario receber null?"
+    ]
+  },
+  "M08-3-2": {
+    "title": "Coleta geracional: novos e antigos",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "A maioria dos objetos de um programa vive muito pouco: um resultado temporário, um item montado dentro de um laço, um texto intermediário. Poucos duram bastante. O V8 aproveita essa diferença e separa o heap em gerações. Assim ele pode limpar com frequência a parte onde há mais lixo, sem examinar tudo a cada vez. Tudo isso é automático: o seu código cria os objetos da mesma forma nos dois casos."
+      },
+      {
+        "title": "Geração jovem",
+        "body": "Os objetos costumam nascer na geração jovem, uma área pequena que é coletada muitas vezes. Essa coleta se chama Scavenge. Ela copia os sobreviventes para outro espaço e reaproveita a área inteira que ficou para trás. Como quase tudo já morreu, há pouco para copiar, e a pausa tende a ser curta. O custo depende mais do que sobrevive do que da quantidade de lixo deixada para trás."
+      },
+      {
+        "title": "Geração antiga",
+        "body": "Quem sobrevive a coletas é promovido para a geração antiga. Ela é maior e coletada com menos frequência. Nela o coletor marca o que é alcançável, libera o restante e às vezes compacta a memória, juntando os espaços livres. Parte desse trabalho acontece em paralelo ou aos poucos, para reduzir as pausas no programa. Um cache que dura enquanto o programa está no ar é um candidato natural a acabar aqui."
+      },
+      {
+        "title": "Lendo o registro",
+        "body": "A opção --trace-gc imprime uma linha a cada coleta. Procure o tipo, como Scavenge ou Mark-Compact, o tamanho usado antes e depois e o tempo da pausa. No formato 12,0 (14,0) -> 4,0 (15,0) MB, os números fora dos parênteses são a memória ocupada por objetos. Esses detalhes são do V8 e mudam entre versões e computadores."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Evitar criar qualquer objeto por medo do coletor. Achar que toda linha de coleta indica um defeito. Confundir memória reservada pelo processo com memória ocupada por objetos vivos. Reutilizar o mesmo objeto em vários lugares para economizar, criando erros difíceis de encontrar."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como lixo.js e rode node --trace-gc lixo.js. Conte quantas linhas têm Scavenge e veja se aparece outro tipo. Depois troque i % 100 por i % 2, guardando muito mais objetos, e rode de novo. Compare a memória ocupada depois das coletas e explique a diferença usando as palavras jovem, antiga e sobrevivente."
+      }
+    ],
+    "code": "// rode: node --trace-gc lixo.js\nconst guardados = []\nlet ultimo\n\nfor (let i = 0; i < 1_000_000; i++) {\n  ultimo = { id: i, texto: \"item \" + i } // quase todos morrem cedo\n  if (i % 100 === 0) guardados.push(ultimo) // alguns sobrevivem\n}\n\nconsole.log(ultimo.id, guardados.length) // 999999 10000",
+    "questions": [
+      "Que comportamento dos objetos justifica separar em gerações?",
+      "O que acontece com um objeto que sobrevive a coletas?",
+      "Por que a coleta da geração jovem tende a ser rápida?"
+    ]
+  },
+  "M08-3-3": {
+    "title": "Vazamentos: o que ficou preso sem precisar",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Um vazamento de memória acontece quando o programa continua segurando algo de que não precisa mais. O coletor não consegue resolver, porque ele só libera o que é inalcançável e não sabe a sua intenção. Aos poucos a memória cresce, as coletas ficam mais pesadas e, em casos graves, o processo é encerrado. Em um servidor, que fica dias no ar, um erro pequeno repetido a cada pedido acaba fazendo diferença."
+      },
+      {
+        "title": "Onde costuma acontecer",
+        "body": "Um cache que só recebe itens, um ouvinte de evento registrado a cada abertura de tela, um setInterval que nunca é cancelado e um elemento removido da página mas ainda guardado em uma variável. Em todos existe um caminho esquecido. No React, a função devolvida pelo useEffect é o lugar para remover ouvintes e cancelar timers."
+      },
+      {
+        "title": "Fechar o que abriu",
+        "body": "A regra prática é: quem registra também remove. No exemplo, abrirTela devolve uma função fechar que usa a mesma referência entregue ao on. Passar uma função nova para o off não remove a antiga. Para caches, defina um limite ou um prazo de validade. O WeakMap serve para anexar dados a um objeto sem, por si só, mantê-lo vivo."
+      },
+      {
+        "title": "Como confirmar",
+        "body": "Repita a mesma ação várias vezes, como abrir e fechar uma tela, e observe a memória. Um sinal suspeito é ela subir a cada repetição e não voltar depois das coletas. No Chrome, a aba Memory das ferramentas de desenvolvedor permite comparar dois retratos do heap e ver o que se acumulou entre eles."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Chamar de vazamento qualquer subida de memória, quando o coletor pode ainda não ter rodado. Colocar null em tudo sem saber qual referência está segurando o objeto. Corrigir sem medir antes e depois. Achar que WeakMap limpa um cache cujas chaves são números ou textos: as chaves dele precisam ser objetos ou símbolos não registrados."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como telas.js e rode node telas.js. Explique por que a primeira contagem é 5 e a segunda continua 5. Depois guarde as funções fechar do primeiro laço em um array, chame todas e confira se a contagem chega a zero. Por fim, procure no seu projeto um setInterval ou addEventListener e veja onde ele é desfeito."
+      }
+    ],
+    "code": "// rode: node telas.js\nconst { EventEmitter } = require(\"node:events\")\nconst canal = new EventEmitter()\n\nfunction abrirTela() {\n  const aoAtualizar = () => {}\n  canal.on(\"atualizar\", aoAtualizar)\n  // fechar usa a mesma referência que foi registrada\n  return () => canal.off(\"atualizar\", aoAtualizar)\n}\n\n// abre sem fechar: os ouvintes se acumulam\nfor (let i = 0; i < 5; i++) abrirTela()\nconsole.log(canal.listenerCount(\"atualizar\")) // 5\n\n// abre e fecha: nada novo fica para trás\nfor (let i = 0; i < 100; i++) {\n  const fechar = abrirTela()\n  fechar()\n}\nconsole.log(canal.listenerCount(\"atualizar\")) // 5",
+    "questions": [
+      "Por que o coletor de lixo não resolve um vazamento?",
+      "Por que fechar precisa usar a mesma função registrada?",
+      "Que teste ajuda a distinguir um vazamento de uma subida normal?"
+    ]
   }
 }
