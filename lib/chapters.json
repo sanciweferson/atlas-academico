@@ -10132,5 +10132,129 @@
       "Um objeto de formato diferente muda o resultado da função? Explique.",
       "Quando vale a pena investigar uma desotimização?"
     ]
+  },
+  "M08-2-0": {
+    "title": "Hidden classes: o formato por trás do objeto",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Em JavaScript, um objeto pode ganhar e perder propriedades a qualquer momento. Procurar cada nome do zero em todo acesso seria lento. Por isso o V8 cria uma descrição interna do formato: quais são as propriedades, em que ordem entraram e em que posição está cada valor. Essa descrição é a hidden class, chamada de Map dentro do motor. Ela não tem relação com o Map que você usa no seu código. Você não cria nem acessa essa estrutura diretamente: o motor cuida dela sozinho enquanto o programa roda."
+      },
+      {
+        "title": "Como o formato se compartilha",
+        "body": "Quando vários objetos nascem com as mesmas propriedades, na mesma ordem, eles costumam apontar para a mesma descrição. Os valores podem ser diferentes: o que se compartilha é o formato. É como vários formulários impressos do mesmo modelo, cada um preenchido com uma resposta. Assim o motor aprende uma vez onde fica o campo x e aproveita isso nos outros objetos. Objetos criados por uma mesma função, como os itens de uma lista de produtos, são um caso típico."
+      },
+      {
+        "title": "Quando o formato se divide",
+        "body": "Criar primeiro y e depois x produz outro caminho, mesmo que os nomes sejam iguais no final. Acrescentar uma propriedade depois também leva o objeto a um formato novo. Apagar com delete pode ser pior: o V8 pode passar a tratar o objeto como um dicionário, com uma busca mais lenta. Em todos os casos o resultado do programa continua correto. A diferença está apenas no custo. E esse custo só pesa de verdade quando o objeto é usado muitas vezes, em um trecho quente."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Confundir a hidden class com uma class do JavaScript: ela existe mesmo em objetos literais. Achar que Object.keys mostra a hidden class: ele só lista os nomes das propriedades. Trocar todo delete do projeto sem medir. Para remover um dado antes de enviar um objeto, muitas vezes é mais claro criar uma cópia só com os campos desejados."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como formatos.js e rode node --allow-natives-syntax formatos.js. Os comandos que começam com % são ferramentas internas do V8, liberadas por essa opção, e servem apenas para estudo. Preveja cada true ou false antes de olhar. Depois troque a ordem das propriedades de c para x e y, rode de novo e explique por que a segunda resposta mudou."
+      }
+    ],
+    "code": "// rode: node --allow-natives-syntax formatos.js\n// os comandos com % só funcionam com essa opção; não use no seu projeto\nconst a = { x: 1, y: 2 }\nconst b = { x: 3, y: 4 }\nconst c = { y: 6, x: 5 } // mesmos nomes, outra ordem\n\nconsole.log(%HaveSameMap(a, b)) // true\nconsole.log(%HaveSameMap(a, c)) // false\n\nconsole.log(%HasFastProperties(a)) // true\ndelete a.x\nconsole.log(%HasFastProperties(a)) // false: virou dicionário",
+    "questions": [
+      "O que dois objetos com a mesma hidden class têm em comum?",
+      "Por que a ordem de criação das propriedades cria formatos diferentes?",
+      "Que alternativa ao delete você usaria para esconder um campo antes de enviar um objeto?"
+    ]
+  },
+  "M08-2-1": {
+    "title": "Inline caches: a memória de cada acesso",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Quando o código faz item.nome, o motor precisa descobrir onde está o valor de nome naquele objeto. Um inline cache guarda a resposta no próprio ponto do acesso: para este formato, o valor está nesta posição. Na próxima vez, basta conferir o formato e ir direto ao lugar. É como lembrar em que gaveta guardou uma coisa, em vez de abrir todas. Se o formato for outro, o atalho não vale e o motor faz a busca completa, registrando o novo caso para as próximas vezes."
+      },
+      {
+        "title": "Um lugar, uma memória",
+        "body": "O cache pertence ao ponto do código, não ao objeto. Duas funções diferentes que leem nome têm duas memórias separadas, e uma pode estar bem especializada enquanto a outra não está. Por isso uma função muito genérica, usada por várias partes do programa, costuma ver mais formatos do que uma função usada em um lugar só. Isso não é motivo para duplicar funções no projeto. É apenas uma explicação para quando uma medição apontar um acesso lento."
+      },
+      {
+        "title": "Um, poucos ou muitos formatos",
+        "body": "Se o ponto só viu um formato, ele é monomórfico, o caso mais simples de otimizar. Se viu alguns, é polimórfico: o motor mantém uma pequena lista e confere qual serve. Se viu formatos demais, vira megamórfico e passa a usar uma busca compartilhada e mais geral. No V8, o limite do polimórfico costuma ser quatro, mas isso é um detalhe interno que pode mudar. O resultado do programa é o mesmo nos três casos; só muda o trabalho necessário para chegar ao valor."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Achar que o cache guarda o valor da propriedade: ele guarda onde procurar, então mudar o nome de um objeto continua funcionando. Achar que receber dois ou três formatos é um problema. Forçar dados diferentes a terem o mesmo formato com vários campos sem sentido, deixando o programa confuso. Concluir que um teste feito com milhões de acessos representa uma tela que lê dez objetos."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como caches.js e rode node caches.js três vezes. As duas funções são iguais e leem a mesma quantidade de objetos; só a variedade de formatos muda. Anote os tempos. O número exato depende do computador, mas a versão com oito formatos tende a demorar bem mais. Depois deixe a lista variados com apenas dois formatos, trocando i por i % 2 no nome do campo extra, e compare."
+      }
+    ],
+    "code": "// rode: node caches.js\nfunction lerUm(item) { return item.nome }\nfunction lerVarios(item) { return item.nome } // cache separado\n\nconst iguais = []\nconst variados = []\nfor (let i = 0; i < 8; i++) {\n  iguais.push({ extra: 0, nome: \"A\" })\n  variados.push({ [\"extra\" + i]: 0, nome: \"A\" }) // 8 formatos\n}\n\nfunction medir(rotulo, ler, lista) {\n  const inicio = performance.now()\n  let letras = 0\n  for (let i = 0; i < 20_000_000; i++) letras += ler(lista[i % 8]).length\n  console.log(rotulo, (performance.now() - inicio).toFixed(0) + \" ms\", letras)\n}\n\nmedir(\"um formato:\", lerUm, iguais)\nmedir(\"oito formatos:\", lerVarios, variados)",
+    "questions": [
+      "O que o inline cache guarda e onde ele fica?",
+      "Qual a diferença entre um ponto monomórfico e um megamórfico?",
+      "Por que o teste usa duas funções iguais em vez de uma só?"
+    ]
+  },
+  "M08-2-2": {
+    "title": "Formas de arrays: conteúdo e buracos",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Para você, um array é uma lista. Por dentro, o V8 também anota que tipo de coisa há nela e se existe alguma posição vazia. Essa classificação se chama elements kind. Com ela, o motor escolhe como guardar os valores e que atalhos pode usar ao percorrer a lista. Você não declara nada disso: a classificação é feita e atualizada automaticamente a cada valor que entra."
+      },
+      {
+        "title": "Três famílias",
+        "body": "A primeira guarda só inteiros pequenos, chamados de Smi. A segunda guarda números que incluem decimais. A terceira aceita qualquer valor, como textos e objetos. A mudança vai do mais específico para o mais geral: um decimal em uma lista de inteiros muda a família, e um texto muda de novo. Remover o texto depois não faz o array voltar. Pense em uma caixa que precisou aumentar para caber um item maior e continua grande depois que ele sai."
+      },
+      {
+        "title": "Packed e holey",
+        "body": "Um array packed tem valor em todas as posições. Um holey tem ou já teve posições sem nada. Um buraco não é igual a guardar undefined: a posição nem existe, e o motor pode precisar procurar no protótipo. new Array(3) já nasce holey, e preencher índice por índice não remove essa marca. Em versões novas do V8, como a do Node 24, o método fill() é uma exceção e devolve um array packed. Para começar sem buracos em qualquer versão, monte a lista com push, com um literal ou com Array.from."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Escrever na posição 100 de uma lista com três itens e criar um grande buraco. Achar que length igual a 3 garante três valores. Trocar código legível por truques por causa de uma diferença que, na maioria dos programas, é pequena. Primeiro escolha a lista que deixa o código certo e claro, e só meça se houver lentidão. Também não dependa da exceção do fill() se seu projeto roda em versões diferentes."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como listas.js e rode node --allow-natives-syntax listas.js. Antes de cada linha impressa, diga em voz alta se espera true ou false. Depois rode node -v e compare o último resultado com a sua versão. Por fim, crie o mesmo array de três zeros usando push dentro de um laço e confira com %HasHoleyElements que ele não tem buracos."
+      }
+    ],
+    "code": "// rode: node --allow-natives-syntax listas.js\nconst lista = [1, 2, 3]\nconsole.log(%HasSmiElements(lista))    // true: só inteiros pequenos\n\nlista.push(4.5)\nconsole.log(%HasDoubleElements(lista)) // true: agora há decimal\n\nlista.push(\"cinco\")\nlista.pop() // tirar o texto não volta atrás\nconsole.log(%HasObjectElements(lista)) // true\n\nconst vazia = new Array(3)\nconsole.log(0 in vazia)                // false: é um buraco\nconsole.log(%HasHoleyElements(vazia))  // true\n\nconst cheia = Array.from({ length: 3 }, () => 0)\nconsole.log(%HasHoleyElements(cheia))  // false\n\n// depende da versão: true no Node 22, false no Node 24\nconsole.log(%HasHoleyElements(new Array(3).fill(0)))",
+    "questions": [
+      "Quais são as três famílias de elementos e em que direção elas mudam?",
+      "Qual a diferença entre um buraco e o valor undefined?",
+      "Por que a versão do Node pode mudar o último resultado do exemplo?"
+    ]
+  },
+  "M08-2-3": {
+    "title": "Código previsível: bom para quem lê e para o motor",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Os três assuntos anteriores levam à mesma orientação: manter formatos e tipos estáveis. Quando um dado tem sempre a mesma cara, o motor consegue reaproveitar o que aprendeu. O leitor também ganha, porque basta olhar para o lugar onde o objeto nasce para saber quais campos ele pode ter. Essa clareza é o benefício mais garantido. O ganho de velocidade depende do trecho, do volume de dados e da versão do motor, por isso não convém prometer números."
+      },
+      {
+        "title": "Nascer completo",
+        "body": "Prefira criar o objeto com todos os campos de uma vez. Se um valor ainda não existe, use null e preencha depois. Trocar o valor de um campo que já existe não muda quais propriedades o objeto tem, enquanto acrescentar um campo novo muda. Uma função que cria o objeto, como criarPedido, ajuda a manter a mesma ordem em todo o programa. Ela também vira o único lugar a alterar quando o pedido precisar de uma informação nova, o que evita cópias desatualizadas."
+      },
+      {
+        "title": "Um significado por lugar",
+        "body": "Evite que o mesmo campo seja ora número, ora texto, ora objeto sem necessidade. Se total é um número, converta o que vem de um formulário antes de guardar. Nas listas, procure juntar itens do mesmo tipo e monte-as com literal, push, map ou Array.from. O TypeScript ajuda a manter esses contratos enquanto você escreve, mas não confere sozinho os dados que chegam de fora. Respostas de uma API, por exemplo, precisam ser validadas antes de entrar nos seus objetos."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Otimizar um código que roda uma vez, como a leitura de uma configuração. Reaproveitar uma variável para coisas diferentes só para economizar nomes. Copiar uma regra de desempenho antiga sem testar na versão atual. Aceitar um código difícil de manter em troca de um ganho que ninguém mediu. Acreditar que um formato estável corrige um algoritmo lento: escolher bem a estrutura de dados costuma pesar muito mais."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como pedidos.js e rode node --allow-natives-syntax pedidos.js. Veja que preencher pagamento mantém o formato e que criar cupom muda. Depois inclua cupom: null dentro de criarPedido e preveja a última resposta antes de rodar de novo. Por fim, escolha um objeto do seu projeto que ganha campos aos poucos e veja se ele poderia nascer completo."
+      }
+    ],
+    "code": "// rode: node --allow-natives-syntax pedidos.js\nfunction criarPedido(id) {\n  return { id, total: 0, pagamento: null } // tudo desde o início\n}\n\nconst primeiro = criarPedido(1)\nconst segundo = criarPedido(2)\n\nsegundo.pagamento = \"pix\" // preenche um campo que já existe\nconsole.log(%HaveSameMap(primeiro, segundo)) // true\n\nsegundo.cupom = \"ANO10\" // campo novo: outro formato\nconsole.log(%HaveSameMap(primeiro, segundo)) // false",
+    "questions": [
+      "Por que usar null em um campo que só será preenchido depois?",
+      "Qual é a diferença entre mudar o valor de um campo e acrescentar outro?",
+      "Em que situação você deixaria o código como está, mesmo com formatos diferentes?"
+    ]
   }
 }
