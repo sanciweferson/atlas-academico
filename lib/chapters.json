@@ -10676,5 +10676,145 @@
       "Quando ler alvo[chave] dá um resultado diferente de Reflect.get com receiver?",
       "O que Reflect.set devolve quando o objeto está congelado?"
     ]
+  },
+  "M07-1-0": {
+    "title": "Funções puras: a mesma entrada, a mesma saída",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Uma função pura funciona como uma conta: você entrega os valores, ela devolve um resultado, e nada mais muda. Chamada hoje ou amanhã com os mesmos argumentos, a resposta é igual. Isso permite entender a função olhando apenas para ela, sem precisar saber o que aconteceu antes no resto do programa."
+      },
+      {
+        "title": "Duas condições",
+        "body": "A primeira é depender somente dos argumentos e de valores que não mudam. Ler uma variável que outra parte altera, a hora atual ou um número aleatório quebra essa condição. A segunda é não causar efeitos colaterais: não alterar o que recebeu, não escrever na tela, não salvar, não chamar um servidor. Basta falhar em uma para a função ser impura."
+      },
+      {
+        "title": "Da impura para a pura",
+        "body": "O caminho mais comum é transformar o que vinha de fora em parâmetro. No exemplo, a função impura lê taxa de uma variável externa, e por isso a mesma chamada dá respostas diferentes. A versão pura recebe a taxa junto com o valor. Quando a função precisa mudar uma lista, devolva uma lista nova e deixe a original como estava."
+      },
+      {
+        "title": "Onde ficam os efeitos",
+        "body": "Um programa sem efeito nenhum não serve para nada: em algum momento é preciso mostrar, salvar e enviar. A ideia é separar. Deixe as regras de cálculo em funções puras e faça os efeitos nas bordas, em funções que chamam essas regras. Assim a parte mais delicada do sistema pode ser testada sem banco, rede ou tela."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Achar que ter return torna a função pura. Fazer push no array recebido e devolver o mesmo array. Usar a data atual dentro de uma regra, em vez de recebê-la como argumento, o que faz um teste passar em um dia e falhar no outro. Tentar eliminar todos os efeitos e complicar o código."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como puras.js e rode node puras.js. Antes, preveja cada linha, principalmente as duas chamadas de impura. Depois escreva diasAte(prazo, hoje), que recebe os dois dias como números e não consulta o relógio. Teste com três combinações. Por fim, escolha uma função do seu projeto e liste o que ela lê e o que ela muda fora de si."
+      }
+    ],
+    "code": "// rode: node puras.js\nlet taxa = 0.1\n\nconst impura = (valor) => valor + valor * taxa // lê algo de fora\nconst pura = (valor, percentual) => valor + valor * percentual\n\nconsole.log(impura(100)) // 110\ntaxa = 0.2\nconsole.log(impura(100)) // 120: mesma chamada, outra resposta\n\nconsole.log(pura(100, 0.1)) // 110, sempre\n\nconst adicionar = (lista, item) => [...lista, item] // não altera a original\nconst original = [\"a\"]\nconst nova = adicionar(original, \"b\")\nconsole.log(original, nova) // [ 'a' ] [ 'a', 'b' ]",
+    "questions": [
+      "Por que impura(100) devolveu dois valores diferentes?",
+      "Que vantagem uma função pura traz na hora de testar?",
+      "Como você trataria uma regra que precisa saber a data de hoje?"
+    ]
+  },
+  "M07-1-1": {
+    "title": "Imutabilidade: criar em vez de alterar",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Quando várias partes do programa apontam para o mesmo objeto, uma mudança feita em um lugar aparece em todos. Às vezes é o que você quer, mas muitas vezes vira um erro difícil de rastrear. Trabalhar com imutabilidade é deixar o dado antigo como está e produzir uma versão nova com a diferença. Assim, quem guardou a versão anterior continua vendo exatamente o que via, e dá para comparar as duas."
+      },
+      {
+        "title": "const não basta",
+        "body": "const impede que a variável passe a apontar para outra coisa. O objeto continua podendo mudar por dentro: você ainda consegue trocar propriedades e fazer push em um array declarado com const. A imutabilidade vem da forma como você escreve as operações, ou de recursos como Object.freeze, que vale apenas para o primeiro nível. Para objetos e listas, pense sempre em duas coisas separadas: a variável e o conteúdo."
+      },
+      {
+        "title": "Atualizar listas",
+        "body": "Para mudar um item, use map e devolva um objeto novo somente no item certo. Para remover, use filter. Para acrescentar, espalhe a lista antiga em uma nova. Para ordenar ou inverter, use toSorted e toReversed, que não mexem na original. Os itens que não mudaram podem ser reaproveitados, porque ninguém vai alterá-los. É isso que torna a técnica mais barata do que parece."
+      },
+      {
+        "title": "Copiar em níveis",
+        "body": "O espalhamento copia apenas o primeiro nível. Se a mudança está em um objeto interno, copie cada nível do caminho até ela. structuredClone faz uma cópia completa de muitos tipos de dados, útil quando você precisa de algo totalmente separado. Ele não copia funções, e copiar tudo a cada pequena mudança pode custar caro sem necessidade."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Usar sort ou splice achando que devolvem cópias. Copiar o objeto de fora e alterar o de dentro. No React, mudar o estado existente e chamar a atualização com a mesma referência, fazendo a tela não mudar. Transformar toda variável local de um cálculo em cópia, quando ninguém mais a enxerga."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como tarefas.js e rode node tarefas.js. Preveja se a tarefa antiga continua pendente. Depois remova uma tarefa com filter e confira que a lista original ainda tem dois itens. Acrescente uma terceira com espalhamento. Por último, troque o map por uma alteração direta, tarefas[0].feita = true, e explique o que passou a acontecer com antes e depois."
+      }
+    ],
+    "code": "// rode: node tarefas.js\nconst tarefas = [\n  { id: 1, titulo: \"estudar\", feita: false },\n  { id: 2, titulo: \"revisar\", feita: false },\n]\n\n// só a tarefa 1 ganha um objeto novo; a 2 é reaproveitada\nconst depois = tarefas.map((t) => (t.id === 1 ? { ...t, feita: true } : t))\n\nconsole.log(tarefas[0].feita, depois[0].feita) // false true\nconsole.log(tarefas === depois)                // false\nconsole.log(tarefas[1] === depois[1])          // true\n\nconst copia = structuredClone(tarefas) // cópia completa\ncopia[1].titulo = \"descansar\"\nconsole.log(tarefas[1].titulo) // revisar",
+    "questions": [
+      "O que const protege e o que não protege?",
+      "Por que a tarefa 2 pode ser o mesmo objeto nas duas listas?",
+      "Quando structuredClone é uma escolha melhor que o espalhamento?"
+    ]
+  },
+  "M07-1-2": {
+    "title": "Composição: ligar funções pequenas",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Compor é montar uma linha de produção: o resultado de uma função vira a entrada da próxima. Em vez de uma função grande que faz tudo, você tem etapas pequenas, cada uma com um nome e um trabalho. Fica mais fácil testar uma etapa sozinha, trocar a ordem ou reaproveitar a mesma peça em outro fluxo. O nome de cada etapa passa a contar o que o programa faz."
+      },
+      {
+        "title": "Funções como valores",
+        "body": "A composição é possível porque, em JavaScript, uma função pode ser guardada em uma variável, colocada em um array, passada para outra função e devolvida. Quando você escreve apenas o nome, sem parênteses, entrega a própria função para ser chamada depois. Com parênteses, você a executa na hora e entrega o resultado."
+      },
+      {
+        "title": "O pipe",
+        "body": "pipe recebe várias funções e devolve uma nova. Essa nova função recebe o valor inicial e usa reduce para passar por cada etapa, da esquerda para a direita. compose faz o caminho da direita para a esquerda. Nada acontece na hora de montar: as etapas só rodam quando a função resultante é chamada com um valor. Por isso o mesmo pipe pode ser usado muitas vezes, com entradas diferentes."
+      },
+      {
+        "title": "Depurar a cadeia",
+        "body": "Quando o resultado final sai errado, é preciso ver o que passou entre as etapas. Um truque simples é uma função que imprime o valor e o devolve sem alterar, colocada no meio do pipe. Para cada etapa funcionar, o tipo que uma devolve precisa ser o que a próxima espera receber."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Usar chaves em uma arrow function e esquecer o return, fazendo a etapa seguinte receber undefined. Chamar a etapa com parênteses dentro do pipe. Colocar uma etapa que precisa de dois argumentos. Encadear tantas funções sem nome que ninguém consegue acompanhar: variáveis intermediárias claras também são uma boa solução."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como pipe.js e rode node pipe.js. Anote o que entra e o que sai de cada etapa. Depois acrescente uma etapa final que formate o total como texto com R$. Em seguida, mova espiar para depois do map e compare o que é impresso. Por fim, apague o return de espiar, preveja o erro e confira."
+      }
+    ],
+    "code": "// rode: node pipe.js\nconst pipe = (...fns) => (valor) => fns.reduce((v, fn) => fn(v), valor)\n\n// imprime o que está passando e devolve sem alterar\nconst espiar = (rotulo) => (valor) => {\n  console.log(rotulo, valor)\n  return valor\n}\n\nconst apenasPagos = (pedidos) => pedidos.filter((p) => p.pago)\nconst pegarValores = (pedidos) => pedidos.map((p) => p.valor)\nconst somar = (valores) => valores.reduce((total, n) => total + n, 0)\n\nconst totalPago = pipe(apenasPagos, espiar(\"pagos:\"), pegarValores, somar)\n\nconst pedidos = [\n  { valor: 30, pago: true },\n  { valor: 50, pago: false },\n  { valor: 20, pago: true },\n]\n\nconsole.log(totalPago(pedidos)) // 50",
+    "questions": [
+      "Qual a diferença entre passar somar e passar somar() para o pipe?",
+      "Em que momento as etapas são executadas?",
+      "Quando variáveis intermediárias são melhores que uma cadeia de funções?"
+    ]
+  },
+  "M07-1-3": {
+    "title": "Currying e aplicação parcial: preparar funções",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Às vezes um argumento se repete em muitas chamadas: o mesmo percentual, a mesma categoria, o mesmo prefixo. Em vez de repetir, você prepara uma função que já conhece esse valor e espera só o restante. O resultado é uma ferramenta especializada, com um nome que diz para que serve. Quem chama passa menos informação e tem menos chance de errar o valor repetido."
+      },
+      {
+        "title": "Duas técnicas parecidas",
+        "body": "Currying reorganiza uma função de vários argumentos em uma sequência de funções de um argumento: em vez de somar(2, 3), escreve-se somar(2)(3). Aplicação parcial é fixar alguns argumentos e receber os outros depois, sem obrigação de ser um por vez. O método bind faz isso, com o primeiro parâmetro definindo o this. Quando o this não importa, como em uma função solta, costuma-se passar null."
+      },
+      {
+        "title": "A closure por trás",
+        "body": "A função devolvida continua enxergando o valor recebido antes, mesmo depois que a primeira chamada terminou. Isso é uma closure. Cada chamada cria sua própria memória, então dobrar e triplicar, feitas a partir da mesma multiplicar, não interferem uma na outra. O valor fixado fica guardado dentro da função criada, sem precisar de uma variável global. Essas funções encaixam bem em map e filter, que esperam receber uma função."
+      },
+      {
+        "title": "Quando vale a pena",
+        "body": "Use quando a versão especializada for reaproveitada ou deixar a leitura mais clara, como em filter(contem(\"java\")). Para uma chamada única, uma função comum com dois parâmetros costuma ser mais direta. Também pense na ordem: o valor que muda menos deve vir primeiro, e o dado a ser processado, por último."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Chamar multiplicar(2, 3) e esperar um número: a função recebe só o 2 e devolve outra função. Passar direto para map uma função que aceita argumentos extras, como parseInt, que recebe o índice como base e devolve resultados estranhos. Criar várias camadas que obrigam o leitor a contar parênteses."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como currying.js e rode node currying.js. Preveja a última linha antes de olhar. Depois crie triplicar a partir de multiplicar. Escreva maiorQue(limite)(numero) e use com filter. Use bind para criar um aviso de cadastro a partir de registrar. Por fim, conserte o exemplo do parseInt usando Number no map."
+      }
+    ],
+    "code": "// rode: node currying.js\nconst multiplicar = (a) => (b) => a * b // currying\nconst dobrar = multiplicar(2)\nconsole.log([1, 2, 3].map(dobrar)) // [ 2, 4, 6 ]\n\nconst contem = (termo) => (texto) => texto.includes(termo)\nconsole.log([\"javascript\", \"css\", \"java\"].filter(contem(\"java\")))\n// [ 'javascript', 'java' ]\n\nfunction registrar(nivel, area, mensagem) {\n  return \"[\" + nivel + \"] \" + area + \": \" + mensagem\n}\nconst erroDeLogin = registrar.bind(null, \"ERRO\", \"login\") // parcial\nconsole.log(erroDeLogin(\"senha vazia\")) // [ERRO] login: senha vazia\n\nconsole.log(typeof multiplicar(2, 3)) // function, e não 6\nconsole.log([\"10\", \"10\"].map(parseInt)) // [ 10, NaN ]",
+    "questions": [
+      "O que multiplicar(2) devolve e o que ela lembra?",
+      "Qual a diferença entre o currying de multiplicar e o bind de registrar?",
+      "Por que a ordem dos parâmetros importa em uma função com currying?"
+    ]
   }
 }
