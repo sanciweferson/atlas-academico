@@ -10816,5 +10816,145 @@
       "Qual a diferença entre o currying de multiplicar e o bind de registrar?",
       "Por que a ordem dos parâmetros importa em uma função com currying?"
     ]
+  },
+  "M07-2-0": {
+    "title": "Factory: um lugar para criar objetos",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Quando o mesmo tipo de objeto é montado em várias partes do programa, as regras de criação se espalham: um lugar valida o nome, outro esquece, um terceiro usa um valor padrão diferente. A factory é uma função que reúne essas decisões. Quem precisa do objeto pede, informa o essencial e recebe tudo pronto e no mesmo formato. Quando uma regra mudar, há um único ponto para alterar e testar."
+      },
+      {
+        "title": "O que vai dentro dela",
+        "body": "Uma factory costuma fazer três coisas: conferir o que recebeu, completar o que falta e devolver o objeto. Se algo está errado, lance um erro na hora, com uma mensagem que diga o problema. É melhor falhar na criação do que descobrir um objeto incompleto muito depois, em uma parte distante do código. Quem chama decide o que fazer com o erro, por exemplo mostrar um aviso na tela."
+      },
+      {
+        "title": "Estado guardado na closure",
+        "body": "Variáveis declaradas dentro da factory não viram propriedades do objeto. Os métodos criados ali continuam enxergando essas variáveis, e mais ninguém. No exemplo, lida só pode ser alterada por marcarLida. O preço é que cada objeto ganha suas próprias funções. Para poucos objetos isso não importa; para muitíssimos, uma classe compartilha os métodos. Essa técnica também impede que outra parte do programa altere o valor por engano."
+      },
+      {
+        "title": "Factory ou classe",
+        "body": "As duas criam objetos. A factory é chamada como qualquer função, sem new e sem this obrigatório, e pode decidir qual formato devolver. A classe deixa claro o tipo criado, funciona com instanceof e compartilha métodos pelo protótipo. Escolha pela necessidade, e não por gosto: nenhuma das duas é sempre a certa."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Esquecer o return e receber undefined. Criar uma factory para um objeto sem regra alguma, que seria mais claro como literal. Aceitar dados inválidos e corrigi-los em silêncio, escondendo o erro de quem chamou. Juntar na mesma função a criação de coisas que não têm relação entre si."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como fabrica.js e rode node fabrica.js. Preveja cada linha antes. Depois acrescente o tipo sms na lista de ícones e veja a mensagem de erro do final sumir, porque agora o tipo existe. Tente ler a.lida diretamente e explique o resultado. Por fim, inclua uma regra que recuse mensagens com mais de 50 caracteres e teste o caso que passa e o que falha."
+      }
+    ],
+    "code": "// rode: node fabrica.js\nfunction criarNotificacao(tipo, mensagem) {\n  const icones = { email: \"📧\", tela: \"🔔\" }\n  if (!Object.hasOwn(icones, tipo)) throw new Error(\"Tipo desconhecido: \" + tipo)\n  if (!mensagem.trim()) throw new Error(\"Mensagem vazia\")\n\n  let lida = false // só os métodos abaixo enxergam\n\n  return {\n    texto: icones[tipo] + \" \" + mensagem.trim(),\n    marcarLida() { lida = true },\n    foiLida: () => lida,\n  }\n}\n\nconst a = criarNotificacao(\"email\", \" Pedido enviado \")\nconst b = criarNotificacao(\"tela\", \"Olá\")\nconsole.log(a.texto) // 📧 Pedido enviado\n\na.marcarLida()\nconsole.log(a.foiLida(), b.foiLida())     // true false\nconsole.log(a.marcarLida === b.marcarLida) // false: cada um tem o seu\n\ntry { criarNotificacao(\"sms\", \"oi\") } catch (e) { console.log(e.message) }",
+    "questions": [
+      "Que vantagem há em validar dentro da factory?",
+      "Por que a variável lida não aparece como propriedade do objeto?",
+      "Em que situação você trocaria esta factory por uma classe?"
+    ]
+  },
+  "M07-2-1": {
+    "title": "Observer: avisar sem conhecer",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Imagine que algo aconteceu e várias partes precisam reagir. Se quem produz o acontecimento chamar cada uma pelo nome, ele passa a depender de todas. No Observer, os interessados se inscrevem, e o produtor apenas emite o aviso. Ele não sabe quantos são nem o que farão, e novos interessados entram sem mudar quem avisa. É o que acontece quando você registra um clique: o botão não sabe o que o seu código fará."
+      },
+      {
+        "title": "Três operações",
+        "body": "O padrão se resume a inscrever, cancelar e emitir. Inscrever guarda a função; emitir chama todas as guardadas, entregando os dados; cancelar remove. Cada ouvinte recebe o mesmo aviso e cuida apenas da própria tarefa. Você pode escrever o seu emissor com um Set ou usar o que já existe. No navegador, e também no Node, EventTarget oferece addEventListener, removeEventListener e dispatchEvent."
+      },
+      {
+        "title": "Dados do evento",
+        "body": "Quem recebe o aviso costuma precisar saber o que aconteceu. Com CustomEvent, os dados vão na propriedade detail. Combine um formato e mantenha-o, porque todos os ouvintes dependem dele. Dê ao evento um nome que descreva o fato, como item adicionado, e não a reação esperada, como atualizar contador."
+      },
+      {
+        "title": "Cancelar a inscrição",
+        "body": "Um ouvinte esquecido continua sendo chamado e mantém vivo o que ele usa. Para remover, é preciso passar a mesma referência entregue na inscrição, por isso funções anônimas escritas na hora não podem ser removidas depois. O EventTarget ignora a segunda inscrição da mesma função, mas trata duas funções iguais no texto como diferentes."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Tentar remover com uma função nova, que não é a mesma. Depender da ordem em que os ouvintes são chamados para o programa funcionar. Emitir um evento antes de alguém se inscrever e esperar que o aviso fique guardado. Usar eventos para duas partes que poderiam simplesmente se chamar, escondendo o fluxo."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como avisos.js e rode node avisos.js. Marque quais ouvintes respondem a cada chamada. Depois apague a linha do removeEventListener e conte os avisos; em seguida, inscreva mostrarAviso com { once: true } e compare. No fim do arquivo, inscreva duas arrow functions iguais, chame adicionar e observe a repetição. Por fim, explique por que o último bolo não duplicou o contador."
+      }
+    ],
+    "code": "// rode: node avisos.js\nconst loja = new EventTarget()\n\nconst atualizarContador = (e) => console.log(\"contador:\", e.detail.total)\nconst mostrarAviso = (e) => console.log(\"aviso:\", e.detail.nome)\n\nloja.addEventListener(\"item\", atualizarContador)\nloja.addEventListener(\"item\", mostrarAviso)\n\nfunction adicionar(nome, total) {\n  loja.dispatchEvent(new CustomEvent(\"item\", { detail: { nome, total } }))\n}\n\nadicionar(\"pizza\", 1) // os dois respondem\n\nloja.removeEventListener(\"item\", mostrarAviso) // mesma referência\nadicionar(\"suco\", 2) // só o contador\n\nloja.addEventListener(\"item\", atualizarContador) // repetida: ignorada\nadicionar(\"bolo\", 3) // o contador aparece uma vez",
+    "questions": [
+      "O que o produtor do evento precisa saber sobre quem escuta?",
+      "Por que a remoção exige a mesma referência de função?",
+      "Quando uma chamada direta é melhor que um evento?"
+    ]
+  },
+  "M07-2-2": {
+    "title": "Strategy: trocar a regra sem trocar o fluxo",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Muitas vezes o caminho é sempre o mesmo e só uma parte varia: o cálculo do desconto, do frete ou da nota. Com Strategy, cada variação vira uma função separada com o mesmo formato. O fluxo principal escolhe uma delas e chama, sem saber os detalhes. A regra muda, o resto continua igual. Os valores possíveis ficam reunidos em um lugar fácil de consultar."
+      },
+      {
+        "title": "Do switch ao objeto",
+        "body": "Um switch pequeno é perfeitamente legível. Quando ele cresce a cada pedido novo e cada caso ganha várias linhas, vale transformar os casos em entradas de um objeto. A chave é o nome da regra e o valor é a função. Incluir uma regra passa a ser acrescentar uma entrada, sem editar a função que usa. O objeto também serve de lista do que o sistema aceita, útil para montar um menu."
+      },
+      {
+        "title": "O contrato",
+        "body": "Para as estratégias serem trocáveis, todas precisam receber os mesmos argumentos e devolver o mesmo tipo de resposta. Se uma devolve número e outra devolve texto, quem chama volta a precisar de if. Cada função pode ser testada sozinha, com entradas simples, sem montar o sistema inteiro ao redor. Combine também o que fazer nos limites, como um desconto maior que o valor da compra."
+      },
+      {
+        "title": "Chave desconhecida",
+        "body": "O nome da regra muitas vezes vem de fora: um formulário, a URL ou o banco. Acessar o objeto direto com um nome errado gera um TypeError confuso. Pior: nomes como toString existem no protótipo e passariam por uma checagem ingênua. Object.hasOwn confere se a chave foi mesmo declarada no seu objeto."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Escrever descontos[regra](valor) sem conferir a chave. Criar estratégias que alteram variáveis externas, fazendo o resultado depender da ordem das chamadas. Manter o switch antigo junto do objeto novo, com a regra em dois lugares. Aplicar o padrão a duas opções que não vão mudar."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como descontos.js e rode node descontos.js. Antes, calcule as três primeiras respostas no papel. Depois acrescente a regra meio, que divide o valor por dois, sem tocar em fechar. Em seguida, troque Object.hasOwn por descontos[regra] na condição, imprima fechar(50, \"toString\") com console.log e explique o resultado estranho. Volte à versão correta no final."
+      }
+    ],
+    "code": "// rode: node descontos.js\nconst descontos = {\n  nenhum: (valor) => valor,\n  cupom: (valor) => Math.max(valor - 10, 0), // nunca fica negativo\n  vip: (valor) => valor * 0.8,\n}\n\nfunction fechar(valor, regra) {\n  if (!Object.hasOwn(descontos, regra)) {\n    throw new Error(\"Regra desconhecida: \" + regra)\n  }\n  return descontos[regra](valor)\n}\n\nconsole.log(fechar(50, \"nenhum\")) // 50\nconsole.log(fechar(50, \"cupom\"))  // 40\nconsole.log(fechar(50, \"vip\"))    // 40\n\ntry { fechar(50, \"toString\") } catch (e) { console.log(e.message) }",
+    "questions": [
+      "O que todas as estratégias precisam ter em comum?",
+      "Por que toString é um bom teste para a checagem da chave?",
+      "Que mudança no projeto justificaria trocar um switch por este objeto?"
+    ]
+  },
+  "M07-2-3": {
+    "title": "Quando não usar um padrão",
+    "sections": [
+      {
+        "title": "A ideia central",
+        "body": "Padrões de projeto são respostas para problemas que se repetem. Sem o problema, sobra só a resposta: mais funções, mais arquivos e mais caminhos para acompanhar. Um código não fica melhor por ter um nome famoso dentro. Fica melhor quando é fácil de ler, de testar e de mudar para quem vai mexer nele depois. Isso inclui você mesmo daqui a alguns meses, já sem lembrar por que fez daquele jeito."
+      },
+      {
+        "title": "O custo escondido",
+        "body": "Cada camada obriga o leitor a dar mais um salto para descobrir o que realmente acontece. No exemplo, dobrar um número passa por uma calculadora, um objeto de estratégias e um método executar. O resultado é o mesmo de uma linha. Além de ler mais, você ganha mais pontos onde um nome errado pode quebrar. Esse custo se repete toda vez que alguém precisa corrigir ou estender aquele trecho."
+      },
+      {
+        "title": "Perguntas antes de aplicar",
+        "body": "Qual dor concreta isso elimina? Essa variação já existe ou eu só imagino que vai existir? Quantos lugares precisam mudar hoje quando entra uma regra nova? Alguém que não escreveu o código vai entender mais rápido? Se as respostas forem vagas, fique com a versão simples e volte ao assunto quando a necessidade aparecer."
+      },
+      {
+        "title": "Simples primeiro",
+        "body": "KISS recomenda a solução mais simples que funcione, e YAGNI lembra de não construir o que ainda não é preciso. Simples não é o mesmo que descuidado: nomes claros e funções pequenas continuam valendo. Quando a repetição surgir de verdade, refatore, com testes que mostrem que o comportamento não mudou."
+      },
+      {
+        "title": "Erros comuns",
+        "body": "Aplicar um padrão recém-estudado no primeiro lugar que aparece. Criar uma camada para um único uso. Ter medo de apagar uma abstração que já não serve. Ir para o outro extremo e copiar a mesma regra em cinco lugares para evitar criar uma função."
+      },
+      {
+        "title": "Prática guiada",
+        "body": "Salve o código como simples.js e rode node simples.js. Siga com o dedo o caminho da primeira versão e conte os saltos. Depois peça o tipo triplo e leia o erro. Acrescente triplo nas duas versões e compare quantas partes você precisou entender. Por fim, escolha uma abstração de um projeto seu e responda às quatro perguntas por escrito."
+      }
+    ],
+    "code": "// rode: node simples.js\n// padrão demais para um problema pequeno\nconst estrategias = {\n  dobro: { executar: (n) => n * 2 },\n}\n\nfunction criarCalculadora(tipo) {\n  return { calcular: (n) => estrategias[tipo].executar(n) }\n}\n\n// o suficiente para o mesmo trabalho\nconst dobro = (n) => n * 2\n\nconsole.log(criarCalculadora(\"dobro\").calcular(5)) // 10\nconsole.log(dobro(5)) // 10",
+    "questions": [
+      "Qual custo uma camada a mais traz para quem lê?",
+      "Que pergunta ajuda a separar uma necessidade real de uma imaginada?",
+      "Como os testes ajudam a deixar a abstração para depois?"
+    ]
   }
 }
