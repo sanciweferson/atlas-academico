@@ -1,0 +1,104 @@
+-- ATLAS ACADEMICO V3.1 — PACOTE 21E
+-- RASCUNHO DE REVISAO. NAO EXECUTAR NO SUPABASE (nem em producao nem isoladamente).
+-- Documenta uma futura migracao CONSOLIDADA, que precisara de testes em ambiente isolado.
+-- CONTROLE DE SEGURANCA: executar o arquivo inteiro resulta em erro intencional
+-- ANTES de qualquer DDL. NAO remover este bloqueio ate a revisao da migracao final.
+DO $atlas_bloqueio$
+BEGIN
+  RAISE EXCEPTION 'ATLAS 21E: RASCUNHO BLOQUEADO. NAO EXECUTAR.';
+END
+$atlas_bloqueio$;
+
+-- ================================================================
+-- 1. ESTADOS (PROPOSTA, AINDA SEM MIGRACAO DE DADOS)
+-- ================================================================
+-- O SQL 21A anterior NAO foi executado; substitui-lo por uma migracao consolidada.
+-- account_deletion_requests.user_id UNIQUE/FK auth.users (ON DELETE CASCADE)
+-- status: pending_confirmation, suspended, cancelled, processing, failed
+-- pending_confirmation = pedido ainda nao autorizado; acesso normal preservado.
+-- suspended = confirmacao consumida atomicamente, acesso bloqueado por 30 dias.
+-- processing/failed = acesso continua bloqueado ate resolucao operacional.
+-- cancelled = autorizacao de suspensao revogada, acesso restaurado APOS verificacao.
+-- requested_at = hora de confirmacao EFETIVA (nao inicio do OTP).
+-- scheduled_for = requested_at + interval '30 days' (gerado pela transacao).
+-- Nunca aceitar user_id, status ou datas fornecidos pelo navegador como autoridade.
+-- Reenvios e desafios expirados nao devem alterar estado para suspended.
+
+-- 2. DESAFIOS (PROPOSTA)
+-- A tabela 21C.3 precisa suportar transacao com SELECT ... FOR UPDATE,
+-- 5 tentativas no maximo, 10 minutos, invalidacao de desafios anteriores,
+-- consumo UNICO e registro de rate limit persistente por conta/IP.
+-- Vincular request_id ao usuario e a finalidade, e ligar de modo inequívoco
+-- a confirmacao consumida ao pedido de suspensao na MESMA transacao.
+-- HMAC no servidor, segredo nao armazenado nem publicado no banco.
+-- Nao marcar desafio como 'consumido' antes de garantir a transicao atomica.
+
+-- ================================================================
+-- 3. PROPOSTA DE RLS: POLITICAS RESTRITIVAS (NAO EXECUTAR)
+-- ================================================================
+-- Base confirmada em 24/11/2026: 7 politicas permissivas de dono:
+-- lesson_notes SELECT/INSERT/UPDATE/DELETE: auth.uid() = user_id
+-- profiles SELECT/INSERT/UPDATE: auth.uid() = id
+-- A permissao deve continuar dependendo delas; restritiva soma outra condicao.
+-- Referencias para revisao:
+-- PostgreSQL CREATE POLICY AS RESTRICTIVE
+-- https://www.postgresql.org/docs/current/sql-createpolicy.html
+-- Supabase RLS e funcoes SECURITY DEFINER em schema nao exposto
+-- https://supabase.com/docs/guides/database/postgres/row-level-security
+
+-- EXEMPLO DE DESENHO, sujeito a revisao de grants, search_path e ownership.
+-- create schema if not exists atlas_private;
+-- revoke all on schema atlas_private from public, anon;
+-- create or replace function atlas_private.account_data_allowed()
+-- returns boolean
+-- language sql stable security definer
+-- set search_path = ''
+-- as $fn$
+--   select (select auth.uid()) is not null
+--      and not exists (
+--        select 1
+--        from public.atlas_account_deletion_requests as d
+--        where d.user_id = (select auth.uid())
+--          and d.status in ('suspended', 'processing', 'failed')
+--      );
+-- $fn$;
+-- revoke all on function atlas_private.account_data_allowed() from public, anon;
+-- grant usage on schema atlas_private to authenticated;
+-- grant execute on function atlas_private.account_data_allowed() to authenticated;
+-- Nota: evitar funcoes SECURITY DEFINER em schemas expostos pela Data API.
+-- O dono da funcao precisa de permissao adequada para consultar o estado
+-- (sem recursao RLS) e nao pode aceitar user_id arbitrario do cliente.
+-- Revisar grants padrao de EXECUTE; revoke de anon nao anula grant a PUBLIC.
+--
+-- create policy atlas_account_active_notes
+-- on public.lesson_notes as restrictive for all to authenticated
+-- using ((select atlas_private.account_data_allowed()))
+-- with check ((select atlas_private.account_data_allowed()));
+--
+-- create policy atlas_account_active_profiles
+-- on public.profiles as restrictive for all to authenticated
+-- using ((select atlas_private.account_data_allowed()))
+-- with check ((select atlas_private.account_data_allowed()));
+--
+-- OBS: politica 'FOR ALL' nao substitui as 7 permissivas ja existentes.
+-- O mecanismo acima nao cobre a API administrativa com BYPASSRLS/service_role.
+-- Endpoints privilegiados devem rejeitar explicitamente conta suspensa.
+
+-- ================================================================
+-- 4. BLOQUEADORES ANTES DE APLICAR QUALQUER MIGRACAO
+-- ================================================================
+-- [ ] Garantir fluxo seguro de recuperacao ANTES de qualquer suspensao real.
+-- [ ] Revisar e testar permissoes e ownership de schema/funcoes com usuarios reais.
+-- [ ] Testar INSERT/UPDATE/SELECT/DELETE para usuario A, B, anon e A suspenso.
+-- [ ] Testar acessos diretos ao Supabase com JWT emitido antes da suspensao.
+-- [ ] Testar persistencia/reativacao apos 30 dias e concorrência de confirmacoes.
+-- [ ] Bloquear/definir politicas de STORAGE para avatares de contas suspensas;
+--     SELECT de Storage e URLs assinadas ja emitidas precisam revisao separada.
+-- [ ] Testar que o servidor nao concede acesso com service_role indevidamente.
+-- [ ] Definir limpeza idempotente de TODOS os avatares e demais referencias.
+-- [ ] Definir exportacao dos dados locais, retencao e exigencias legais.
+-- [ ] Definir auditoria operacional de falhas, retries e cron autenticado.
+-- [ ] Testar backup/restauracao, rollback e migração em ambiente NAO produtivo.
+-- [ ] Verificar o status operacional do Supabase antes de qualquer DDL real.
+-- [ ] Implementar internacionalizacao da interface posteriormente, como combinado.
+-- Nenhuma das condicoes acima esta sendo declarada concluida por este arquivo.

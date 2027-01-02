@@ -1247,20 +1247,30 @@
       {
         "title": "Introdução à linguagem",
         "topics": [
-          "ECMAScript vs navegador vs Node.js",
-          "Execução e console",
-          "Sintaxe e expressões",
-          "Comentários e modo estrito"
+          "Introdução ao JavaScript",
+          "Seu primeiro código",
+          "Como o browser interpreta JS",
+          "Erros e o Console DevTools",
+          "Comentários e boas práticas",
+          "Strict Mode",
+          "Execution Context",
+          "Lexical Environment",
+          "Variable Environment",
+          "Scripts externos e módulos",
+          "Ecossistema JavaScript"
         ]
       },
       {
         "title": "Valores, tipos e variáveis",
         "topics": [
-          "Primitivos",
-          "let, const e var",
-          "undefined e null",
-          "typeof",
-          "Coerção e conversão explícita"
+          "var",
+          "let",
+          "const",
+          "var vs let vs const",
+          "Tipos de dados",
+          "Tipos primitivos",
+          "Tipos de referência",
+          "Coerção de tipos"
         ]
       },
       {
@@ -1448,104 +1458,104 @@
   },
   {
     "code": "M07",
-    "title": "JavaScript Avançado e",
+    "title": "JavaScript Avançado",
     "requirements": "M06                        Evidência: Ler trechos ECMA-262 e testar casos de iteradores, proxies e",
     "modules": [
       {
-        "title": "Fundamentos de JavaScript Avançado e",
+        "title": "Metaprogramação",
         "topics": [
-          "Definições e terminologia",
-          "Contexto histórico e aplicações",
-          "Conceitos fundamentais e exemplos",
-          "Limites e erros conceituais"
+          "Symbol",
+          "Descritores de propriedades",
+          "Proxy",
+          "Reflect"
         ]
       },
       {
-        "title": "Teoria e modelos",
+        "title": "Programação funcional",
         "topics": [
-          "Modelos formais e pressupostos",
-          "Raciocínio e justificativas",
-          "Análise de casos e contraexemplos",
-          "Relação com pré-requisitos"
+          "Funções puras",
+          "Imutabilidade",
+          "Composição de funções",
+          "Currying e aplicação parcial"
         ]
       },
       {
-        "title": "Métodos e ferramentas",
+        "title": "Padrões de projeto",
         "topics": [
-          "Técnicas e procedimentos",
-          "Leitura de documentação e fontes primárias",
-          "Exercícios graduais",
-          "Diagnóstico de erros"
+          "Factory",
+          "Observer",
+          "Strategy",
+          "Quando não usar um padrão"
         ]
       },
       {
-        "title": "Aplicações e projeto",
+        "title": "Erros, validação e expressões regulares",
         "topics": [
-          "Problema integrador",
-          "Implementação ou demonstração conforme a disciplina",
-          "Testes e documentação",
-          "Comparação de alternativas"
+          "Erros personalizados",
+          "Validação de dados",
+          "Expressões regulares",
+          "Grupos e armadilhas em regex"
         ]
       },
       {
-        "title": "Avaliação de domínio",
+        "title": "Projeto integrador",
         "topics": [
-          "Prova teórica inédita",
-          "Explicação oral ou escrita",
-          "Transferência para novo problema",
-          "Revisão após 7 e 30 dias"
+          "Planejar a biblioteca",
+          "Implementar",
+          "Testar",
+          "Documentar e revisar"
         ]
       }
     ]
   },
   {
     "code": "M08",
-    "title": "JavaScript Engines e",
+    "title": "JavaScript Engines",
     "requirements": "M07                        Evidência: Comparar perfis de CPU/memória, localizar vazamento e",
     "modules": [
       {
-        "title": "Fundamentos de JavaScript Engines e",
+        "title": "Como o motor lê o código",
         "topics": [
-          "Definições e terminologia",
-          "Contexto histórico e aplicações",
-          "Conceitos fundamentais e exemplos",
-          "Limites e erros conceituais"
+          "O que é um motor",
+          "Análise léxica",
+          "Parsing e AST",
+          "Erros de sintaxe e de execução"
         ]
       },
       {
-        "title": "Teoria e modelos",
+        "title": "Interpretador e compilação JIT",
         "topics": [
-          "Modelos formais e pressupostos",
-          "Raciocínio e justificativas",
-          "Análise de casos e contraexemplos",
-          "Relação com pré-requisitos"
+          "Bytecode",
+          "Interpretação",
+          "Compilação JIT",
+          "Desotimização"
         ]
       },
       {
-        "title": "Métodos e ferramentas",
+        "title": "Otimização",
         "topics": [
-          "Técnicas e procedimentos",
-          "Leitura de documentação e fontes primárias",
-          "Exercícios graduais",
-          "Diagnóstico de erros"
+          "Hidden classes",
+          "Inline caches",
+          "Formas de arrays",
+          "Código previsível"
         ]
       },
       {
-        "title": "Aplicações e projeto",
+        "title": "Memória no motor",
         "topics": [
-          "Problema integrador",
-          "Implementação ou demonstração conforme a disciplina",
-          "Testes e documentação",
-          "Comparação de alternativas"
+          "Stack e heap",
+          "Alcançabilidade",
+          "Coleta de lixo geracional",
+          "Vazamentos"
         ]
       },
       {
-        "title": "Avaliação de domínio",
+        "title": "Performance na prática",
         "topics": [
-          "Prova teórica inédita",
-          "Explicação oral ou escrita",
-          "Transferência para novo problema",
-          "Revisão após 7 e 30 dias"
+          "Medir antes de otimizar",
+          "Profiler do navegador",
+          "Benchmarks confiáveis",
+          "Estudo de caso"
         ]
       }
     ]
@@ -1968,52 +1978,52 @@
   },
   {
     "code": "M17",
-    "title": "TypeScript — etapas 17A",
+    "title": "TypeScript",
     "requirements": "M05                    Evidência: 17A: tipar projeto com unions/narrowing; 17B: generics e",
     "modules": [
       {
-        "title": "Fundamentos de TypeScript — etapas 17A",
+        "title": "Primeiros passos",
         "topics": [
-          "Definições e terminologia",
-          "Contexto histórico e aplicações",
-          "Conceitos fundamentais e exemplos",
-          "Limites e erros conceituais"
+          "Por que TypeScript",
+          "Instalação e o compilador tsc",
+          "Tipos primitivos e inferência",
+          "any, unknown e never"
         ]
       },
       {
-        "title": "Teoria e modelos",
+        "title": "Modelando dados",
         "topics": [
-          "Modelos formais e pressupostos",
-          "Raciocínio e justificativas",
-          "Análise de casos e contraexemplos",
-          "Relação com pré-requisitos"
+          "Arrays e tuplas",
+          "Objetos e propriedades opcionais",
+          "type e interface",
+          "Funções tipadas"
         ]
       },
       {
-        "title": "Métodos e ferramentas",
+        "title": "Unions e narrowing",
         "topics": [
-          "Técnicas e procedimentos",
-          "Leitura de documentação e fontes primárias",
-          "Exercícios graduais",
-          "Diagnóstico de erros"
+          "Unions e tipos literais",
+          "typeof, in e instanceof",
+          "Uniões discriminadas",
+          "Type guards próprios"
         ]
       },
       {
-        "title": "Aplicações e projeto",
+        "title": "Configuração e erros",
         "topics": [
-          "Problema integrador",
-          "Implementação ou demonstração conforme a disciplina",
-          "Testes e documentação",
-          "Comparação de alternativas"
+          "tsconfig e modo strict",
+          "null e undefined",
+          "Como ler erros do compilador",
+          "Tipos em módulos"
         ]
       },
       {
-        "title": "Avaliação de domínio",
+        "title": "Projeto e avaliação",
         "topics": [
-          "Prova teórica inédita",
-          "Explicação oral ou escrita",
-          "Transferência para novo problema",
-          "Revisão após 7 e 30 dias"
+          "Modelar um domínio",
+          "Converter um código JavaScript",
+          "Validar dados externos",
+          "Revisão final"
         ]
       }
     ]

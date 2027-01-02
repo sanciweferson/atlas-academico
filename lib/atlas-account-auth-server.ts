@@ -27,5 +27,5 @@ export async function getAtlasVerifiedUser() {
   // getUser consulta o Auth server: não confia em dados não verificados de getSession().
   const { data, error } = await supabase.auth.getUser()
   if (error || !data.user) return null
-  return { id: data.user.id, email: data.user.email ?? null }
+  return { id: data.user.id, email: data.user.email ?? null, emailConfirmedAt: data.user.email_confirmed_at ?? null }
 }
